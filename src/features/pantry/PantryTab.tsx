@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
+import { teileListe } from '../../app/teilen';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { ZutatSuche } from '../../components/ZutatSuche';
@@ -109,7 +110,16 @@ function Vorrat() {
         )}
       </Abschnitt>
 
-      <Abschnitt titel="Im Vorrat">
+      <Abschnitt
+        titel="Im Vorrat"
+        rechts={
+          daten.vorrat.size > 0 ? (
+            <button type="button" onClick={() => teileListe('vorrat', [...daten.vorrat])} className="min-h-10 px-1 text-sm text-teal-700">
+              Teilen
+            </button>
+          ) : undefined
+        }
+      >
         {daten.vorrat.size === 0 ? (
           <Leer>Noch nichts eingetragen.</Leer>
         ) : (
@@ -171,19 +181,7 @@ function Einkauf() {
     setMeldung(`${n} Zutat${n === 1 ? '' : 'en'} in den Vorrat übernommen.`);
   }
 
-  async function teilen() {
-    const text = 'Einkaufsliste:\n' + offen.map((e) => `• ${zutatName(e.zutatId)}`).join('\n');
-    if (navigator.share) {
-      try {
-        await navigator.share({ text });
-      } catch {
-        /* abgebrochen */
-      }
-    } else {
-      await navigator.clipboard.writeText(text);
-      setMeldung('Liste in die Zwischenablage kopiert.');
-    }
-  }
+  const teilen = () => teileListe('einkauf', offen.map((e) => e.zutatId));
 
   return (
     <>
@@ -209,7 +207,7 @@ function Einkauf() {
         titel="Zu kaufen"
         rechts={
           offen.length > 0 ? (
-            <button type="button" onClick={teilen} className="text-sm text-teal-700">
+            <button type="button" onClick={teilen} className="min-h-10 px-1 text-sm text-teal-700">
               Teilen
             </button>
           ) : undefined

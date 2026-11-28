@@ -11,6 +11,7 @@ import { GerichtDetail } from './features/check/GerichtDetail';
 import { KategorieListe } from './features/check/KategorieListe';
 import { ZutatDetail } from './features/check/ZutatDetail';
 import { KnowledgeTab } from './features/knowledge/KnowledgeTab';
+import { Geteilt } from './features/pantry/Geteilt';
 import { PantryTab } from './features/pantry/PantryTab';
 import { ProfileTab } from './features/profile/ProfileTab';
 import { RecipeDetail } from './features/recipes/RecipeDetail';
@@ -33,6 +34,8 @@ function Seite({ route }: { route: string[] }) {
       return <PantryTab ansicht="vorrat" />;
     case 'einkauf':
       return <PantryTab ansicht="einkauf" />;
+    case 'teilen':
+      return <Geteilt art={b} liste={c} />;
     case 'profil':
       return <ProfileTab />;
     case 'wissen':
@@ -48,6 +51,7 @@ function reiterFuer(route: string[]): Reiter {
       return 'check';
     case 'vorrat':
     case 'einkauf':
+    case 'teilen':
       return 'vorrat';
     case 'profil':
       return 'profil';
