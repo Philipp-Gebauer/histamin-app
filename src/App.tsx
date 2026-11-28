@@ -76,6 +76,9 @@ function Hinweis() {
           <b>Wichtig:</b> Die App ersetzt keine ärztliche Beratung. Verträglichkeit ist individuell. Alle deine Angaben
           bleiben nur auf diesem Gerät.
         </p>
+        <p className="text-sm leading-relaxed text-stone-700">
+          Eine kurze Anleitung findest du jederzeit im Reiter <b>Wissen</b>.
+        </p>
         <Knopf onClick={() => speichereProfil({ hinweisGelesen: true })}>Verstanden</Knopf>
       </div>
     </div>

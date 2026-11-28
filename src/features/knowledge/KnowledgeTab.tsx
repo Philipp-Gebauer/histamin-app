@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Abschnitt, Kopf, StufenBadge, Warnmarken } from '../../components/ui';
 import { STUFEN_TEXT } from '../../components/texte';
 import { QUELLEN } from '../../data';
+import { Anleitung } from './Anleitung';
 import type { HistaminStufe } from '../../domain/types';
 
 function Thema({ titel, children, offen }: { titel: string; children: ReactNode; offen?: boolean }) {
@@ -16,8 +17,11 @@ function Thema({ titel, children, offen }: { titel: string; children: ReactNode;
 export function KnowledgeTab() {
   return (
     <div>
-      <Kopf titel="Wissen & Quellen" />
-      <Abschnitt>
+      <Kopf titel="Anleitung & Wissen" />
+      <Abschnitt titel="So nutzt du die App">
+        <Anleitung />
+      </Abschnitt>
+      <Abschnitt titel="Wissen">
         <div className="space-y-2">
           <Thema titel="Was ist Histaminintoleranz?" offen>
             <p>

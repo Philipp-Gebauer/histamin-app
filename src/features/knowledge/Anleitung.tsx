@@ -1,0 +1,142 @@
+import type { ReactNode } from 'react';
+
+/**
+ * Kurze Anleitung „So nutzt du die App“ im Reiter Wissen.
+ * PFLEGEREGEL: Bei jedem neuen oder geänderten Feature hier mit anpassen (siehe CLAUDE.md › Konventionen).
+ */
+
+function Punkt({ titel, children, offen }: { titel: string; children: ReactNode; offen?: boolean }) {
+  return (
+    <details open={offen} className="rounded-xl border border-stone-200 bg-flaeche p-3">
+      <summary className="cursor-pointer select-none font-medium">{titel}</summary>
+      <div className="mt-2 space-y-2 text-sm leading-relaxed text-stone-700">{children}</div>
+    </details>
+  );
+}
+
+export function Anleitung() {
+  return (
+    <div className="space-y-2">
+      <Punkt titel="Was die App kann" offen>
+        <p>
+          Die App zeigt, welche Zutaten, Rezepte und Gerichte bei Histaminintoleranz meist gut verträglich sind (Stufe 0–3),
+          auf Wunsch auch für Reizdarm (FODMAP). Sie schlägt vor, was du mit deinem Vorrat kochen kannst, führt die
+          Einkaufsliste und lernt aus deinen Bewertungen. Alles bleibt auf deinem Handy, es gibt kein Konto.
+        </p>
+      </Punkt>
+
+      <Punkt titel="1. Einrichten (Profil)">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <b>FODMAP berücksichtigen</b> einschalten, wenn Reizdarm eine Rolle spielt.
+          </li>
+          <li>
+            <b>Grundvorrat:</b> was immer im Haus ist (z. B. Reis, Butter). Salz, Öl, Wasser und Zucker zählen automatisch.
+          </li>
+          <li>
+            <b>Mag ich nicht:</b> Rezepte mit diesen Zutaten werden ausgeblendet.
+          </li>
+          <li>
+            <b>Darstellung:</b> Design „Klassisch“ oder „Frisch &amp; ruhig“, hell, dunkel oder wie das Handy.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="2. Rezepte finden und kochen">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Reiter <b>Rezepte</b>: oben „Jetzt kochbar“ (alles im Vorrat), darunter „Fast kochbar“ (1–2 Zutaten fehlen).
+          </li>
+          <li>Suche nach Rezept oder Zutat, Filter nach Mahlzeit und Favoriten (Stern im Rezept).</li>
+          <li>
+            Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
+          </li>
+          <li>
+            Nach dem Kochen auf <b>„Gekocht!“</b> tippen: Die App zieht die verbrauchten Mengen aus dem Vorrat ab (vorher
+            prüfen und abwählen möglich) und fragt nach Geschmack und Verträglichkeit.
+          </li>
+          <li>
+            Oben rechts im Reiter Rezepte lassen sich <b>eigene Rezepte</b> anlegen.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="3. Prüfen (Check)">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <b>Zutat:</b> Namen eintippen (Tippfehler und andere Namen wie „Möhre“ werden erkannt). Dort auch „Vertrage ich“
+            oder „Vertrage ich nicht“ wählen – das gilt dann in allen Rezepten.
+          </li>
+          <li>
+            <b>Produkt:</b> „Barcode scannen“ – die Kamera erkennt den Code live. Die Zutatenliste kommt von Open Food Facts
+            (dafür wird nur die Barcode-Nummer gesendet). Alternativ die Zutatenliste von der Packung abtippen.
+          </li>
+          <li>
+            <b>Restaurant &amp; Fertiggerichte:</b> Gericht suchen (auch nach Zutaten wie „Parmesan“), mit Bestelltipps und
+            Alternativen.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="4. Vorrat und Einkauf">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Reiter <b>Vorrat</b>: Zutaten über die Suche hinzufügen. Mit <b>− / +</b> die Menge zählen (z. B. „10 Stk.“
+            Eier), auf die Zahl tippen für eine genaue Eingabe.
+          </li>
+          <li>
+            <b>Einkauf per Barcode eintragen:</b> Produkte nacheinander scannen, lose Ware über die Suche ergänzen, dann die
+            Liste prüfen und übernehmen.
+          </li>
+          <li>
+            <b>Einkaufsliste:</b> Zeile antippen zum Abhaken, danach „Eingekauft: … in den Vorrat übernehmen“. Häufig
+            Gekauftes und Einkaufstipps (was die meisten neuen Rezepte freischaltet) stehen darunter.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="5. Mit der Familie teilen">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Bei Vorrat oder Einkaufsliste auf <b>„Teilen“</b> tippen: Es erscheint ein QR-Code, oder du schickst die Liste
+            per Nachricht.
+          </li>
+          <li>
+            Auf dem anderen Handy: Vorrat › <b>Liste von jemand anderem übernehmen</b> › „QR-Code scannen“. Eigene Einträge
+            bleiben erhalten, es wird nur ergänzt.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="6. Die App lernt mit">
+        <p>
+          Aus deinen Bewertungen erkennt die App mögliche Auslöser und gut vertragene Zutaten. Die Vorschläge stehen im
+          Profil unter „Was die App gelernt hat“ und werden nie automatisch übernommen – du entscheidest.
+        </p>
+      </Punkt>
+
+      <Punkt titel="7. Feedback, Wünsche, Daten">
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            Profil › <b>Feedback zur App</b>: Fehler oder Ideen aufschreiben und an Philipp schicken.
+          </li>
+          <li>
+            Profil › <b>Rezeptwünsche</b>: Daraus entstehen neue Rezepte.
+          </li>
+          <li>
+            Profil › <b>Daten exportieren / importieren</b>: zum Sichern oder für ein neues Handy. Achtung: Wer das App-Symbol
+            löscht, löscht auch alle Einträge.
+          </li>
+        </ul>
+      </Punkt>
+
+      <Punkt titel="Offline und Updates">
+        <p>
+          Nach dem ersten Öffnen funktioniert die App auch ohne Internet (nur Produktsuche per Barcode braucht Netz). Neue
+          Versionen werden im Hintergrund geladen und gelten beim nächsten Start – oder sofort über den Hinweis „Neue Version
+          verfügbar“.
+        </p>
+      </Punkt>
+    </div>
+  );
+}

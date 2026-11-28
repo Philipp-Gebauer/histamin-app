@@ -158,6 +158,8 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - `domain/` ist reine Logik ohne React und hat Vitest-Tests.
 - Vor jedem Commit: `npm run lint`, `npm run test`, `npm run build`.
 - Keine neuen Abhängigkeiten ohne Rückfrage.
+- Anleitung in der App (`src/features/knowledge/Anleitung.tsx`, Reiter Wissen) bei jedem neuen
+  oder geänderten Feature im selben Commit mit aktualisieren.
 
 ## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)
 
