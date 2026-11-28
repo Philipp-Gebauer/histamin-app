@@ -131,6 +131,9 @@ export interface ExportDaten {
   eigeneRezepte: EigenesRezept[];
   wuensche: Rezeptwunsch[];
   kaufHistorie: KaufEintrag[];
+  /** Ab App-Stand mit Import enthalten; ältere Exporte haben diese Felder nicht. */
+  vorrat?: VorratEintrag[];
+  einkauf?: EinkaufEintrag[];
 }
 
 export async function exportiere(): Promise<ExportDaten> {
@@ -145,7 +148,68 @@ export async function exportiere(): Promise<ExportDaten> {
     eigeneRezepte: await db.eigeneRezepte.toArray(),
     wuensche: await db.wuensche.toArray(),
     kaufHistorie: await db.kaufHistorie.toArray(),
+    vorrat: await db.vorrat.toArray(),
+    einkauf: await db.einkauf.toArray(),
   };
+}
+
+export interface ImportErgebnis {
+  feedback: number;
+  eigeneRezepte: number;
+  wuensche: number;
+  vorrat: number;
+}
+
+/** Entfernt die automatisch vergebene ID, damit beim Import eine neue vergeben wird. */
+function ohneId<T extends { id?: number }>(x: T): T {
+  const kopie = { ...x };
+  delete kopie.id;
+  return kopie;
+}
+
+/** Prüft, ob eine eingelesene Datei ein Export dieser App ist. */
+export function istExport(x: unknown): x is ExportDaten {
+  if (!x || typeof x !== 'object') return false;
+  const d = x as Partial<ExportDaten>;
+  return d.app === 'histamin-app' && d.version === 1 && Array.isArray(d.feedback) && typeof d.profil === 'object';
+}
+
+/**
+ * Führt einen Export mit den vorhandenen Daten zusammen (z. B. nach Handywechsel).
+ * Doppelte Bewertungen und Wünsche werden übersprungen, das Profil wird übernommen.
+ */
+export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
+  return db.transaction('rw', db.tables, async () => {
+    await db.profil.put({ ...STANDARD_PROFIL, ...d.profil, id: 'ich' });
+    await db.ausnahmen.bulkPut(d.ausnahmen ?? []);
+    await db.favoriten.bulkPut((d.favoriten ?? []).map((rezeptId) => ({ rezeptId })));
+    await db.eigeneRezepte.bulkPut(d.eigeneRezepte ?? []);
+    await db.vorrat.bulkPut(d.vorrat ?? []);
+    await db.einkauf.bulkPut(d.einkauf ?? []);
+
+    const fbSchluessel = (f: Feedback) => `${f.ziel}|${f.zielId}|${f.datum}`;
+    const vorhandenFb = new Set((await db.feedback.toArray()).map(fbSchluessel));
+    const neueFb = (d.feedback ?? []).filter((f) => !vorhandenFb.has(fbSchluessel(f))).map(ohneId);
+    await db.feedback.bulkAdd(neueFb);
+
+    const wSchluessel = (w: Rezeptwunsch) => `${w.datum}|${w.text}`;
+    const vorhandenW = new Set((await db.wuensche.toArray()).map(wSchluessel));
+    const neueW = (d.wuensche ?? []).filter((w) => !vorhandenW.has(wSchluessel(w))).map(ohneId);
+    await db.wuensche.bulkAdd(neueW);
+
+    for (const k of d.kaufHistorie ?? []) {
+      const da = await db.kaufHistorie.get(k.zutatId);
+      await db.kaufHistorie.put(
+        da ? { zutatId: k.zutatId, anzahl: Math.max(da.anzahl, k.anzahl), zuletzt: Math.max(da.zuletzt, k.zuletzt) } : k,
+      );
+    }
+    return {
+      feedback: neueFb.length,
+      eigeneRezepte: d.eigeneRezepte?.length ?? 0,
+      wuensche: neueW.length,
+      vorrat: d.vorrat?.length ?? 0,
+    };
+  });
 }
 
 export async function allesLoeschen(): Promise<void> {

@@ -5,7 +5,7 @@ import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { gerichtById, zutatById, zutatName } from '../../data';
-import { allesLoeschen, db, exportiere, setzeAusnahme, speichereProfil } from '../../db/dexie';
+import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil } from '../../db/dexie';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
 export function ProfileTab() {
@@ -298,6 +298,8 @@ function Wuensche() {
 }
 
 function Daten() {
+  const [meldung, setMeldung] = useState('');
+
   async function exportieren() {
     const daten = await exportiere();
     const blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
@@ -309,16 +311,48 @@ function Daten() {
     URL.revokeObjectURL(url);
   }
 
+  async function importieren(datei: File | undefined) {
+    if (!datei) return;
+    try {
+      const inhalt: unknown = JSON.parse(await datei.text());
+      if (!istExport(inhalt)) {
+        setMeldung('Diese Datei ist kein Export der Histamin-App.');
+        return;
+      }
+      if (!window.confirm('Daten aus der Datei übernehmen? Profil und Einstellungen werden ersetzt, Bewertungen ergänzt.'))
+        return;
+      const e = await importiere(inhalt);
+      setMeldung(
+        `Übernommen: ${e.feedback} Bewertungen, ${e.eigeneRezepte} eigene Rezepte, ${e.wuensche} Wünsche, ${e.vorrat} Zutaten im Vorrat.`,
+      );
+    } catch {
+      setMeldung('Die Datei konnte nicht gelesen werden.');
+    }
+  }
+
   return (
     <Abschnitt titel="Daten">
       <p className="mb-2 text-xs text-stone-500">
-        Alle Angaben bleiben auf diesem Gerät. Der Export enthält Bewertungen, Wünsche und eigene Rezepte – schick ihn an
-        die Person, die die App betreut, damit neue passende Rezepte in die App kommen.
+        Alle Angaben bleiben auf diesem Gerät. Der Export enthält Bewertungen, Wünsche, eigene Rezepte und den Vorrat – schick
+        ihn an die Person, die die App betreut, damit neue passende Rezepte in die App kommen. Mit „Daten importieren“
+        holst du alles auf ein neues Handy.
       </p>
       <div className="flex flex-wrap gap-2">
         <Knopf art="sekundaer" onClick={exportieren}>
           Daten exportieren
         </Knopf>
+        <label className="cursor-pointer rounded-lg bg-white px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50">
+          Daten importieren
+          <input
+            type="file"
+            accept="application/json,.json"
+            className="sr-only"
+            onChange={(e) => {
+              void importieren(e.target.files?.[0]);
+              e.target.value = '';
+            }}
+          />
+        </label>
         <Knopf
           art="gefahr"
           onClick={async () => {
@@ -329,6 +363,7 @@ function Daten() {
           Alles löschen
         </Knopf>
       </div>
+      {meldung && <p className="mt-2 text-sm text-teal-800">{meldung}</p>}
     </Abschnitt>
   );
 }

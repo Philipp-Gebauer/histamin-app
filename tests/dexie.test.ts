@@ -1,6 +1,15 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { aufEinkaufsliste, db, einkaufAbschliessen, exportiere, speichereProfil, toggleFavorit } from '../src/db/dexie';
+import {
+  aufEinkaufsliste,
+  db,
+  einkaufAbschliessen,
+  exportiere,
+  importiere,
+  istExport,
+  speichereProfil,
+  toggleFavorit,
+} from '../src/db/dexie';
 
 beforeEach(async () => {
   await db.transaction('rw', db.tables, async () => Promise.all(db.tables.map((t) => t.clear())));
@@ -28,5 +37,27 @@ describe('Dexie-Speicher', () => {
     expect((await exportiere()).favoriten).toEqual(['porridge-heidelbeeren']);
     await toggleFavorit('porridge-heidelbeeren');
     expect((await exportiere()).favoriten).toEqual([]);
+  });
+});
+
+describe('Import', () => {
+  it('überträgt einen Export auf ein leeres Gerät und überspringt Doppeltes', async () => {
+    await speichereProfil({ fodmapAn: true, grundvorrat: ['reis'] });
+    await db.feedback.add({ ziel: 'rezept', zielId: 'pfannkuchen', datum: 1, geschmack: 5 });
+    await db.wuensche.add({ text: 'Curry ohne Tomate', datum: 2 });
+    await db.vorrat.put({ zutatId: 'karotte', hinzugefuegtAm: 3 });
+    const exp = await exportiere();
+    expect(istExport(exp)).toBe(true);
+    expect(istExport({ app: 'andere' })).toBe(false);
+
+    await db.transaction('rw', db.tables, async () => Promise.all(db.tables.map((t) => t.clear())));
+    expect(await importiere(exp)).toEqual({ feedback: 1, eigeneRezepte: 0, wuensche: 1, vorrat: 1 });
+    expect(await db.profil.get('ich')).toMatchObject({ fodmapAn: true, grundvorrat: ['reis'] });
+    expect(await db.vorrat.get('karotte')).toBeDefined();
+
+    // zweiter Import derselben Datei legt nichts doppelt an
+    expect((await importiere(exp)).feedback).toBe(0);
+    expect(await db.feedback.count()).toBe(1);
+    expect(await db.wuensche.count()).toBe(1);
   });
 });
