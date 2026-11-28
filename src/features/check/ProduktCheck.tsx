@@ -1,22 +1,62 @@
 import { useState } from 'react';
 import { useNutzerdaten } from '../../app/nutzerdaten';
-import { href } from '../../app/router';
+import { href, navigiere } from '../../app/router';
+import { CodeScanner } from '../../components/CodeScanner';
 import { Abschnitt, Knopf, Leer, StufenBadge, Warnmarken } from '../../components/ui';
 import { zutatenSuche } from '../../data';
 import { bewerteZutaten, zutatStufe } from '../../domain/rating';
-import { zerlegeZutatenliste } from '../../domain/search';
+import { erkenneCode, offAuswerten, offUrl, type Produktinfo } from '../../domain/produkt';
+import { erkenneZutat, zerlegeZutatenliste } from '../../domain/search';
 import type { Zutat } from '../../domain/types';
 
-/** Prüft eine abgetippte Zutatenliste von der Verpackung (Barcode-Scan folgt in Phase 4). */
+/** Prüft ein Produkt: per Barcode (Zutatenliste von Open Food Facts) oder abgetippte Zutatenliste. */
 export function ProduktCheck() {
   const { ausnahmen } = useNutzerdaten();
   const [text, setText] = useState('');
   const [geprueft, setGeprueft] = useState('');
+  const [scannen, setScannen] = useState(false);
+  const [nummer, setNummer] = useState('');
+  const [produkt, setProdukt] = useState<Produktinfo & { code: string }>();
+  const [hinweis, setHinweis] = useState('');
+
+  async function nachschlagen(code: string) {
+    setProdukt(undefined);
+    setGeprueft('');
+    if (!navigator.onLine) {
+      setHinweis('Ohne Internet kann das Produkt nicht nachgeschlagen werden. Tippe die Zutatenliste ab.');
+      return;
+    }
+    setHinweis(`Suche Produkt ${code} …`);
+    try {
+      const antwort = await fetch(offUrl(code));
+      const info = offAuswerten(antwort.ok ? await antwort.json() : undefined);
+      if (!info) {
+        setHinweis(`Produkt ${code} ist bei Open Food Facts nicht eingetragen. Tippe die Zutatenliste ab.`);
+        return;
+      }
+      setProdukt({ ...info, code });
+      if (info.zutatenText) {
+        setText(info.zutatenText);
+        setGeprueft(info.zutatenText);
+        setHinweis('');
+      } else {
+        setHinweis('Für dieses Produkt ist keine Zutatenliste eingetragen. Tippe sie von der Verpackung ab.');
+      }
+    } catch {
+      setHinweis('Open Food Facts ist gerade nicht erreichbar. Tippe die Zutatenliste ab.');
+    }
+  }
+
+  function gescannt(roh: string) {
+    setScannen(false);
+    const c = erkenneCode(roh);
+    if (c.art === 'teilen') navigiere(...c.teile);
+    else if (c.art === 'barcode') void nachschlagen(c.code);
+    else setHinweis('Dieser Code ist kein Produkt-Barcode.');
+  }
 
   const ergebnisse = zerlegeZutatenliste(geprueft).map((begriff) => {
-    const t = zutatenSuche.besterTreffer(begriff);
-    const zutat = t && t.score < 0.4 && t.treffer.art === 'zutat' ? t.treffer.zutat : undefined;
-    return { begriff, zutat };
+    return { begriff, zutat: erkenneZutat(zutatenSuche, begriff) };
   });
   const erkannt = ergebnisse.flatMap((e) => (e.zutat ? [e.zutat] : [])) as Zutat[];
   const gesamt = bewerteZutaten(erkannt, ausnahmen);
@@ -24,9 +64,42 @@ export function ProduktCheck() {
 
   return (
     <>
+      {scannen && <CodeScanner onCode={gescannt} onSchliessen={() => setScannen(false)} />}
       <Abschnitt>
+        <Knopf onClick={() => setScannen(true)}>Barcode scannen</Knopf>
+        <form
+          className="mt-2 flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            gescannt(nummer);
+          }}
+        >
+          <input
+            inputMode="numeric"
+            value={nummer}
+            onChange={(e) => setNummer(e.target.value)}
+            placeholder="oder Barcode-Nummer eingeben"
+            aria-label="Barcode-Nummer"
+            className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+          />
+          <Knopf art="sekundaer" disabled={nummer.trim().length < 8}>
+            Suchen
+          </Knopf>
+        </form>
+        <p className="mt-1 text-xs text-stone-500">
+          Die Zutatenliste kommt von Open Food Facts (freie Datenbank). Übertragen wird nur die Barcode-Nummer.
+        </p>
+        {hinweis && <p className="mt-2 text-sm text-amber-800">{hinweis}</p>}
+        {produkt && (
+          <p className="mt-2 rounded-lg bg-stone-100 p-2 text-sm">
+            <b>{produkt.name}</b>
+            {produkt.marke && <span className="text-stone-500"> · {produkt.marke}</span>}
+          </p>
+        )}
+      </Abschnitt>
+      <Abschnitt titel="Zutatenliste">
         <p className="mb-2 text-sm text-stone-600">
-          Tippe die Zutatenliste von der Verpackung ab oder füge sie ein. Die App sucht jede Zutat in ihrer Liste.
+          Oder tippe die Zutatenliste von der Verpackung ab oder füge sie ein. Die App sucht jede Zutat in ihrer Liste.
         </p>
         <textarea
           value={text}

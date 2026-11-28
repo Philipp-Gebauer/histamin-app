@@ -36,7 +36,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest}'],
+        // .wasm = Barcode-Scanner (ca. 1 MB), damit er auch offline funktioniert
+        globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest,wasm}'],
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
       },
     }),
   ],

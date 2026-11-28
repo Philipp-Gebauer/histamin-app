@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import dishes from '../src/data/dishes.json';
 import foods from '../src/data/foods.json';
-import { erstelleGerichteSuche, erstelleSuche, zerlegeZutatenliste } from '../src/domain/search';
+import { erkenneZutat, erstelleGerichteSuche, erstelleSuche, zerlegeZutatenliste } from '../src/domain/search';
 import type { Gericht, Zutat } from '../src/domain/types';
 
 const suche = erstelleSuche(foods as Zutat[], dishes as Gericht[]);
@@ -39,6 +39,16 @@ describe('Gerichtesuche', () => {
   });
   it('liefert bei Unsinn nichts', () => {
     expect(sucheGericht('xyzqw')).toEqual([]);
+  });
+});
+
+describe('erkenneZutat (Verpackung)', () => {
+  const nurZutaten = erstelleSuche(foods as Zutat[]);
+  it('versucht einzelne Wörter, wenn der ganze Begriff nicht passt', () => {
+    expect(erkenneZutat(nurZutaten, 'fettarmer Kakao')?.id).toBe('schokolade');
+  });
+  it('ordnet Soja den Sojabohnen zu, nicht der Sojasauce', () => {
+    expect(erkenneZutat(nurZutaten, 'Soja')?.id).toBe('sojabohnen');
   });
 });
 

@@ -1,13 +1,16 @@
 import { useMemo, useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
-import { teileListe } from '../../app/teilen';
 import { useNutzerdaten } from '../../app/nutzerdaten';
-import { href } from '../../app/router';
+import { href, navigiere } from '../../app/router';
+import { CodeScanner } from '../../components/CodeScanner';
+import { TeilenDialog } from '../../components/TeilenDialog';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
 import { KATEGORIEN, zutatById, zutatName } from '../../data';
 import { aufEinkaufsliste, db, einkaufAbschliessen, zumVorrat } from '../../db/dexie';
 import { haeufigGekauft } from '../../domain/learning';
+import { erkenneCode } from '../../domain/produkt';
+import type { TeilArt } from '../../domain/teilen';
 import { einkaufstipps, gleicheAb, GRUNDVORRAT_IMMER, passtZumProfil } from '../../domain/pantry';
 import { zutatStufe } from '../../domain/rating';
 
@@ -82,6 +85,43 @@ function Tipps() {
   );
 }
 
+/** Kamera öffnen, um eine geteilte Liste (QR-Code) von einem anderen Handy zu übernehmen. */
+function ScanKnopf() {
+  const [offen, setOffen] = useState(false);
+  return (
+    <>
+      <Knopf art="sekundaer" onClick={() => setOffen(true)}>
+        Code scannen
+      </Knopf>
+      {offen && (
+        <CodeScanner
+          onSchliessen={() => setOffen(false)}
+          onCode={(text) => {
+            setOffen(false);
+            const c = erkenneCode(text);
+            if (c.art === 'teilen') navigiere(...c.teile);
+            else if (c.art === 'barcode') zeigeMeldung('Produkte prüfst du unter Check › Produkt');
+            else zeigeMeldung('Das ist kein Code aus der Histamin-App');
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function TeilenKnopf({ art, ids }: { art: TeilArt; ids: string[] }) {
+  const [offen, setOffen] = useState(false);
+  if (ids.length === 0) return null;
+  return (
+    <>
+      <button type="button" onClick={() => setOffen(true)} className="min-h-10 px-1 text-sm text-teal-700">
+        Teilen
+      </button>
+      {offen && <TeilenDialog art={art} ids={ids} onSchliessen={() => setOffen(false)} />}
+    </>
+  );
+}
+
 function Vorrat() {
   const daten = useNutzerdaten();
   const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
@@ -96,6 +136,9 @@ function Vorrat() {
           ausblenden={daten.vorrat}
           onWahl={(z) => inVorrat(z.id)}
         />
+        <div className="mt-2">
+          <ScanKnopf />
+        </div>
         {vorschlaege.length > 0 && (
           <div className="mt-3">
             <p className="mb-1 text-xs text-stone-500">Häufig gekauft:</p>
@@ -112,13 +155,7 @@ function Vorrat() {
 
       <Abschnitt
         titel="Im Vorrat"
-        rechts={
-          daten.vorrat.size > 0 ? (
-            <button type="button" onClick={() => teileListe('vorrat', [...daten.vorrat])} className="min-h-10 px-1 text-sm text-teal-700">
-              Teilen
-            </button>
-          ) : undefined
-        }
+        rechts={<TeilenKnopf art="vorrat" ids={[...daten.vorrat]} />}
       >
         {daten.vorrat.size === 0 ? (
           <Leer>Noch nichts eingetragen.</Leer>
@@ -181,7 +218,6 @@ function Einkauf() {
     setMeldung(`${n} Zutat${n === 1 ? '' : 'en'} in den Vorrat übernommen.`);
   }
 
-  const teilen = () => teileListe('einkauf', offen.map((e) => e.zutatId));
 
   return (
     <>
@@ -192,6 +228,9 @@ function Einkauf() {
           ausblenden={new Set(daten.einkauf.map((e) => e.zutatId))}
           onWahl={(z) => aufListe(z.id)}
         />
+        <div className="mt-2">
+          <ScanKnopf />
+        </div>
         {vorschlaege.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {vorschlaege.map((id) => (
@@ -205,13 +244,7 @@ function Einkauf() {
 
       <Abschnitt
         titel="Zu kaufen"
-        rechts={
-          offen.length > 0 ? (
-            <button type="button" onClick={teilen} className="min-h-10 px-1 text-sm text-teal-700">
-              Teilen
-            </button>
-          ) : undefined
-        }
+        rechts={<TeilenKnopf art="einkauf" ids={offen.map((e) => e.zutatId)} />}
       >
         {daten.einkauf.length === 0 ? (
           <Leer>Die Einkaufsliste ist leer. Fehlende Zutaten kannst du direkt im Rezept hinzufügen.</Leer>

@@ -62,6 +62,12 @@ export function Geteilt({ art, liste }: { art?: string; liste?: string }) {
           </Knopf>
         </div>
         <p className="mt-3 text-xs text-stone-500">Deine eigenen Einträge bleiben erhalten, es wird nur ergänzt.</p>
+        {!window.matchMedia('(display-mode: standalone)').matches && (
+          <p className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 ring-1 ring-amber-700/20">
+            Du siehst das im Browser. Ist die App auf dem Home-Bildschirm installiert, hat sie eine eigene Liste: Dann
+            die App öffnen und unter <b>Vorrat › Code scannen</b> den QR-Code scannen.
+          </p>
+        )}
       </Abschnitt>
     </div>
   );

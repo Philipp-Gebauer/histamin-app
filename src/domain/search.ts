@@ -93,6 +93,33 @@ export function erstelleGerichteSuche(gerichte: Gericht[], zutatName: (id: strin
   };
 }
 
+/**
+ * Ordnet einen Begriff von der Verpackung einer Zutat zu. Klappt der ganze Begriff nicht
+ * („fettarmer Kakao“), werden die einzelnen Wörter versucht, längste zuerst.
+ */
+export function erkenneZutat(
+  suche: ReturnType<typeof erstelleSuche>,
+  begriff: string,
+  grenze = 0.4,
+): Zutat | undefined {
+  const passend = (text: string) => {
+    const t = suche.besterTreffer(text);
+    return t && t.score < grenze && t.treffer.art === 'zutat' ? t.treffer.zutat : undefined;
+  };
+  const ganz = passend(begriff);
+  if (ganz) return ganz;
+  const woerter = begriff
+    .split(/[\s/-]+/)
+    .filter((w) => w.length >= 4)
+    .sort((a, b) => b.length - a.length);
+  if (woerter.length < 2) return undefined;
+  for (const w of woerter) {
+    const z = passend(w);
+    if (z) return z;
+  }
+  return undefined;
+}
+
 /** Zerlegt eine Zutatenliste von der Verpackung in einzelne Begriffe. */
 export function zerlegeZutatenliste(text: string): string[] {
   return text

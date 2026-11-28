@@ -26,7 +26,8 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 - Tailwind CSS
 - Fuse.js für unscharfe Suche (Tippfehler, Synonyme)
 - Dexie.js (IndexedDB) für lokalen Speicher
-- Später (Phase 4): zxing-wasm für Barcode-Scan, Open Food Facts API
+- zxing-wasm (Barcode/QR-Scan, .wasm lokal ausgeliefert), Open Food Facts API (nur Barcode-Nummer)
+- qrcode für QR-Codes beim Teilen von Vorrat und Einkaufsliste
 - Hosting: GitHub Pages via GitHub Actions (Vite `base` auf den Repo-Namen setzen)
 
 ## Ordnerstruktur
