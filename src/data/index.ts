@@ -1,4 +1,4 @@
-import { erstelleSuche } from '../domain/search';
+import { erstelleGerichteSuche, erstelleSuche } from '../domain/search';
 import type { Gericht, Quelle, Rezept, Zutat } from '../domain/types';
 import dishesJson from './dishes.json';
 import foodsJson from './foods.json';
@@ -18,6 +18,7 @@ export const KATEGORIEN = [...new Set(ZUTATEN.map((z) => z.kategorie))];
 
 export const suche = erstelleSuche(ZUTATEN, GERICHTE);
 export const zutatenSuche = erstelleSuche(ZUTATEN);
+export const gerichteSuche = erstelleGerichteSuche(GERICHTE, (id) => zutatById.get(id)?.name ?? id);
 
 export function zutatName(id: string): string {
   return zutatById.get(id)?.name ?? id;

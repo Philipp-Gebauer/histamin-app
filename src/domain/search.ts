@@ -67,6 +67,32 @@ export function erstelleSuche(zutaten: Zutat[], gerichte: Gericht[] = []) {
   };
 }
 
+/**
+ * Suche nur über Restaurantgerichte und Fertigprodukte: nach Name (stark gewichtet)
+ * und nach typischen Zutaten (z. B. „Parmesan“ findet Gerichte, die ihn enthalten).
+ */
+export function erstelleGerichteSuche(gerichte: Gericht[], zutatName: (id: string) => string) {
+  const eintraege = gerichte.map((g) => ({
+    name: normalisiere(g.name),
+    zutaten: g.zutaten.map((id) => normalisiere(zutatName(id))),
+    gericht: g,
+  }));
+  const fuse = new Fuse(eintraege, {
+    keys: [
+      { name: 'name', weight: 3 },
+      { name: 'zutaten', weight: 1 },
+    ],
+    threshold: 0.3,
+    ignoreLocation: true,
+    includeScore: true,
+  });
+  return (text: string): Gericht[] => {
+    const q = normalisiere(text);
+    if (q.length < 2) return [];
+    return fuse.search(q).map((r) => r.item.gericht);
+  };
+}
+
 /** Zerlegt eine Zutatenliste von der Verpackung in einzelne Begriffe. */
 export function zerlegeZutatenliste(text: string): string[] {
   return text

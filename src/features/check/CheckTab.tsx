@@ -3,7 +3,7 @@ import { bewerteGericht } from '../../app/bewertung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { Abschnitt, Chip, Karte, Kopf, Leer, StufenBadge, Warnmarken } from '../../components/ui';
-import { GERICHTE, KATEGORIEN, suche, ZUTATEN } from '../../data';
+import { GERICHTE, gerichteSuche, KATEGORIEN, suche, ZUTATEN } from '../../data';
 import { zutatStufe } from '../../domain/rating';
 import { ProduktCheck } from './ProduktCheck';
 
@@ -102,7 +102,56 @@ export function CheckTab() {
 
       {modus === 'produkt' && <ProduktCheck />}
 
-      {modus === 'restaurant' && (
+      {modus === 'restaurant' && <GerichteListe />}
+    </div>
+  );
+}
+
+function GerichteListe() {
+  const { ausnahmen } = useNutzerdaten();
+  const [text, setText] = useState('');
+  const sucht = text.trim().length >= 2;
+  const treffer = sucht ? gerichteSuche(text) : [];
+
+  return (
+    <>
+      <Abschnitt>
+        <input
+          type="search"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Gericht suchen, z. B. Pizza, Tortellini, Parmesan …"
+          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+        />
+        <p className="mt-1 text-xs text-stone-500">Sucht im Namen und in den typischen Zutaten der Gerichte.</p>
+      </Abschnitt>
+      {sucht ? (
+        <Abschnitt titel="Ergebnisse">
+          {treffer.length === 0 ? (
+            <Leer>
+              Kein passendes Gericht hinterlegt. Prüf die Zutaten einzeln unter „Zutat“ oder die Zutatenliste unter „Produkt“.
+            </Leer>
+          ) : (
+            <ul className="space-y-2">
+              {treffer.map((g) => (
+                <li key={g.id}>
+                  <Karte href={href('check', 'gericht', g.id)}>
+                    <div className="flex items-center justify-between gap-2">
+                      <span>
+                        {g.name}
+                        <span className="block text-xs text-stone-500">
+                          {g.art === 'restaurant' ? 'Restaurant' : 'Fertigprodukt'}
+                        </span>
+                      </span>
+                      <StufenBadge stufe={bewerteGericht(g, ausnahmen).stufe} klein />
+                    </div>
+                  </Karte>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Abschnitt>
+      ) : (
         <>
           {(['restaurant', 'fertigprodukt'] as const).map((art) => (
             <Abschnitt key={art} titel={art === 'restaurant' ? 'Im Restaurant' : 'Fertigprodukte'}>
@@ -122,6 +171,6 @@ export function CheckTab() {
           ))}
         </>
       )}
-    </div>
+    </>
   );
 }
