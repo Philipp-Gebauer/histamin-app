@@ -1,0 +1,2103 @@
+[
+  {
+    "id": "porridge-heidelbeeren",
+    "titel": "Porridge mit Heidelbeeren",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 60
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Haferflocken mit Milch und einer Prise Salz aufkochen.",
+      "Bei kleiner Hitze 3–5 Minuten unter Rühren quellen lassen.",
+      "Mit Heidelbeeren und nach Wunsch Ahornsirup servieren."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "porridge-apfel-zimt",
+    "titel": "Porridge mit Apfel und Zimt",
+    "portionen": 1,
+    "minuten": 12,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "apfel",
+        "mengeG": 80
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Apfel klein würfeln.",
+      "Haferflocken, Milch, Apfel und Salz aufkochen und 5 Minuten quellen lassen.",
+      "Mit Zimt bestreuen, nach Wunsch mit Ahornsirup süßen."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "porridge-kokos",
+    "titel": "Kokos-Porridge mit Mango",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "kokosraspeln",
+        "mengeG": 10
+      },
+      {
+        "id": "mango",
+        "mengeG": 60
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Haferflocken, Milch, Kokosraspeln und Salz aufkochen.",
+      "5 Minuten quellen lassen.",
+      "Mango würfeln und darübergeben."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "hirsebrei-birne",
+    "titel": "Hirsebrei mit Birne",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "hirseflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "reisdrink",
+        "mengeG": 250
+      },
+      {
+        "id": "birne",
+        "mengeG": 80
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1,
+        "optional": true
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reisdrink erhitzen, Hirseflocken einrühren und 3 Minuten quellen lassen.",
+      "Birne würfeln und unterheben.",
+      "Nach Wunsch mit Zimt und Ahornsirup verfeinern."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "ruehrei-schnittlauch",
+    "titel": "Rührei mit Schnittlauch und Toast",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "butter",
+        "mengeG": 10
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "weissbrot",
+        "mengeG": 60
+      }
+    ],
+    "schritte": [
+      "Eier mit Salz verquirlen.",
+      "In Butter bei mittlerer Hitze unter Rühren vollständig stocken lassen.",
+      "Mit Schnittlauch bestreuen und mit Toast servieren."
+    ],
+    "tags": [
+      "mild",
+      "schnell"
+    ]
+  },
+  {
+    "id": "quark-heidelbeeren",
+    "titel": "Quark mit Heidelbeeren und Leinsamen",
+    "portionen": 1,
+    "minuten": 5,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "quark",
+        "mengeG": 150
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 80
+      },
+      {
+        "id": "leinsamen",
+        "mengeG": 10
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Quark glatt rühren.",
+      "Heidelbeeren und Leinsamen darübergeben, nach Wunsch süßen."
+    ],
+    "tags": [
+      "mild",
+      "schnell"
+    ]
+  },
+  {
+    "id": "pfannkuchen",
+    "titel": "Pfannkuchen",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 125
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "zucker",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 20,
+        "optional": true
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 100,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Mehl, Eier, Milch, Zucker und Salz glatt rühren, 10 Minuten ruhen lassen.",
+      "Wenig Öl in einer Pfanne erhitzen und dünne Pfannkuchen von beiden Seiten goldbraun backen.",
+      "Nach Wunsch mit Ahornsirup oder Heidelbeeren servieren."
+    ],
+    "tags": [
+      "mild"
+    ]
+  },
+  {
+    "id": "toast-frischkaese-gurke",
+    "titel": "Toast mit Frischkäse und Gurke",
+    "portionen": 1,
+    "minuten": 5,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "weissbrot",
+        "mengeG": 80
+      },
+      {
+        "id": "frischkaese",
+        "mengeG": 40
+      },
+      {
+        "id": "gurke",
+        "mengeG": 60
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Toast rösten und mit Frischkäse bestreichen.",
+      "Mit Gurkenscheiben belegen und Schnittlauch darüberstreuen."
+    ],
+    "tags": [
+      "mild",
+      "schnell"
+    ]
+  },
+  {
+    "id": "reis-haehnchen-karotten",
+    "titel": "Reis mit Hähnchen und Karotten",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reis in leicht gesalzenem Wasser garen.",
+      "Hähnchen in Würfel schneiden, Karotten in Scheiben.",
+      "Hähnchen in Öl rundum anbraten, Karotten zugeben und 8–10 Minuten mitgaren, salzen.",
+      "Mit dem Reis anrichten, nach Wunsch Petersilie darüber."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "haehnchen-zucchini-reis",
+    "titel": "Hähnchen-Zucchini-Pfanne mit Reis",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 250
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      },
+      {
+        "id": "oregano",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reis garen.",
+      "Hähnchen und Zucchini würfeln.",
+      "Hähnchen in Olivenöl anbraten, Zucchini zugeben und 5 Minuten braten.",
+      "Salzen, nach Wunsch mit Oregano würzen und mit Reis servieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "haehnchen-sahne-reis",
+    "titel": "Hähnchen in Sahnesoße mit Reis",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "sahne",
+        "mengeG": 150
+      },
+      {
+        "id": "butter",
+        "mengeG": 10
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "wasser",
+        "mengeG": 400
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Reis garen.",
+      "Hähnchen in Streifen schneiden und in Butter anbraten.",
+      "Sahne und 100 ml Wasser zugeben, aufkochen.",
+      "Stärke mit etwas kaltem Wasser anrühren, einrühren und kurz köcheln lassen. Salzen, Petersilie unterheben."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "huehnersuppe-reis",
+    "titel": "Hühnersuppe mit Reis",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenschenkel",
+        "mengeG": 500
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 100
+      },
+      {
+        "id": "lauch",
+        "mengeG": 60
+      },
+      {
+        "id": "reis",
+        "mengeG": 60
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1500
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Hähnchenschenkel mit Wasser, Lorbeer und Salz aufkochen, 45 Minuten leise köcheln lassen.",
+      "Fleisch herausnehmen, von Haut und Knochen lösen und zerzupfen.",
+      "Gemüse klein schneiden und mit dem Reis in der Brühe 15 Minuten garen.",
+      "Fleisch zurückgeben, mit Petersilie servieren. Reste noch am selben Tag einfrieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "kurkuma-haehnchen-reis",
+    "titel": "Mildes Kurkuma-Hähnchen mit Reis",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 2
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reis garen.",
+      "Hähnchen würfeln und in Öl anbraten.",
+      "Kurkuma kurz mitrösten, Sahne zugeben und 5 Minuten köcheln lassen.",
+      "Salzen und mit Reis servieren. Wer es kräftiger mag, reibt etwas frischen Ingwer hinein."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "ofen-haehnchen-kartoffeln",
+    "titel": "Hähnchenschenkel mit Ofenkartoffeln",
+    "portionen": 3,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenschenkel",
+        "mengeG": 600
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 30
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen.",
+      "Kartoffeln und Karotten in Stücke schneiden, mit Öl, Salz und Rosmarin mischen.",
+      "Hähnchenschenkel salzen und auf das Gemüse legen.",
+      "45–50 Minuten backen, bis das Fleisch durchgegart ist."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "putengeschnetzeltes-reis",
+    "titel": "Putengeschnetzeltes mit Reis",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "putenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 5
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "wasser",
+        "mengeG": 400
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Reis garen.",
+      "Pute in Streifen schneiden, Karotten in feine Stifte.",
+      "Pute in Öl anbraten, Karotten zugeben, mit Sahne und 100 ml Wasser ablöschen.",
+      "Mit angerührter Stärke binden, salzen und mit Petersilie servieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "gebratener-reis-ei",
+    "titel": "Gebratener Reis mit Ei und Gemüse",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "karotte",
+        "mengeG": 100
+      },
+      {
+        "id": "pak-choi",
+        "mengeG": 150
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 20
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Reis garen und abkühlen lassen (oder frisch gekochten Reis vom selben Tag verwenden).",
+      "Karotte und Pak Choi klein schneiden und in Öl anbraten.",
+      "Reis zugeben und mitbraten, Eier darüber verquirlen und vollständig stocken lassen.",
+      "Salzen und mit Frühlingszwiebelgrün bestreuen."
+    ],
+    "tags": [
+      "mild",
+      "resteverwertung"
+    ]
+  },
+  {
+    "id": "hirse-gemuese-pfanne",
+    "titel": "Hirsepfanne mit Zucchini und Karotten",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "hirse",
+        "mengeG": 150
+      },
+      {
+        "id": "wasser",
+        "mengeG": 350
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 200
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "huettenkaese",
+        "mengeG": 100,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Hirse heiß abspülen und im Salzwasser 15 Minuten garen.",
+      "Gemüse würfeln und in Olivenöl anbraten.",
+      "Hirse unterheben, salzen und mit Petersilie bestreuen.",
+      "Nach Wunsch mit Hüttenkäse servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "quinoa-gurken-salat",
+    "titel": "Quinoa-Salat mit Gurke und Minze",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "quinoa",
+        "mengeG": 150
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      },
+      {
+        "id": "gurke",
+        "mengeG": 200
+      },
+      {
+        "id": "minze",
+        "mengeG": 5
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Quinoa gründlich abspülen und im Wasser 15 Minuten garen, abkühlen lassen.",
+      "Gurke würfeln, Kräuter hacken.",
+      "Alles mit Olivenöl und Salz mischen. Wer mag, gibt ein paar Tropfen Zitrone dazu."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "polenta-zucchini",
+    "titel": "Polenta mit Zucchini-Gemüse",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "polenta",
+        "mengeG": 150
+      },
+      {
+        "id": "wasser",
+        "mengeG": 600
+      },
+      {
+        "id": "butter",
+        "mengeG": 20
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 300
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "oregano",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Wasser mit Salz aufkochen, Polenta einrühren und bei kleiner Hitze 10 Minuten quellen lassen, Butter unterrühren.",
+      "Zucchini würfeln und in Olivenöl braten, mit Oregano und Salz würzen.",
+      "Polenta mit dem Gemüse anrichten."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "milchreis-apfelmus",
+    "titel": "Milchreis mit Apfelmus",
+    "portionen": 2,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "milchreis",
+        "mengeG": 125
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 500
+      },
+      {
+        "id": "zucker",
+        "mengeG": 25
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "apfelmus",
+        "mengeG": 150
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Milch mit Zucker, Vanille und Salz aufkochen.",
+      "Milchreis einrühren und bei kleinster Hitze 30 Minuten quellen lassen, gelegentlich umrühren.",
+      "Mit Apfelmus und nach Wunsch Zimt servieren."
+    ],
+    "tags": [
+      "mild",
+      "suess"
+    ]
+  },
+  {
+    "id": "tortellini-ricotta",
+    "titel": "Tortellini mit Ricotta-Kräuter-Füllung",
+    "portionen": 3,
+    "minuten": 90,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 200
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "ricotta",
+        "mengeG": 200
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      },
+      {
+        "id": "muskat",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Mehl, Eier und eine Prise Salz zu einem glatten Teig kneten, abgedeckt 30 Minuten ruhen lassen.",
+      "Ricotta mit gehackten Kräutern und Salz verrühren, nach Wunsch mit etwas Muskat.",
+      "Teig dünn ausrollen, in Quadrate (ca. 6 cm) schneiden, je 1 TL Füllung daraufsetzen, zu Dreiecken falten und die Enden um den Finger zusammendrücken.",
+      "In siedendem Salzwasser 3–4 Minuten garen.",
+      "In zerlassener Butter schwenken und servieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht",
+      "ohne-fertigfuellung"
+    ]
+  },
+  {
+    "id": "tortellini-haehnchen",
+    "titel": "Tortellini mit Hähnchenfüllung",
+    "portionen": 3,
+    "minuten": 90,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 200
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 200
+      },
+      {
+        "id": "frischkaese",
+        "mengeG": 60
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      }
+    ],
+    "schritte": [
+      "Mehl, Eier und eine Prise Salz zu einem glatten Teig kneten, 30 Minuten ruhen lassen.",
+      "Hähnchen fein würfeln, in Öl durchgaren, abkühlen lassen und mit Frischkäse, Petersilie und Salz fein pürieren.",
+      "Teig dünn ausrollen, Quadrate schneiden, füllen, zu Tortellini formen.",
+      "In siedendem Salzwasser 3–4 Minuten garen und in Butter schwenken."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht",
+      "ohne-fertigfuellung"
+    ]
+  },
+  {
+    "id": "nudeln-haehnchen-brokkoli",
+    "titel": "Nudeln mit Hähnchen und Brokkoli in Sahnesoße",
+    "portionen": 3,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 250
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 250
+      },
+      {
+        "id": "sahne",
+        "mengeG": 150
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      }
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser garen, in den letzten 4 Minuten die Brokkoliröschen mitkochen.",
+      "Hähnchen würfeln und in Öl durchbraten.",
+      "Sahne zugeben, kurz aufkochen und salzen.",
+      "Nudeln und Brokkoli abgießen und unterheben."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "nudeln-zucchini-ricotta",
+    "titel": "Nudeln mit Zucchini und Ricotta",
+    "portionen": 3,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 300
+      },
+      {
+        "id": "ricotta",
+        "mengeG": 125
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      }
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser garen.",
+      "Zucchini würfeln und in Olivenöl weich braten.",
+      "Ricotta mit etwas Nudelwasser cremig rühren.",
+      "Alles mischen, salzen und mit Basilikum servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "schnell",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "nudeln-kuerbis-sahne",
+    "titel": "Nudeln mit Kürbis-Sahnesoße",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "hokkaido",
+        "mengeG": 400
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2200
+      },
+      {
+        "id": "muskat",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kürbis entkernen, würfeln (Schale kann dranbleiben) und in 200 ml Wasser 15 Minuten weich kochen.",
+      "Mit Sahne fein pürieren und salzen, nach Wunsch eine Prise Muskat.",
+      "Nudeln garen und mit der Soße mischen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "nudelauflauf-brokkoli",
+    "titel": "Nudelauflauf mit Brokkoli und Mozzarella",
+    "portionen": 3,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 300
+      },
+      {
+        "id": "mozzarella",
+        "mengeG": 125
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 300
+      },
+      {
+        "id": "butter",
+        "mengeG": 20
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      },
+      {
+        "id": "muskat",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen. Nudeln 2 Minuten kürzer als angegeben garen, Brokkoli mitkochen.",
+      "Butter schmelzen, Milch zugeben, mit angerührter Stärke binden und salzen.",
+      "Nudeln und Brokkoli in eine Form geben, Soße darübergießen, Mozzarella darauf verteilen.",
+      "20 Minuten überbacken."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "nudeln-basilikum-pesto",
+    "titel": "Nudeln mit mildem Basilikum-Pesto (ohne Parmesan)",
+    "portionen": 3,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 30
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 50
+      },
+      {
+        "id": "sonnenblumenkerne",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 2000
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser garen.",
+      "Sonnenblumenkerne ohne Fett anrösten.",
+      "Basilikum, Kerne, Olivenöl und Salz fein pürieren. Wer es kräftiger mag, gibt eine kleine Knoblauchzehe dazu.",
+      "Pesto mit etwas Nudelwasser unter die Nudeln mischen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "schnell",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "huehnernudelsuppe",
+    "titel": "Hühnernudelsuppe",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 250
+      },
+      {
+        "id": "nudeln",
+        "mengeG": 100
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 80
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1500
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Wasser mit Salz und Lorbeer aufkochen, Hähnchenbrust darin 20 Minuten leise garen, herausnehmen und klein schneiden.",
+      "Gemüse würfeln und mit den Nudeln in der Brühe 10 Minuten garen.",
+      "Fleisch zurückgeben, mit Petersilie servieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kartoffelpueree-haehnchen",
+    "titel": "Kartoffelpüree mit Hähnchen und Karotten",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 150
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "muskat",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen und in Salzwasser 20 Minuten weich kochen, Karotten in den letzten 10 Minuten mitgaren.",
+      "Hähnchen in Öl von beiden Seiten durchbraten, salzen.",
+      "Kartoffeln mit warmer Milch und Butter stampfen, salzen, nach Wunsch Muskat.",
+      "Alles zusammen anrichten."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kartoffelsuppe",
+    "titel": "Kartoffelsuppe",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 100
+      },
+      {
+        "id": "lauch",
+        "mengeG": 60
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      }
+    ],
+    "schritte": [
+      "Gemüse würfeln und in Öl kurz andünsten.",
+      "Wasser, Salz und Lorbeer zugeben, 25 Minuten köcheln lassen.",
+      "Lorbeer entfernen, die Hälfte pürieren, Sahne einrühren.",
+      "Mit Petersilie servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "ofenkartoffeln-kraeuterquark",
+    "titel": "Ofenkartoffeln mit Kräuterquark",
+    "portionen": 3,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 800
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "quark",
+        "mengeG": 250
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 50
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen. Kartoffeln vierteln, mit Öl und Salz mischen und 35–40 Minuten backen.",
+      "Quark mit Milch glatt rühren, Kräuter hacken und unterheben, salzen.",
+      "Kartoffeln mit dem Quark servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "bratkartoffeln-spiegelei",
+    "titel": "Bratkartoffeln mit Spiegelei",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "ei",
+        "mengeG": 240
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln mit Schale 20 Minuten kochen, pellen und in Scheiben schneiden.",
+      "In Öl goldbraun braten und salzen (ohne Speck).",
+      "Spiegeleier braten, bis Eiweiß und Eigelb fest sind.",
+      "Nach Wunsch Schnittlauch darüberstreuen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht",
+      "resteverwertung"
+    ]
+  },
+  {
+    "id": "kartoffelgratin",
+    "titel": "Kartoffelgratin",
+    "portionen": 4,
+    "minuten": 70,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 800
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "butter",
+        "mengeG": 10
+      },
+      {
+        "id": "mozzarella",
+        "mengeG": 100
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "muskat",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Ofen auf 180 °C vorheizen, Form mit Butter einfetten.",
+      "Kartoffeln in dünne Scheiben hobeln und schichtweise in die Form legen, jede Lage salzen.",
+      "Sahne und Milch darübergießen, Mozzarella darauf verteilen.",
+      "55–60 Minuten backen, bis die Kartoffeln weich sind."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kartoffelpuffer-apfelmus",
+    "titel": "Kartoffelpuffer mit Apfelmus",
+    "portionen": 3,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 750
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 60
+      },
+      {
+        "id": "apfelmus",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen, fein reiben und gut ausdrücken.",
+      "Mit Ei, Mehl und Salz vermengen.",
+      "Portionsweise in heißem Öl flach drücken und von beiden Seiten knusprig braten.",
+      "Mit Apfelmus servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kartoffel-pute-pfanne",
+    "titel": "Kartoffel-Gemüse-Pfanne mit Pute",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "putenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 200
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 20
+      },
+      {
+        "id": "thymian",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 100,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln würfeln und 10 Minuten vorkochen.",
+      "Pute würfeln und in Öl anbraten, herausnehmen.",
+      "Kartoffeln goldbraun braten, Zucchini (und nach Wunsch Paprika) zugeben.",
+      "Pute zurückgeben, mit Thymian und Salz würzen."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "suesskartoffel-karotten-suppe",
+    "titel": "Süßkartoffel-Karotten-Suppe",
+    "portionen": 4,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 400
+      },
+      {
+        "id": "karotte",
+        "mengeG": 300
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "wasser",
+        "mengeG": 800
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Gemüse schälen, würfeln und in Öl andünsten.",
+      "Wasser und Salz zugeben, 20 Minuten köcheln lassen.",
+      "Mit Sahne fein pürieren. Wer es kräftiger mag, reibt etwas Ingwer hinein."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "seelachs-petersilienkartoffeln",
+    "titel": "Seelachs mit Petersilienkartoffeln",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "weissfisch",
+        "mengeG": 300
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen und in Salzwasser 20 Minuten garen.",
+      "Fisch direkt aus dem Tiefkühler in der Hälfte der Butter bei mittlerer Hitze von beiden Seiten garen, salzen.",
+      "Kartoffeln in der übrigen Butter mit gehackter Petersilie schwenken.",
+      "Nach Wunsch ein paar Tropfen Zitrone über den Fisch geben."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "lachs-reis-brokkoli",
+    "titel": "Lachs mit Reis und Brokkoli",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "lachs",
+        "mengeG": 250
+      },
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 300
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 300
+      },
+      {
+        "id": "dill",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Reis garen.",
+      "Brokkoli in Röschen teilen und 5 Minuten dämpfen.",
+      "Lachs gefroren in Olivenöl bei mittlerer Hitze von beiden Seiten durchgaren, salzen.",
+      "Mit Dill bestreuen und mit Reis und Brokkoli servieren."
+    ],
+    "tags": [
+      "mild"
+    ]
+  },
+  {
+    "id": "rindfleisch-eintopf",
+    "titel": "Rindfleisch-Kartoffel-Eintopf",
+    "portionen": 4,
+    "minuten": 120,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "rindfleisch",
+        "mengeG": 400
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "karotte",
+        "mengeG": 300
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 100
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1200
+      },
+      {
+        "id": "salz",
+        "mengeG": 7
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Rindfleisch würfeln und in Öl anbraten.",
+      "Wasser, Salz und Lorbeer zugeben und 80 Minuten leise schmoren.",
+      "Gemüse würfeln, zugeben und weitere 25 Minuten garen.",
+      "Mit Petersilie servieren. Reste am selben Tag portionsweise einfrieren."
+    ],
+    "tags": [
+      "mild",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "gurkensalat-dill",
+    "titel": "Gurkensalat mit Joghurt und Dill",
+    "portionen": 2,
+    "minuten": 10,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "gurke",
+        "mengeG": 400
+      },
+      {
+        "id": "joghurt-laktosefrei",
+        "mengeG": 150
+      },
+      {
+        "id": "dill",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "zucker",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Gurke in dünne Scheiben hobeln.",
+      "Joghurt mit Dill, Salz und Zucker verrühren.",
+      "Mit der Gurke mischen und gleich servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "schnell"
+    ]
+  },
+  {
+    "id": "reiswaffeln-frischkaese",
+    "titel": "Reiswaffeln mit Frischkäse und Radieschen",
+    "portionen": 1,
+    "minuten": 5,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "reiswaffeln",
+        "mengeG": 30
+      },
+      {
+        "id": "frischkaese",
+        "mengeG": 40
+      },
+      {
+        "id": "radieschen",
+        "mengeG": 50
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Reiswaffeln mit Frischkäse bestreichen.",
+      "Mit Radieschenscheiben und Schnittlauch belegen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "schnell"
+    ]
+  },
+  {
+    "id": "gemuesesticks-quark",
+    "titel": "Gemüsesticks mit Kräuterquark",
+    "portionen": 3,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "gurke",
+        "mengeG": 200
+      },
+      {
+        "id": "kohlrabi",
+        "mengeG": 150
+      },
+      {
+        "id": "quark",
+        "mengeG": 200
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 5
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Gemüse in Stifte schneiden.",
+      "Quark mit gehackten Kräutern und Salz verrühren.",
+      "Gemüse zum Dippen dazu reichen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "schnell"
+    ]
+  },
+  {
+    "id": "haferkekse-apfel",
+    "titel": "Haferkekse mit Apfelmus",
+    "portionen": 6,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 150
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 50
+      },
+      {
+        "id": "apfelmus",
+        "mengeG": 150
+      },
+      {
+        "id": "butter",
+        "mengeG": 50
+      },
+      {
+        "id": "zucker",
+        "mengeG": 40
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "backpulver",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Ofen auf 180 °C vorheizen.",
+      "Butter schmelzen und mit allen Zutaten verrühren.",
+      "Mit einem Löffel kleine Häufchen auf ein Blech setzen und flach drücken.",
+      "15 Minuten backen und auskühlen lassen."
+    ],
+    "tags": [
+      "mild",
+      "suess",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "apfel-crumble",
+    "titel": "Apfel-Crumble",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "apfel",
+        "mengeG": 500
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 80
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 60
+      },
+      {
+        "id": "butter",
+        "mengeG": 60
+      },
+      {
+        "id": "zucker",
+        "mengeG": 50
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Ofen auf 190 °C vorheizen. Äpfel würfeln, mit Zimt mischen und in eine Form geben.",
+      "Haferflocken, Mehl, Zucker und Butter zu Streuseln verkneten und darüberstreuen.",
+      "25 Minuten goldbraun backen."
+    ],
+    "tags": [
+      "mild",
+      "suess"
+    ]
+  }
+]

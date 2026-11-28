@@ -1,0 +1,43 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+// GitHub Pages: Seite liegt unter /<repo-name>/. Repo-Name hier anpassen, falls er abweicht.
+const base = process.env.GITHUB_PAGES === 'true' ? '/histamin-app/' : '/';
+
+export default defineConfig({
+  base,
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
+      manifest: {
+        name: 'Histamin-App',
+        short_name: 'Histamin',
+        description: 'Verträglichkeit von Zutaten, Gerichten und Rezepten bei Histaminintoleranz',
+        lang: 'de',
+        start_url: base,
+        scope: base,
+        display: 'standalone',
+        background_color: '#fafaf9',
+        theme_color: '#0f766e',
+        icons: [
+          { src: 'pwa-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest}'],
+      },
+    }),
+  ],
+  test: {
+    include: ['tests/**/*.test.ts'],
+    environment: 'node',
+  },
+});

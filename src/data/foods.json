@@ -1,0 +1,4723 @@
+[
+  {
+    "id": "karotte",
+    "name": "Karotte",
+    "synonyme": [
+      "Möhre",
+      "Rüebli",
+      "Mohrrübe"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kartoffel",
+    "name": "Kartoffel",
+    "synonyme": [
+      "Erdapfel",
+      "Grumbeere"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "knolle",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "suesskartoffel",
+    "name": "Süßkartoffel",
+    "synonyme": [
+      "Batate"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "in größeren Mengen mehr FODMAP (Mannit)",
+    "ersatzgruppe": "knolle",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "zucchini",
+    "name": "Zucchini",
+    "synonyme": [
+      "Zucchetti"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gurke",
+    "name": "Salatgurke",
+    "synonyme": [
+      "Gurke"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hokkaido",
+    "name": "Hokkaido-Kürbis",
+    "synonyme": [
+      "Kürbis",
+      "Hokkaido"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pastinake",
+    "name": "Pastinake",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "fenchel",
+    "name": "Fenchel",
+    "synonyme": [
+      "Fenchelknolle"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "brokkoli",
+    "name": "Brokkoli",
+    "synonyme": [
+      "Broccoli"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Röschen FODMAP-ärmer als Stiele",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "blumenkohl",
+    "name": "Blumenkohl",
+    "synonyme": [
+      "Karfiol"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kohlrabi",
+    "name": "Kohlrabi",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "eisbergsalat",
+    "name": "Eisbergsalat",
+    "synonyme": [
+      "Eissalat"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "blattsalat",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kopfsalat",
+    "name": "Kopfsalat",
+    "synonyme": [
+      "Blattsalat",
+      "Buttersalat"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "blattsalat",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "feldsalat",
+    "name": "Feldsalat",
+    "synonyme": [
+      "Nüsslisalat",
+      "Rapunzel",
+      "Vogerlsalat"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "blattsalat",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rucola",
+    "name": "Rucola",
+    "synonyme": [
+      "Rauke"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "blattsalat",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "chinakohl",
+    "name": "Chinakohl",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pak-choi",
+    "name": "Pak Choi",
+    "synonyme": [
+      "Pak Choy",
+      "Senfkohl"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weisskohl",
+    "name": "Weißkohl",
+    "synonyme": [
+      "Weißkraut",
+      "Kraut"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rotkohl",
+    "name": "Rotkohl",
+    "synonyme": [
+      "Blaukraut",
+      "Rotkraut"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "spitzkohl",
+    "name": "Spitzkohl",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gruenkohl",
+    "name": "Grünkohl",
+    "synonyme": [
+      "Federkohl"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rosenkohl",
+    "name": "Rosenkohl",
+    "synonyme": [
+      "Kohlsprossen"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gruene-bohnen",
+    "name": "Grüne Bohnen",
+    "synonyme": [
+      "Prinzessbohnen",
+      "Fisolen",
+      "Buschbohnen"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "immer gut durchgaren (roh giftig)",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mais",
+    "name": "Mais (frisch)",
+    "synonyme": [
+      "Zuckermais",
+      "Maiskolben"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "paprika-rot",
+    "name": "Paprika rot",
+    "synonyme": [
+      "rote Paprika",
+      "Peperoni (CH)"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Liberator-Wirkung umstritten, viele vertragen sie gut",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "paprika-gruen",
+    "name": "Paprika grün",
+    "synonyme": [
+      "grüne Paprika"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tomate",
+    "name": "Tomate",
+    "synonyme": [
+      "Paradeiser",
+      "Cherrytomate"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "passata",
+    "name": "Passierte Tomaten",
+    "synonyme": [
+      "Passata",
+      "Tomatensoße"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tomatenmark",
+    "name": "Tomatenmark",
+    "synonyme": [
+      "Tomatenpüree"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "konzentriert",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "aubergine",
+    "name": "Aubergine",
+    "synonyme": [
+      "Melanzani"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "spinat",
+    "name": "Spinat",
+    "synonyme": [
+      "Blattspinat"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "auch frisch histaminreich, aufgewärmt noch mehr",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mangold",
+    "name": "Mangold",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "champignon",
+    "name": "Champignons",
+    "synonyme": [
+      "Egerlinge",
+      "Pilze"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch verwenden",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "austernpilz",
+    "name": "Austernpilze",
+    "synonyme": [
+      "Kräuterseitlinge"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch verwenden",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "zwiebel",
+    "name": "Zwiebel",
+    "synonyme": [
+      "Speisezwiebel",
+      "Schalotte"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "bei FODMAP: Zwiebelgrün oder in Öl angebratene, entfernte Zwiebel",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "fruehlingszwiebel-gruen",
+    "name": "Frühlingszwiebel (nur Grün)",
+    "synonyme": [
+      "Lauchzwiebel grün"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "lauch",
+    "name": "Lauch",
+    "synonyme": [
+      "Porree"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "grüner Teil FODMAP-ärmer als der weiße",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "knoblauch",
+    "name": "Knoblauch",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "bei FODMAP: Knoblauchöl (Öl ohne Stücke) als Ersatz",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "knollensellerie",
+    "name": "Knollensellerie",
+    "synonyme": [
+      "Sellerie",
+      "Zeller"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "staudensellerie",
+    "name": "Staudensellerie",
+    "synonyme": [
+      "Stangensellerie"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rote-bete",
+    "name": "Rote Bete",
+    "synonyme": [
+      "Rote Rübe",
+      "Randen"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "radieschen",
+    "name": "Radieschen",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "spargel",
+    "name": "Spargel",
+    "synonyme": [
+      "weißer Spargel",
+      "grüner Spargel"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sauerkraut",
+    "name": "Sauerkraut",
+    "synonyme": [],
+    "kategorie": "Gemüse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "milchsauer vergoren",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "essiggurke",
+    "name": "Essiggurken",
+    "synonyme": [
+      "Gewürzgurken",
+      "Cornichons"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "milchsauer vergorene Gurken: Stufe 3",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "oliven",
+    "name": "Oliven (eingelegt)",
+    "synonyme": [
+      "Oliven"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "apfel",
+    "name": "Apfel",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "birne",
+    "name": "Birne",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "banane",
+    "name": "Banane",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "je reifer, desto schlechter verträglich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "erdbeere",
+    "name": "Erdbeere",
+    "synonyme": [
+      "Erdbeeren"
+    ],
+    "kategorie": "Obst",
+    "histamin": 3,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "himbeere",
+    "name": "Himbeere",
+    "synonyme": [
+      "Himbeeren"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "brombeere",
+    "name": "Brombeere",
+    "synonyme": [
+      "Brombeeren"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "heidelbeere",
+    "name": "Heidelbeere",
+    "synonyme": [
+      "Blaubeere",
+      "Heidelbeeren"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "johannisbeere",
+    "name": "Rote Johannisbeere",
+    "synonyme": [
+      "Ribisel",
+      "Johannisbeeren"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kirsche",
+    "name": "Süßkirsche",
+    "synonyme": [
+      "Kirsche",
+      "Kirschen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "aprikose",
+    "name": "Aprikose",
+    "synonyme": [
+      "Marille"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pfirsich",
+    "name": "Pfirsich",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nektarine",
+    "name": "Nektarine",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pflaume",
+    "name": "Pflaume",
+    "synonyme": [
+      "Zwetschge",
+      "Zwetschke"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weintraube",
+    "name": "Weintrauben",
+    "synonyme": [
+      "Trauben"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "honigmelone",
+    "name": "Honigmelone",
+    "synonyme": [
+      "Melone",
+      "Zuckermelone"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "wassermelone",
+    "name": "Wassermelone",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ananas",
+    "name": "Ananas",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 3,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 3,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "papaya",
+    "name": "Papaya",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "synonyme": [
+      "Apfelsine"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mandarine",
+    "name": "Mandarine",
+    "synonyme": [
+      "Clementine"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "grapefruit",
+    "name": "Grapefruit",
+    "synonyme": [
+      "Pampelmuse"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "zitrone",
+    "name": "Zitrone",
+    "synonyme": [
+      "Zitronensaft"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "kleine Mengen zum Würzen meist ok",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "limette",
+    "name": "Limette",
+    "synonyme": [
+      "Limettensaft"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "maintz2007",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rhabarber",
+    "name": "Rhabarber",
+    "synonyme": [],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "apfelmus",
+    "name": "Apfelmus",
+    "synonyme": [
+      "Apfelmark"
+    ],
+    "kategorie": "Obst",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rosinen",
+    "name": "Rosinen",
+    "synonyme": [
+      "Sultaninen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Trockenobst: oft geschwefelt",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "datteln",
+    "name": "Datteln (getrocknet)",
+    "synonyme": [
+      "Datteln"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Trockenobst",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reis",
+    "name": "Reis",
+    "synonyme": [
+      "Langkornreis",
+      "Basmatireis",
+      "Jasminreis"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "naturreis",
+    "name": "Vollkornreis",
+    "synonyme": [
+      "Naturreis"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "milchreis",
+    "name": "Milchreis (Rundkornreis)",
+    "synonyme": [
+      "Rundkornreis"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hirse",
+    "name": "Hirse",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "quinoa",
+    "name": "Quinoa",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "buchweizen",
+    "name": "Buchweizen",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "polenta",
+    "name": "Polenta",
+    "synonyme": [
+      "Maisgrieß"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "couscous",
+    "name": "Couscous",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "bulgur",
+    "name": "Bulgur",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "getreide-beilage",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nudeln",
+    "name": "Nudeln (Hartweizen)",
+    "synonyme": [
+      "Pasta",
+      "Spaghetti",
+      "Penne",
+      "Fusilli"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "nudeln",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nudeln-glutenfrei",
+    "name": "Glutenfreie Nudeln",
+    "synonyme": [
+      "Maisnudeln"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "nudeln",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reisnudeln",
+    "name": "Reisnudeln",
+    "synonyme": [
+      "Glasnudeln (Reis)"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "nudeln",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "eiernudeln",
+    "name": "Eiernudeln",
+    "synonyme": [
+      "Bandnudeln",
+      "Spätzle (getrocknet)"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Eiweiß gilt als möglicher Liberator",
+    "ersatzgruppe": "nudeln",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "maintz2007",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "haferflocken",
+    "name": "Haferflocken",
+    "synonyme": [
+      "Porridge-Haferflocken",
+      "Hafer"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "in großen Mengen mehr FODMAP",
+    "ersatzgruppe": "flocken",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hirseflocken",
+    "name": "Hirseflocken",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "flocken",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weizenmehl",
+    "name": "Weizenmehl",
+    "synonyme": [
+      "Mehl",
+      "Type 405",
+      "Type 550"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "mehl",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "dinkelmehl",
+    "name": "Dinkelmehl",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "mehl",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reismehl",
+    "name": "Reismehl",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "mehl",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "maisstaerke",
+    "name": "Maisstärke",
+    "synonyme": [
+      "Speisestärke",
+      "Maizena"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "staerke",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kartoffelstaerke",
+    "name": "Kartoffelstärke",
+    "synonyme": [
+      "Kartoffelmehl"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "staerke",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weissbrot",
+    "name": "Weißbrot / Toast",
+    "synonyme": [
+      "Toastbrot",
+      "Brötchen",
+      "Semmel",
+      "Weißbrot"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "brot",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "dinkel-sauerteigbrot",
+    "name": "Dinkel-Sauerteigbrot",
+    "synonyme": [
+      "Dinkelbrot"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Sauerteig: länger fermentiert",
+    "ersatzgruppe": "brot",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "roggenbrot",
+    "name": "Roggenbrot (Sauerteig)",
+    "synonyme": [
+      "Roggenmischbrot",
+      "Schwarzbrot"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Sauerteig: länger fermentiert",
+    "ersatzgruppe": "brot",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reiswaffeln",
+    "name": "Reiswaffeln",
+    "synonyme": [
+      "Reiscracker"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "cornflakes",
+    "name": "Cornflakes",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Zutatenliste prüfen (Malzextrakt)",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "paniermehl",
+    "name": "Paniermehl",
+    "synonyme": [
+      "Semmelbrösel",
+      "Semmelbrösel (Weizen)"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "haehnchenbrust",
+    "name": "Hähnchenbrust (frisch)",
+    "synonyme": [
+      "Hähnchen",
+      "Hühnchen",
+      "Hühnerbrust",
+      "Poulet"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "frisch kaufen, am selben Tag garen, Reste einfrieren",
+    "ersatzgruppe": "gefluegel",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "haehnchenschenkel",
+    "name": "Hähnchenschenkel (frisch)",
+    "synonyme": [
+      "Hühnerkeule",
+      "Hähnchenkeule"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "frisch kaufen, am selben Tag garen",
+    "ersatzgruppe": "gefluegel",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "putenbrust",
+    "name": "Putenbrust (frisch)",
+    "synonyme": [
+      "Pute",
+      "Truthahn"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "frisch kaufen, am selben Tag garen",
+    "ersatzgruppe": "gefluegel",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "rindfleisch",
+    "name": "Rindfleisch (frisch)",
+    "synonyme": [
+      "Rindersteak",
+      "Rinderbraten",
+      "Rind"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "kein Dry-Aged-Fleisch",
+    "ersatzgruppe": "rotes-fleisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "rinderhack",
+    "name": "Hackfleisch (frisch)",
+    "synonyme": [
+      "Rinderhack",
+      "Faschiertes",
+      "Gehacktes"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "sehr verderblich: am Kauftag verarbeiten",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "schweinefleisch",
+    "name": "Schweinefleisch (frisch)",
+    "synonyme": [
+      "Schweinefilet",
+      "Schnitzel",
+      "Schwein"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "teils als Liberator diskutiert, Belege schwach",
+    "ersatzgruppe": "rotes-fleisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "kalbfleisch",
+    "name": "Kalbfleisch (frisch)",
+    "synonyme": [
+      "Kalb"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "rotes-fleisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "lamm",
+    "name": "Lammfleisch (frisch)",
+    "synonyme": [
+      "Lamm"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "rotes-fleisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "kochschinken",
+    "name": "Kochschinken",
+    "synonyme": [
+      "gekochter Schinken",
+      "Schinken"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "frisch aufgeschnitten, nicht lange gelagert",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "gefluegelaufschnitt",
+    "name": "Geflügelaufschnitt",
+    "synonyme": [
+      "Putenaufschnitt",
+      "Hähnchenaufschnitt"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "bruehwurst",
+    "name": "Brühwurst",
+    "synonyme": [
+      "Wiener",
+      "Frankfurter",
+      "Fleischwurst",
+      "Lyoner"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "rohschinken",
+    "name": "Rohschinken",
+    "synonyme": [
+      "Parmaschinken",
+      "Serranoschinken",
+      "Schwarzwälder Schinken"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "salami",
+    "name": "Salami",
+    "synonyme": [
+      "Rohwurst",
+      "Chorizo",
+      "Pepperoni-Wurst"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "speck",
+    "name": "Speck",
+    "synonyme": [
+      "Bacon",
+      "Frühstücksspeck",
+      "Pancetta"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "weissfisch",
+    "name": "Weißfisch (fangfrisch oder TK)",
+    "synonyme": [
+      "Kabeljau",
+      "Dorsch",
+      "Seelachs",
+      "Alaska-Seelachs"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "nur fangfrisch oder direkt tiefgekühlt; sonst Stufe 3",
+    "ersatzgruppe": "fisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "lachs",
+    "name": "Lachs (TK)",
+    "synonyme": [
+      "Lachsfilet"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "tiefgekühlt kaufen, gefroren garen",
+    "ersatzgruppe": "fisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "forelle",
+    "name": "Forelle (fangfrisch)",
+    "synonyme": [
+      "Forellenfilet"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "nur fangfrisch",
+    "ersatzgruppe": "fisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "fischstaebchen",
+    "name": "Fischstäbchen",
+    "synonyme": [],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Panade enthält Weizen",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "thunfisch-dose",
+    "name": "Thunfisch (Dose)",
+    "synonyme": [
+      "Thunfisch"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "raeucherfisch",
+    "name": "Räucherfisch",
+    "synonyme": [
+      "Räucherlachs",
+      "Räuchermakrele",
+      "Bückling"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "sardellen",
+    "name": "Sardellen / Sardinen (Konserve)",
+    "synonyme": [
+      "Anchovis",
+      "Sardinen"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "hering",
+    "name": "Hering (mariniert)",
+    "synonyme": [
+      "Matjes",
+      "Bismarckhering",
+      "Rollmops"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "garnelen",
+    "name": "Garnelen",
+    "synonyme": [
+      "Shrimps",
+      "Crevetten",
+      "Krabben",
+      "Scampi"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "muscheln",
+    "name": "Muscheln",
+    "synonyme": [
+      "Miesmuscheln",
+      "Venusmuscheln"
+    ],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "milch",
+    "name": "Kuhmilch",
+    "synonyme": [
+      "Milch",
+      "Vollmilch",
+      "fettarme Milch"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Laktose",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "milch-laktosefrei",
+    "name": "Laktosefreie Milch",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "haferdrink",
+    "name": "Haferdrink",
+    "synonyme": [
+      "Hafermilch"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reisdrink",
+    "name": "Reisdrink",
+    "synonyme": [
+      "Reismilch"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mandeldrink",
+    "name": "Mandeldrink",
+    "synonyme": [
+      "Mandelmilch"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sojadrink",
+    "name": "Sojadrink",
+    "synonyme": [
+      "Sojamilch"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "aus Sojaprotein FODMAP-ärmer als aus ganzen Bohnen",
+    "ersatzgruppe": "milch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "synonyme": [
+      "Süßrahmbutter"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sahne",
+    "name": "Sahne",
+    "synonyme": [
+      "Schlagsahne",
+      "Rahm",
+      "Schlagobers",
+      "Kochsahne"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "saure-sahne",
+    "name": "Saure Sahne / Schmand",
+    "synonyme": [
+      "Sauerrahm",
+      "Schmand",
+      "Crème fraîche"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "gesäuert",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "buttermilch",
+    "name": "Buttermilch",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "gesäuert",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "joghurt",
+    "name": "Naturjoghurt",
+    "synonyme": [
+      "Joghurt"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "frisch und nicht lange gelagert",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "joghurt-laktosefrei",
+    "name": "Laktosefreier Joghurt",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "quark",
+    "name": "Quark",
+    "synonyme": [
+      "Topfen",
+      "Magerquark",
+      "Speisequark"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "huettenkaese",
+    "name": "Hüttenkäse",
+    "synonyme": [
+      "Körniger Frischkäse",
+      "Cottage Cheese"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "frischkaese",
+    "name": "Frischkäse",
+    "synonyme": [
+      "Doppelrahmfrischkäse"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ricotta",
+    "name": "Ricotta",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mascarpone",
+    "name": "Mascarpone",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "butterkaese",
+    "name": "Junger Gouda / Butterkäse",
+    "synonyme": [
+      "Butterkäse",
+      "junger Gouda"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur jung (wenige Wochen gereift)",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "emmentaler",
+    "name": "Emmentaler",
+    "synonyme": [
+      "Bergkäse (jung)"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "feta",
+    "name": "Feta",
+    "synonyme": [
+      "Schafskäse",
+      "Hirtenkäse"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gouda-alt",
+    "name": "Alter Gouda",
+    "synonyme": [
+      "mittelalter Gouda",
+      "Cheddar"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "parmesan",
+    "name": "Parmesan",
+    "synonyme": [
+      "Parmigiano",
+      "Grana Padano",
+      "Hartkäse"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "camembert",
+    "name": "Camembert / Brie",
+    "synonyme": [
+      "Camembert",
+      "Brie",
+      "Weichkäse mit Schimmel"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "blauschimmelkaese",
+    "name": "Blauschimmelkäse",
+    "synonyme": [
+      "Gorgonzola",
+      "Roquefort"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ei",
+    "name": "Hühnerei",
+    "synonyme": [
+      "Ei",
+      "Eier"
+    ],
+    "kategorie": "Eier",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "rohes Eiweiß gilt als Liberator; durchgegart meist besser verträglich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "eigelb",
+    "name": "Eigelb",
+    "synonyme": [
+      "Eidotter"
+    ],
+    "kategorie": "Eier",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "linsen-rot",
+    "name": "Rote Linsen",
+    "synonyme": [],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "gut abgespült aus der Dose FODMAP-ärmer",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "linsen",
+    "name": "Linsen",
+    "synonyme": [
+      "Tellerlinsen",
+      "Berglinsen"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kichererbsen",
+    "name": "Kichererbsen",
+    "synonyme": [],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kidneybohnen",
+    "name": "Kidneybohnen",
+    "synonyme": [
+      "rote Bohnen"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weisse-bohnen",
+    "name": "Weiße Bohnen",
+    "synonyme": [
+      "Cannellini"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "erbsen",
+    "name": "Erbsen",
+    "synonyme": [
+      "grüne Erbsen",
+      "Zuckerschoten",
+      "Kaiserschoten"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "kommt in keinem Rezept vor",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sojabohnen",
+    "name": "Sojabohnen",
+    "synonyme": [
+      "Edamame"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tofu",
+    "name": "Tofu (fest)",
+    "synonyme": [
+      "Tofu"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "walnuss",
+    "name": "Walnüsse",
+    "synonyme": [
+      "Walnuss"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "haselnuss",
+    "name": "Haselnüsse",
+    "synonyme": [
+      "Haselnuss"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "cashew",
+    "name": "Cashewkerne",
+    "synonyme": [
+      "Cashew"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "erdnuss",
+    "name": "Erdnüsse",
+    "synonyme": [
+      "Erdnuss",
+      "Erdnussbutter"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pistazie",
+    "name": "Pistazien",
+    "synonyme": [
+      "Pistazie"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mandel",
+    "name": "Mandeln",
+    "synonyme": [
+      "Mandel",
+      "gemahlene Mandeln"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "macadamia",
+    "name": "Macadamianüsse",
+    "synonyme": [
+      "Macadamia"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sesam",
+    "name": "Sesam",
+    "synonyme": [
+      "Tahin"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sonnenblumenkerne",
+    "name": "Sonnenblumenkerne",
+    "synonyme": [],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kuerbiskerne",
+    "name": "Kürbiskerne",
+    "synonyme": [],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "leinsamen",
+    "name": "Leinsamen",
+    "synonyme": [
+      "Leinsaat"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "chiasamen",
+    "name": "Chiasamen",
+    "synonyme": [
+      "Chia"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kokosraspeln",
+    "name": "Kokosraspeln",
+    "synonyme": [
+      "Kokosflocken",
+      "Kokosmilch"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "salz",
+    "name": "Salz",
+    "synonyme": [
+      "Speisesalz",
+      "Meersalz",
+      "Jodsalz"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "pfeffer",
+    "name": "Pfeffer (schwarz)",
+    "synonyme": [
+      "Pfeffer",
+      "schwarzer Pfeffer"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf – sparsam verwenden",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "paprikapulver",
+    "name": "Paprikapulver edelsüß",
+    "synonyme": [
+      "Paprikapulver",
+      "Paprika edelsüß"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020",
+      "maintz2007"
+    ]
+  },
+  {
+    "id": "chili",
+    "name": "Chili / Cayennepfeffer",
+    "synonyme": [
+      "Chili",
+      "Cayennepfeffer",
+      "Peperoncino",
+      "Chiliflocken"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020",
+      "maintz2007"
+    ]
+  },
+  {
+    "id": "curry",
+    "name": "Currypulver",
+    "synonyme": [
+      "Curry"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Mischungen enthalten oft Knoblauch/Zwiebel",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020",
+      "maintz2007"
+    ]
+  },
+  {
+    "id": "zimt",
+    "name": "Zimt",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "muskat",
+    "name": "Muskatnuss",
+    "synonyme": [
+      "Muskat"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "kurkuma",
+    "name": "Kurkuma",
+    "synonyme": [
+      "Gelbwurz"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "ingwer",
+    "name": "Ingwer (frisch)",
+    "synonyme": [
+      "Ingwer"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "kreuzkuemmel",
+    "name": "Kreuzkümmel",
+    "synonyme": [
+      "Cumin"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "kuemmel",
+    "name": "Kümmel",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "oregano",
+    "name": "Oregano",
+    "synonyme": [
+      "Dost"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "thymian",
+    "name": "Thymian",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "rosmarin",
+    "name": "Rosmarin",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "basilikum",
+    "name": "Basilikum",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "petersilie",
+    "name": "Petersilie",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "dill",
+    "name": "Dill",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "schnittlauch",
+    "name": "Schnittlauch",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "koriander",
+    "name": "Koriander (Blätter)",
+    "synonyme": [
+      "Koriandergrün"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "minze",
+    "name": "Minze",
+    "synonyme": [
+      "Pfefferminze"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "lorbeer",
+    "name": "Lorbeerblatt",
+    "synonyme": [
+      "Lorbeer"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "vanille",
+    "name": "Vanille",
+    "synonyme": [
+      "Vanilleschote",
+      "Vanilleextrakt"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "rapsoel",
+    "name": "Rapsöl",
+    "synonyme": [
+      "Speiseöl",
+      "Pflanzenöl",
+      "Öl"
+    ],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "oel",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "olivenoel",
+    "name": "Olivenöl",
+    "synonyme": [],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "oel",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "sonnenblumenoel",
+    "name": "Sonnenblumenöl",
+    "synonyme": [],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "ersatzgruppe": "oel",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "kokosoel",
+    "name": "Kokosöl",
+    "synonyme": [
+      "Kokosfett"
+    ],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "margarine",
+    "name": "Margarine",
+    "synonyme": [],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "zucker",
+    "name": "Zucker",
+    "synonyme": [
+      "Haushaltszucker",
+      "Rohrzucker"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ahornsirup",
+    "name": "Ahornsirup",
+    "synonyme": [],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "honig",
+    "name": "Honig",
+    "synonyme": [],
+    "kategorie": "Süßes",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "schokolade",
+    "name": "Schokolade / Kakao",
+    "synonyme": [
+      "Kakao",
+      "Zartbitterschokolade",
+      "Kakaopulver"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 2,
+    "warnmarken": [
+      "L",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "marmelade",
+    "name": "Konfitüre (verträgliche Frucht)",
+    "synonyme": [
+      "Marmelade",
+      "Konfitüre"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Stufe hängt von der Frucht ab, z. B. Heidelbeere ok, Erdbeere nicht",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "wasser",
+    "name": "Wasser",
+    "synonyme": [
+      "Leitungswasser",
+      "Mineralwasser"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kaffee",
+    "name": "Kaffee",
+    "synonyme": [],
+    "kategorie": "Getränke",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "individuell sehr unterschiedlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "schwarztee",
+    "name": "Schwarztee",
+    "synonyme": [
+      "Tee"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 2,
+    "warnmarken": [
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gruentee",
+    "name": "Grüntee",
+    "synonyme": [
+      "Grüner Tee",
+      "Matcha"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 2,
+    "warnmarken": [
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pfefferminztee",
+    "name": "Pfefferminztee",
+    "synonyme": [
+      "Kräutertee"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "apfelsaft",
+    "name": "Apfelsaft",
+    "synonyme": [],
+    "kategorie": "Getränke",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "orangensaft",
+    "name": "Orangensaft",
+    "synonyme": [
+      "O-Saft"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "rotwein",
+    "name": "Rotwein",
+    "synonyme": [],
+    "kategorie": "Getränke",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Alkohol hemmt zusätzlich den Histaminabbau",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weisswein",
+    "name": "Weißwein",
+    "synonyme": [],
+    "kategorie": "Getränke",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Alkohol hemmt zusätzlich den Histaminabbau",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sekt",
+    "name": "Sekt",
+    "synonyme": [
+      "Prosecco",
+      "Champagner"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "bier",
+    "name": "Bier",
+    "synonyme": [],
+    "kategorie": "Getränke",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "branntweinessig",
+    "name": "Branntweinessig",
+    "synonyme": [
+      "Tafelessig",
+      "Haushaltsessig"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "weinessig",
+    "name": "Weinessig / Balsamico",
+    "synonyme": [
+      "Balsamico",
+      "Rotweinessig",
+      "Weißweinessig"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "apfelessig",
+    "name": "Apfelessig",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sojasauce",
+    "name": "Sojasauce",
+    "synonyme": [
+      "Sojasoße",
+      "Shoyu"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "fermentiert",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "senf",
+    "name": "Senf",
+    "synonyme": [
+      "Mittelscharfer Senf"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "enthält Essig",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ketchup",
+    "name": "Ketchup",
+    "synonyme": [
+      "Tomatenketchup"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mayonnaise",
+    "name": "Mayonnaise",
+    "synonyme": [
+      "Mayo"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "enthält Ei und Essig",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hefeextrakt",
+    "name": "Hefeextrakt",
+    "synonyme": [
+      "Würzpaste"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "in vielen Fertigprodukten und Brühen",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gemuesebruehe",
+    "name": "Gemüsebrühe (Pulver)",
+    "synonyme": [
+      "Brühe",
+      "Bouillon"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "oft Hefeextrakt und Zwiebel; selbstgekochte Brühe besser",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hefe",
+    "name": "Backhefe",
+    "synonyme": [
+      "Hefe",
+      "Germ",
+      "Trockenhefe"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "in gebackenem Teig meist unproblematisch; Hefeextrakt dagegen meiden",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "backpulver",
+    "name": "Backpulver",
+    "synonyme": [
+      "Weinsteinbackpulver"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gelatine",
+    "name": "Gelatine",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  }
+]

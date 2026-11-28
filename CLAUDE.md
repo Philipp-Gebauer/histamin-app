@@ -1,0 +1,156 @@
+# Histamin-App – Projektanleitung für Claude Code
+
+Private Progressive Web App (PWA) für histaminarmes Kochen in einer Familie
+(6–10 Geräte, iPhone und Android), FODMAP optional.
+Nicht öffentlich im App Store, Betrieb 0 €. Sprache der App: nur Deutsch.
+
+Planungsdokument (Quelle aller Entscheidungen):
+https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
+
+## Grundsatzentscheidungen
+
+- Hauptkriterium **Histamin** (Stufen 0–3). **FODMAP** ist Zusatz, im Profil
+  standardmäßig AUS, per Schalter zuschaltbar.
+- Daten: eigene, kuratierte Liste aus Fachliteratur. KEINE Daten aus der
+  Monash-App oder der SIGHI-Liste kopieren (urheberrechtlich geschützt).
+  Nur die Methodik (Stufen 0–3, Warnmarken) ist übernommen.
+- Keine Konten, kein Backend, keine persönlichen Daten auf einem Server.
+  Vorrat, Profil, Favoriten, persönliche Ausnahmen liegen lokal (IndexedDB).
+- Keine Push-Nachrichten, kein App Store.
+- Hinweis in der App: ersetzt keine ärztliche Beratung, Verträglichkeit ist individuell.
+
+## Tech-Stack
+
+- React + TypeScript, Vite
+- vite-plugin-pwa (installierbar, offline, Auto-Update)
+- Tailwind CSS
+- Fuse.js für unscharfe Suche (Tippfehler, Synonyme)
+- Dexie.js (IndexedDB) für lokalen Speicher
+- Später (Phase 4): zxing-wasm für Barcode-Scan, Open Food Facts API
+- Hosting: GitHub Pages via GitHub Actions (Vite `base` auf den Repo-Namen setzen)
+
+## Ordnerstruktur
+
+```
+src/
+  data/            foods.json, dishes.json, recipes.json, sources.json
+  domain/          types.ts, rating.ts (Bewertungsregeln), pantry.ts (Vorratslogik)
+  db/              dexie.ts (Profil, Vorrat, Favoriten, Ausnahmen)
+  features/
+    recipes/       Rezepte-Reiter
+    check/         Check-Reiter (Zutat / Produkt / Restaurantgericht)
+    pantry/        Vorrat-Reiter
+    knowledge/     Wissen & Quellen
+  components/      gemeinsame UI (StufenBadge, FodmapAmpel, BottomNav …)
+tests/             Vitest-Tests für domain/
+```
+
+## Datenmodell (src/domain/types.ts)
+
+```ts
+type HistaminStufe = 0 | 1 | 2 | 3;
+// 0 gut verträglich · 1 in üblichen Mengen meist ok · 2 oft unverträglich · 3 meiden
+type Warnmarke = 'H' | 'L' | 'A' | 'B';
+// H histaminreich/verderblich · L Liberator · A andere biogene Amine · B DAO-Hemmer
+type Ampel = 'gruen' | 'gelb' | 'rot';
+type Sicherheit = 'gut_belegt' | 'uneinheitlich';
+
+interface Zutat {
+  id: string;                 // 'karotte'
+  name: string;               // 'Karotte'
+  synonyme: string[];         // ['Möhre', 'Rüebli']
+  kategorie: string;          // 'Gemüse'
+  histamin: HistaminStufe;
+  warnmarken: Warnmarke[];
+  fodmap: { ampel: Ampel; gruenBisG?: number; rotAbG?: number };
+  sicherheit: Sicherheit;
+  notiz?: string;             // 'nur frisch', 'gegart besser verträglich'
+  ersatzgruppe?: string;      // 'getreide-beilage' → Reis ↔ Hirse
+  quellen: string[];          // IDs aus sources.json
+}
+
+interface Gericht {           // Fertigprodukt oder Restaurantgericht
+  id: string; name: string;
+  art: 'fertigprodukt' | 'restaurant';
+  zutaten: string[];          // Zutat-IDs, typische Zusammensetzung
+  bestelltipps: string[];     // 'ohne Parmesan bestellen'
+  alternativen: string[];     // Gericht- oder Rezept-IDs
+}
+
+interface Rezept {
+  id: string; titel: string; portionen: number; minuten: number;
+  mahlzeit: 'fruehstueck' | 'mittag' | 'abend' | 'snack';
+  zutaten: { id: string; mengeG: number; optional?: boolean }[];
+  schritte: string[];
+  tags: string[];             // 'mild', 'schnell', 'resteverwertung'
+}
+
+interface Quelle { id: string; autoren: string; jahr: number; titel: string;
+  zeitschrift: string; link: string; }
+```
+
+Stufen von Rezepten und Gerichten werden NIE gespeichert, immer berechnet.
+
+## Bewertungsregeln (src/domain/rating.ts)
+
+1. Histaminstufe eines Rezepts/Gerichts = MAXIMUM der Zutaten-Stufen (kein Durchschnitt).
+2. Warnmarken aller Zutaten werden vereinigt angezeigt.
+3. FODMAP-Ampel = schlechteste Ampel bei Rezeptmenge pro Portion (nur wenn FODMAP an).
+4. Persönliche Ausnahmen ('vertrage ich' / 'vertrage ich nicht') überschreiben die Standardstufe.
+5. Rezepte mit Fleisch/Fisch zeigen Frische-Hinweis (frisch kaufen, Reste einfrieren).
+6. Jede Bewertung zeigt ihre Sicherheit und die Quellen.
+
+## Vorratslogik (src/domain/pantry.ts)
+
+1. Grundvorrat (Salz, Öl, Wasser, Zucker + vom Nutzer gewählte Basics) gilt als vorhanden.
+2. Rezepte mit Stufe ≥ 2 oder persönlichem 'vertrage ich nicht' fallen raus;
+   bei FODMAP an auch rote Ampel.
+3. Abdeckung = Anteil vorhandener Pflichtzutaten (optionale zählen nicht).
+4. 'Jetzt kochbar' = 100 % Abdeckung; Sortierung: Favorit, Zeit, verbrauchter Vorrat.
+5. 'Fast kochbar' = genau 1–2 fehlende Zutaten, fehlende werden genannt.
+6. Einkaufstipp: pro fehlender Zutat zählen, wie viele Rezepte sie freischaltet.
+7. Ersatz über `ersatzgruppe`: Rezept zählt als kochbar mit Hinweis.
+
+Alles läuft im Browser, kein Server.
+
+## Rezeptregeln
+
+- Rezepte mild würzen; kräftige Würzung höchstens als optionale Zutat.
+- Keine Rezepte mit Erbsen.
+- Schwerpunkte: Reis mit Hühnchen, Nudeln (z. B. Tortellini), Kartoffelgerichte, Porridge.
+- Tortellini: Warnung, gekaufte Füllungen enthalten oft Rohschinken oder
+  gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
+- Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
+
+## Fahrplan
+
+1. **Datenbasis:** ca. 200 Zutaten, 30 Gerichte, 40 Rezepte, sources.json.
+   Jede Zutat mit Quellen-ID. Unsichere Einträge als `uneinheitlich` markieren.
+   Prüfpunkt: Die Liste wird von den Nutzern gegengelesen.
+2. **Grundgerüst (MVP):** vier Reiter funktionsfähig, schlichtes Layout, PWA, offline.
+   Prüfpunkt: Test auf iPhone (Safari → Zum Home-Bildschirm) und Android.
+3. **Grafisches Design:** Entwürfe abstimmen, dann umsetzen.
+4. **Launch & Extras:** GitHub Pages, Installation bei der Familie;
+   optional Barcode-Scan, Vorrat zwischen Geräten per Link/QR teilen.
+
+## Konventionen
+
+- Code und Bezeichner auf Deutsch, wo es um Fachbegriffe geht (Zutat, Stufe),
+  sonst übliches Englisch; UI-Texte nur Deutsch.
+- `domain/` ist reine Logik ohne React und hat Vitest-Tests.
+- Vor jedem Commit: `npm run lint`, `npm run test`, `npm run build`.
+- Keine neuen Abhängigkeiten ohne Rückfrage.
+
+## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)
+
+- Reese I. et al. (2017), Allergo J Int 26:72–79 – Leitlinie Histamin
+- Maintz L., Novak N. (2007), Am J Clin Nutr 85:1185–1196
+- Comas-Basté O. et al. (2020), Biomolecules 10:1181
+- Sánchez-Pérez S. et al. (2021), Nutrients 13:1395
+- Hrubisko M. et al. (2021), Nutrients 13:2228
+- Gibson P.R., Shepherd S.J. (2010), J Gastroenterol Hepatol 25:252–258
+- Muir J.G. et al. (2007), J Agric Food Chem 55:6619–6627
+- Biesiekierski J.R. et al. (2011), J Hum Nutr Diet 24:154–176
+- Halmos E.P. et al. (2014), Gastroenterology 146:67–75
+
+DOIs/Links vor Übernahme in sources.json einzeln prüfen.

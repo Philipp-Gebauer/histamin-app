@@ -1,0 +1,627 @@
+[
+  {
+    "id": "pizza-margherita",
+    "name": "Pizza Margherita",
+    "art": "restaurant",
+    "zutaten": [
+      "weizenmehl",
+      "hefe",
+      "passata",
+      "mozzarella",
+      "olivenoel",
+      "basilikum"
+    ],
+    "bestelltipps": [
+      "als Pizza bianca (ohne Tomatensoße) mit Mozzarella und Gemüse bestellen",
+      "ohne Salami, Schinken und Parmesan"
+    ],
+    "alternativen": [
+      "pizza-salami",
+      "nudeln-zucchini-ricotta"
+    ]
+  },
+  {
+    "id": "pizza-salami",
+    "name": "Pizza Salami",
+    "art": "restaurant",
+    "zutaten": [
+      "weizenmehl",
+      "hefe",
+      "passata",
+      "mozzarella",
+      "salami",
+      "olivenoel"
+    ],
+    "bestelltipps": [
+      "Salami durch frisch gegartes Hähnchen oder Gemüse ersetzen lassen",
+      "Tomatensoße weglassen (Pizza bianca)"
+    ],
+    "alternativen": [
+      "pizza-margherita"
+    ]
+  },
+  {
+    "id": "spaghetti-bolognese",
+    "name": "Spaghetti Bolognese",
+    "art": "restaurant",
+    "zutaten": [
+      "nudeln",
+      "rinderhack",
+      "passata",
+      "tomatenmark",
+      "zwiebel",
+      "karotte",
+      "rotwein",
+      "parmesan"
+    ],
+    "bestelltipps": [
+      "Hackfleischsoßen werden oft lange warmgehalten – besser meiden",
+      "Alternative: Nudeln mit Sahnesoße und Hähnchen, ohne Parmesan"
+    ],
+    "alternativen": [
+      "nudeln-haehnchen-brokkoli"
+    ]
+  },
+  {
+    "id": "spaghetti-carbonara",
+    "name": "Spaghetti Carbonara",
+    "art": "restaurant",
+    "zutaten": [
+      "nudeln",
+      "speck",
+      "ei",
+      "parmesan",
+      "pfeffer"
+    ],
+    "bestelltipps": [
+      "Speck und Parmesan sind kaum herauszunehmen – anderes Gericht wählen"
+    ],
+    "alternativen": [
+      "nudeln-haehnchen-brokkoli",
+      "nudeln-zucchini-ricotta"
+    ]
+  },
+  {
+    "id": "lasagne",
+    "name": "Lasagne",
+    "art": "restaurant",
+    "zutaten": [
+      "nudeln",
+      "rinderhack",
+      "passata",
+      "tomatenmark",
+      "milch",
+      "butter",
+      "weizenmehl",
+      "parmesan"
+    ],
+    "bestelltipps": [
+      "meist vorgebacken und aufgewärmt – besser meiden"
+    ],
+    "alternativen": [
+      "nudelauflauf-brokkoli"
+    ]
+  },
+  {
+    "id": "tortellini-panna",
+    "name": "Tortellini alla panna",
+    "art": "restaurant",
+    "zutaten": [
+      "eiernudeln",
+      "rohschinken",
+      "parmesan",
+      "sahne",
+      "kochschinken"
+    ],
+    "bestelltipps": [
+      "nach der Füllung fragen: Rohschinken und Parmesan sind häufig",
+      "Sahnesoße ohne Schinken und ohne Parmesan bestellen",
+      "zu Hause: Tortellini mit selbstgemachter Ricotta- oder Hähnchenfüllung"
+    ],
+    "alternativen": [
+      "tortellini-ricotta",
+      "tortellini-haehnchen"
+    ]
+  },
+  {
+    "id": "risotto-pilze",
+    "name": "Pilzrisotto",
+    "art": "restaurant",
+    "zutaten": [
+      "reis",
+      "champignon",
+      "zwiebel",
+      "weisswein",
+      "butter",
+      "parmesan"
+    ],
+    "bestelltipps": [
+      "ohne Parmesan und ohne Wein zubereiten lassen, falls möglich"
+    ],
+    "alternativen": [
+      "haehnchen-sahne-reis"
+    ]
+  },
+  {
+    "id": "schnitzel-pommes",
+    "name": "Schnitzel mit Pommes",
+    "art": "restaurant",
+    "zutaten": [
+      "schweinefleisch",
+      "paniermehl",
+      "ei",
+      "weizenmehl",
+      "kartoffel",
+      "sonnenblumenoel",
+      "salz",
+      "zitrone"
+    ],
+    "bestelltipps": [
+      "ohne Soße bestellen (Jäger- und Rahmsoßen oft mit Pilzen, Wein, Brühe)",
+      "Ketchup und Mayonnaise weglassen",
+      "Zitrone ist Geschmackssache – kleine Mengen meist ok"
+    ],
+    "alternativen": [
+      "putengeschnetzeltes-reis"
+    ]
+  },
+  {
+    "id": "gebratener-reis-china",
+    "name": "Gebratener Reis mit Hähnchen (China-Restaurant)",
+    "art": "restaurant",
+    "zutaten": [
+      "reis",
+      "haehnchenbrust",
+      "ei",
+      "sojasauce",
+      "fruehlingszwiebel-gruen",
+      "karotte",
+      "rapsoel"
+    ],
+    "bestelltipps": [
+      "ohne Sojasauce und ohne Glutamat bitten",
+      "gekochten Reis vom Vortag nicht nachbestellen – beim Lieferdienst lieber meiden"
+    ],
+    "alternativen": [
+      "gebratener-reis-ei",
+      "reis-haehnchen-karotten"
+    ]
+  },
+  {
+    "id": "sushi",
+    "name": "Sushi",
+    "art": "restaurant",
+    "zutaten": [
+      "reis",
+      "lachs",
+      "branntweinessig",
+      "zucker",
+      "sojasauce"
+    ],
+    "bestelltipps": [
+      "roher Fisch ist riskant – Gurken-Maki (Kappa) wählen",
+      "Sojasauce und eingelegten Ingwer weglassen"
+    ],
+    "alternativen": [
+      "lachs-reis-brokkoli"
+    ]
+  },
+  {
+    "id": "chicken-tikka-masala",
+    "name": "Chicken Tikka Masala",
+    "art": "restaurant",
+    "zutaten": [
+      "haehnchenbrust",
+      "joghurt",
+      "passata",
+      "sahne",
+      "curry",
+      "chili",
+      "zwiebel",
+      "knoblauch",
+      "ingwer"
+    ],
+    "bestelltipps": [
+      "ausdrücklich mild bestellen",
+      "Alternative: Korma oder Butter Chicken nur, wenn ohne Tomate",
+      "Reis dazu ist unproblematisch"
+    ],
+    "alternativen": [
+      "kurkuma-haehnchen-reis"
+    ]
+  },
+  {
+    "id": "doener",
+    "name": "Döner Kebab",
+    "art": "restaurant",
+    "zutaten": [
+      "weissbrot",
+      "kalbfleisch",
+      "kopfsalat",
+      "tomate",
+      "zwiebel",
+      "joghurt",
+      "chili",
+      "rotkohl"
+    ],
+    "bestelltipps": [
+      "ohne Tomate und ohne scharfe Soße bestellen",
+      "Fleischspieß wird lange warmgehalten – an gut besuchtem Imbiss kaufen",
+      "Hähnchen-Döner wählen, wenn frisch geschnitten"
+    ],
+    "alternativen": [
+      "kartoffel-pute-pfanne"
+    ]
+  },
+  {
+    "id": "burger",
+    "name": "Cheeseburger",
+    "art": "restaurant",
+    "zutaten": [
+      "weissbrot",
+      "rinderhack",
+      "kopfsalat",
+      "tomate",
+      "gouda-alt",
+      "ketchup",
+      "senf",
+      "essiggurke"
+    ],
+    "bestelltipps": [
+      "ohne Käse, Ketchup, Senf, Gurke und Tomate bestellen",
+      "Chicken-Burger mit frischem Hähnchen wählen"
+    ],
+    "alternativen": [
+      "kartoffelpueree-haehnchen"
+    ]
+  },
+  {
+    "id": "caesar-salad",
+    "name": "Caesar Salad",
+    "art": "restaurant",
+    "zutaten": [
+      "kopfsalat",
+      "haehnchenbrust",
+      "parmesan",
+      "sardellen",
+      "ei",
+      "weissbrot",
+      "olivenoel"
+    ],
+    "bestelltipps": [
+      "Dressing weglassen (Sardellen, Parmesan), nur Öl und Salz",
+      "ohne Parmesan bestellen"
+    ],
+    "alternativen": [
+      "quinoa-gurken-salat"
+    ]
+  },
+  {
+    "id": "griechischer-salat",
+    "name": "Griechischer Salat",
+    "art": "restaurant",
+    "zutaten": [
+      "gurke",
+      "tomate",
+      "feta",
+      "oliven",
+      "zwiebel",
+      "olivenoel"
+    ],
+    "bestelltipps": [
+      "ohne Tomate, Oliven und Feta bestellen – bleibt Gurkensalat",
+      "Dressing nur mit Öl und Salz"
+    ],
+    "alternativen": [
+      "gurkensalat-dill"
+    ]
+  },
+  {
+    "id": "gyros",
+    "name": "Gyros mit Tzatziki",
+    "art": "restaurant",
+    "zutaten": [
+      "schweinefleisch",
+      "zwiebel",
+      "joghurt",
+      "gurke",
+      "knoblauch",
+      "kartoffel",
+      "paprikapulver"
+    ],
+    "bestelltipps": [
+      "Tzatziki ist meist ok, Knoblauch bei FODMAP beachten",
+      "Pommes oder Reis als Beilage"
+    ],
+    "alternativen": [
+      "kartoffel-pute-pfanne"
+    ]
+  },
+  {
+    "id": "fish-and-chips",
+    "name": "Fish & Chips",
+    "art": "restaurant",
+    "zutaten": [
+      "weissfisch",
+      "weizenmehl",
+      "bier",
+      "kartoffel",
+      "sonnenblumenoel",
+      "weinessig"
+    ],
+    "bestelltipps": [
+      "Frische des Fisches ist unklar – nur in guten Fischrestaurants",
+      "Essig weglassen"
+    ],
+    "alternativen": [
+      "seelachs-petersilienkartoffeln"
+    ]
+  },
+  {
+    "id": "ramen",
+    "name": "Ramen",
+    "art": "restaurant",
+    "zutaten": [
+      "nudeln",
+      "haehnchenbrust",
+      "sojasauce",
+      "ei",
+      "fruehlingszwiebel-gruen",
+      "hefeextrakt"
+    ],
+    "bestelltipps": [
+      "Brühen enthalten meist Sojasauce, Miso oder Fischbrühe – besser meiden"
+    ],
+    "alternativen": [
+      "huehnernudelsuppe"
+    ]
+  },
+  {
+    "id": "currywurst",
+    "name": "Currywurst mit Pommes",
+    "art": "restaurant",
+    "zutaten": [
+      "bruehwurst",
+      "ketchup",
+      "curry",
+      "kartoffel",
+      "sonnenblumenoel"
+    ],
+    "bestelltipps": [
+      "Wurst und Currysoße meiden; nur Pommes ohne Soße bestellen"
+    ],
+    "alternativen": [
+      "bratkartoffeln-spiegelei"
+    ]
+  },
+  {
+    "id": "flammkuchen",
+    "name": "Flammkuchen Elsässer Art",
+    "art": "restaurant",
+    "zutaten": [
+      "weizenmehl",
+      "saure-sahne",
+      "speck",
+      "zwiebel"
+    ],
+    "bestelltipps": [
+      "vegetarisch ohne Speck bestellen, z. B. mit Lauch oder Kartoffel"
+    ],
+    "alternativen": [
+      "ofenkartoffeln-kraeuterquark"
+    ]
+  },
+  {
+    "id": "kaesespaetzle",
+    "name": "Käsespätzle",
+    "art": "restaurant",
+    "zutaten": [
+      "eiernudeln",
+      "emmentaler",
+      "zwiebel",
+      "butter"
+    ],
+    "bestelltipps": [
+      "gereifter Bergkäse – besser meiden",
+      "Spätzle mit Butter ohne Käse bestellen"
+    ],
+    "alternativen": [
+      "nudelauflauf-brokkoli"
+    ]
+  },
+  {
+    "id": "tortellini-schinken-fertig",
+    "name": "Tortellini mit Schinkenfüllung (Kühlregal)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "weizenmehl",
+      "ei",
+      "rohschinken",
+      "parmesan",
+      "paniermehl"
+    ],
+    "bestelltipps": [
+      "Zutatenliste prüfen: Rohschinken, Parmesan/Hartkäse, Hefeextrakt",
+      "gekaufte Füllungen enthalten fast immer gereiften Käse oder Rohschinken – selbst füllen ist sicherer"
+    ],
+    "alternativen": [
+      "tortellini-ricotta",
+      "tortellini-haehnchen"
+    ]
+  },
+  {
+    "id": "tortellini-ricotta-spinat-fertig",
+    "name": "Tortellini Ricotta-Spinat (Kühlregal)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "weizenmehl",
+      "ei",
+      "ricotta",
+      "spinat",
+      "parmesan"
+    ],
+    "bestelltipps": [
+      "Spinat und Hartkäse in der Füllung – meiden",
+      "selbstgemacht mit Ricotta und Kräutern statt Spinat"
+    ],
+    "alternativen": [
+      "tortellini-ricotta"
+    ]
+  },
+  {
+    "id": "tk-pizza",
+    "name": "Tiefkühlpizza Salami",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "weizenmehl",
+      "hefe",
+      "passata",
+      "gouda-alt",
+      "salami"
+    ],
+    "bestelltipps": [
+      "Salami und gereifter Käse – meiden"
+    ],
+    "alternativen": [
+      "pizza-margherita"
+    ]
+  },
+  {
+    "id": "instant-nudelsuppe",
+    "name": "Instant-Nudelsuppe",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "nudeln",
+      "hefeextrakt",
+      "gemuesebruehe",
+      "sojasauce"
+    ],
+    "bestelltipps": [
+      "Würzpulver enthält meist Hefeextrakt und Sojasauce – meiden"
+    ],
+    "alternativen": [
+      "huehnernudelsuppe"
+    ]
+  },
+  {
+    "id": "fischstaebchen-tk",
+    "name": "Fischstäbchen (TK)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "fischstaebchen",
+      "sonnenblumenoel"
+    ],
+    "bestelltipps": [
+      "gefroren direkt braten, nicht auftauen lassen",
+      "Reste nicht aufbewahren"
+    ],
+    "alternativen": [
+      "seelachs-petersilienkartoffeln"
+    ]
+  },
+  {
+    "id": "kartoffelpueree-pulver",
+    "name": "Kartoffelpüree (Fertigpulver)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "kartoffel",
+      "milch",
+      "muskat"
+    ],
+    "bestelltipps": [
+      "Zutatenliste auf Hefeextrakt und Aromen prüfen"
+    ],
+    "alternativen": [
+      "kartoffelpueree-haehnchen"
+    ]
+  },
+  {
+    "id": "tomatensauce-glas",
+    "name": "Tomatensoße (Glas)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "passata",
+      "tomatenmark",
+      "zwiebel",
+      "knoblauch",
+      "olivenoel",
+      "zucker"
+    ],
+    "bestelltipps": [
+      "Tomate konzentriert – meiden"
+    ],
+    "alternativen": [
+      "nudeln-kuerbis-sahne"
+    ]
+  },
+  {
+    "id": "pesto-glas",
+    "name": "Pesto alla Genovese (Glas)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "basilikum",
+      "olivenoel",
+      "parmesan",
+      "cashew",
+      "knoblauch"
+    ],
+    "bestelltipps": [
+      "Parmesan und Cashew – meiden",
+      "selbst mit Sonnenblumenkernen und ohne Käse machen"
+    ],
+    "alternativen": [
+      "nudeln-basilikum-pesto"
+    ]
+  },
+  {
+    "id": "fruchtjoghurt-erdbeer",
+    "name": "Erdbeer-Fruchtjoghurt",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "joghurt",
+      "erdbeere",
+      "zucker"
+    ],
+    "bestelltipps": [
+      "Erdbeere – meiden; Naturjoghurt mit Heidelbeeren wählen"
+    ],
+    "alternativen": [
+      "quark-heidelbeeren"
+    ]
+  },
+  {
+    "id": "schokomuesli",
+    "name": "Schokomüsli",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "haferflocken",
+      "schokolade",
+      "zucker",
+      "haselnuss"
+    ],
+    "bestelltipps": [
+      "Kakao und Nüsse – besser reine Haferflocken"
+    ],
+    "alternativen": [
+      "porridge-heidelbeeren"
+    ]
+  },
+  {
+    "id": "haehnchen-nuggets-tk",
+    "name": "Hähnchen-Nuggets (TK)",
+    "art": "fertigprodukt",
+    "zutaten": [
+      "haehnchenbrust",
+      "paniermehl",
+      "sonnenblumenoel",
+      "salz"
+    ],
+    "bestelltipps": [
+      "Zutatenliste auf Hefeextrakt und Gewürzmischungen prüfen",
+      "gefroren zubereiten, Reste nicht aufbewahren"
+    ],
+    "alternativen": [
+      "reis-haehnchen-karotten"
+    ]
+  }
+]

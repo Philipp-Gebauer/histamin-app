@@ -1,0 +1,74 @@
+[
+  {
+    "id": "reese2017",
+    "autoren": "Reese I., Ballmer-Weber B., Beyer K., Fuchs T., Kleine-Tebbe J., Klimek L., Lepp U., Niggemann B., Saloga J., Schäfer C., Werfel T., Zuberbier T., Worm M.",
+    "jahr": 2017,
+    "titel": "German guideline for the management of adverse reactions to ingested histamine",
+    "zeitschrift": "Allergo Journal International 26:72–79",
+    "link": "https://doi.org/10.1007/s40629-017-0011-5"
+  },
+  {
+    "id": "maintz2007",
+    "autoren": "Maintz L., Novak N.",
+    "jahr": 2007,
+    "titel": "Histamine and histamine intolerance",
+    "zeitschrift": "American Journal of Clinical Nutrition 85:1185–1196",
+    "link": "https://doi.org/10.1093/ajcn/85.5.1185"
+  },
+  {
+    "id": "comasbaste2020",
+    "autoren": "Comas-Basté O., Sánchez-Pérez S., Veciana-Nogués M.T., Latorre-Moratalla M., Vidal-Carou M.C.",
+    "jahr": 2020,
+    "titel": "Histamine Intolerance: The Current State of the Art",
+    "zeitschrift": "Biomolecules 10:1181",
+    "link": "https://doi.org/10.3390/biom10081181"
+  },
+  {
+    "id": "sanchezperez2021",
+    "autoren": "Sánchez-Pérez S., Comas-Basté O., Veciana-Nogués M.T., Latorre-Moratalla M.L., Vidal-Carou M.C.",
+    "jahr": 2021,
+    "titel": "Low-Histamine Diets: Is the Exclusion of Foods Justified by Their Histamine Content?",
+    "zeitschrift": "Nutrients 13:1395",
+    "link": "https://doi.org/10.3390/nu13051395"
+  },
+  {
+    "id": "hrubisko2021",
+    "autoren": "Hrubisko M., Danis R., Huorka M., Wawruch M.",
+    "jahr": 2021,
+    "titel": "Histamine Intolerance—The More We Know the Less We Know. A Review",
+    "zeitschrift": "Nutrients 13:2228",
+    "link": "https://doi.org/10.3390/nu13072228"
+  },
+  {
+    "id": "gibson2010",
+    "autoren": "Gibson P.R., Shepherd S.J.",
+    "jahr": 2010,
+    "titel": "Evidence-based dietary management of functional gastrointestinal symptoms: The FODMAP approach",
+    "zeitschrift": "Journal of Gastroenterology and Hepatology 25:252–258",
+    "link": "https://doi.org/10.1111/j.1440-1746.2009.06149.x"
+  },
+  {
+    "id": "muir2007",
+    "autoren": "Muir J.G., Shepherd S.J., Rosella O., Rose R., Barrett J.S., Gibson P.R.",
+    "jahr": 2007,
+    "titel": "Fructan and Free Fructose Content of Common Australian Vegetables and Fruit",
+    "zeitschrift": "Journal of Agricultural and Food Chemistry 55:6619–6627",
+    "link": "https://doi.org/10.1021/jf070623x"
+  },
+  {
+    "id": "biesiekierski2011",
+    "autoren": "Biesiekierski J.R., Rosella O., Rose R., Liels K., Barrett J.S., Shepherd S.J., Gibson P.R., Muir J.G.",
+    "jahr": 2011,
+    "titel": "Quantification of fructans, galacto-oligosacharides and other short-chain carbohydrates in processed grains and cereals",
+    "zeitschrift": "Journal of Human Nutrition and Dietetics 24:154–176",
+    "link": "https://doi.org/10.1111/j.1365-277X.2010.01139.x"
+  },
+  {
+    "id": "halmos2014",
+    "autoren": "Halmos E.P., Power V.A., Shepherd S.J., Gibson P.R., Muir J.G.",
+    "jahr": 2014,
+    "titel": "A Diet Low in FODMAPs Reduces Symptoms of Irritable Bowel Syndrome",
+    "zeitschrift": "Gastroenterology 146:67–75",
+    "link": "https://doi.org/10.1053/j.gastro.2013.09.046"
+  }
+]

@@ -1,0 +1,57 @@
+/** 0 gut verträglich · 1 in üblichen Mengen meist ok · 2 oft unverträglich · 3 meiden */
+export type HistaminStufe = 0 | 1 | 2 | 3;
+
+/** H histaminreich/verderblich · L Liberator · A andere biogene Amine · B DAO-Hemmer */
+export type Warnmarke = 'H' | 'L' | 'A' | 'B';
+
+export type Ampel = 'gruen' | 'gelb' | 'rot';
+
+export type Sicherheit = 'gut_belegt' | 'uneinheitlich';
+
+export interface Zutat {
+  id: string;
+  name: string;
+  synonyme: string[];
+  kategorie: string;
+  histamin: HistaminStufe;
+  warnmarken: Warnmarke[];
+  fodmap: { ampel: Ampel; gruenBisG?: number; rotAbG?: number };
+  sicherheit: Sicherheit;
+  notiz?: string;
+  ersatzgruppe?: string;
+  quellen: string[];
+}
+
+/** Fertigprodukt oder Restaurantgericht */
+export interface Gericht {
+  id: string;
+  name: string;
+  art: 'fertigprodukt' | 'restaurant';
+  zutaten: string[];
+  bestelltipps: string[];
+  alternativen: string[];
+}
+
+export interface Rezept {
+  id: string;
+  titel: string;
+  portionen: number;
+  minuten: number;
+  mahlzeit: 'fruehstueck' | 'mittag' | 'abend' | 'snack';
+  zutaten: { id: string; mengeG: number; optional?: boolean }[];
+  schritte: string[];
+  tags: string[];
+}
+
+export interface Quelle {
+  id: string;
+  autoren: string;
+  jahr: number;
+  titel: string;
+  zeitschrift: string;
+  link: string;
+}
+
+/** Persönliche Ausnahme, überschreibt die Standardstufe einer Zutat. */
+export type Ausnahme = 'vertraegt' | 'vertraegt_nicht';
+export type Ausnahmen = Record<string, Ausnahme>;
