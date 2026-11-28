@@ -333,14 +333,17 @@ function AppFeedback() {
 
   async function kopieren() {
     await navigator.clipboard.writeText(nachricht());
-    zeigeMeldung('Text kopiert – jetzt einfach in eine Nachricht einfügen');
+    zeigeMeldung('Text kopiert – jetzt in eine Nachricht an Philipp einfügen');
   }
 
   return (
     <Abschnitt titel="Feedback zur App">
       <p className="mb-2 text-xs text-stone-500">
-        Etwas klappt nicht, fehlt oder stimmt nicht? Schreib es hier auf. Beim Senden öffnet sich das Teilen-Menü – schick es
-        z. B. per WhatsApp an die Person, die die App betreut. Jede Rückmeldung fließt in die nächste Version ein.
+        Etwas klappt nicht, fehlt oder stimmt nicht? Schreib es hier auf. Jede Rückmeldung fließt in die nächste Version ein.
+      </p>
+      <p className="mb-3 rounded-lg bg-teal-50 p-2 text-sm text-teal-900 ring-1 ring-teal-700/20">
+        Bitte <b>an Philipp</b> schicken: Beim Senden öffnet sich das Teilen-Menü – dort WhatsApp (oder Mail) und Philipp
+        auswählen.
       </p>
       <p className="mb-1 text-xs font-medium text-stone-500">Was ist es?</p>
       <div className="mb-2 flex flex-wrap gap-2">
@@ -367,7 +370,7 @@ function AppFeedback() {
       />
       <div className="mt-2 flex flex-wrap gap-2">
         <Knopf disabled={text.trim().length < 3} onClick={senden}>
-          Feedback senden
+          An Philipp senden
         </Knopf>
         <Knopf art="sekundaer" disabled={text.trim().length < 3} onClick={kopieren}>
           Text kopieren

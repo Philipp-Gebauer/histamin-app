@@ -28,7 +28,7 @@ export interface RueckmeldungDaten {
 
 export function rueckmeldungsText(d: RueckmeldungDaten): string {
   return [
-    `Histamin-App – Feedback (${d.art})`,
+    `An Philipp: Histamin-App – Feedback (${d.art})`,
     `Bereich: ${d.bereich}`,
     '',
     d.text.trim(),

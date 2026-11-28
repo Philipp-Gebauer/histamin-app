@@ -19,7 +19,7 @@ describe('Feedback zur App', () => {
       installiert: true,
     });
     expect(t).toBe(
-      'Histamin-App – Feedback (Fehler)\nBereich: Vorrat\n\nHäkchen geht nicht\n\n— App-Stand 2026-11-28 10:00 · Android 15 · installiert',
+      'An Philipp: Histamin-App – Feedback (Fehler)\nBereich: Vorrat\n\nHäkchen geht nicht\n\n— App-Stand 2026-11-28 10:00 · Android 15 · installiert',
     );
   });
 });
