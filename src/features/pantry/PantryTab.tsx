@@ -93,7 +93,7 @@ function ScanKnopf() {
   return (
     <>
       <Knopf art="sekundaer" onClick={() => setOffen(true)}>
-        Geteilte Liste scannen
+        QR-Code scannen
       </Knopf>
       {offen && (
         <CodeScanner
@@ -108,6 +108,19 @@ function ScanKnopf() {
         />
       )}
     </>
+  );
+}
+
+/** Liste von jemand anderem übernehmen: deren App zeigt einen QR-Code (Teilen), den man hier scannt. */
+function ListeUebernehmen() {
+  return (
+    <div className="mt-3 rounded-xl border border-stone-200 bg-flaeche p-3">
+      <p className="text-sm font-medium">Liste von jemand anderem übernehmen</p>
+      <p className="mb-2 text-xs text-stone-500">
+        Jemand zeigt dir in seiner Histamin-App unter „Teilen“ einen QR-Code mit Einkaufsliste oder Vorrat? Den hier scannen.
+      </p>
+      <ScanKnopf />
+    </div>
   );
 }
 
@@ -187,10 +200,12 @@ function Vorrat() {
           ausblenden={daten.vorrat}
           onWahl={(z) => inVorrat(z.id)}
         />
-        <div className="mt-2 flex flex-wrap gap-2">
-          <Knopf onClick={() => setEinkaufScannen(true)}>Einkauf scannen</Knopf>
-          <ScanKnopf />
+        <div className="mt-3 rounded-xl border border-stone-200 bg-flaeche p-3">
+          <p className="text-sm font-medium">Eingekauft?</p>
+          <p className="mb-2 text-xs text-stone-500">Barcodes der Produkte nacheinander scannen, danach prüfen und übernehmen.</p>
+          <Knopf onClick={() => setEinkaufScannen(true)}>Einkauf per Barcode eintragen</Knopf>
         </div>
+        <ListeUebernehmen />
         {vorschlaege.length > 0 && (
           <div className="mt-3">
             <p className="mb-1 text-xs text-stone-500">Häufig gekauft:</p>
@@ -283,9 +298,7 @@ function Einkauf() {
           ausblenden={new Set(daten.einkauf.map((e) => e.zutatId))}
           onWahl={(z) => aufListe(z.id)}
         />
-        <div className="mt-2">
-          <ScanKnopf />
-        </div>
+        <ListeUebernehmen />
         {vorschlaege.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {vorschlaege.map((id) => (

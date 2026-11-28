@@ -30,7 +30,7 @@ export function TeilenDialog({ art, ids, onSchliessen }: { art: TeilArt; ids: st
           )}
         </div>
         <p className="text-sm text-stone-600">
-          Auf dem anderen Handy die Histamin-App öffnen, <b>Vorrat › Geteilte Liste scannen</b> tippen und diesen Code scannen. ({ids.length}{' '}
+          Auf dem anderen Handy die Histamin-App öffnen, unter <b>Vorrat › Liste von jemand anderem übernehmen</b> auf „QR-Code scannen“ tippen und diesen Code scannen. ({ids.length}{' '}
           Zutat{ids.length === 1 ? '' : 'en'})
         </p>
         <div className="flex flex-wrap gap-2">

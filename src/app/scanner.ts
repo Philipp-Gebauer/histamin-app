@@ -11,13 +11,30 @@ prepareZXingModule({
   },
 });
 
-const OPTIONEN: ReaderOptions = {
-  formats: ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E', 'QRCode'],
-  tryHarder: true,
-  maxNumberOfSymbols: 1,
-};
+const FORMATE: ReaderOptions['formats'] = ['EAN-13', 'EAN-8', 'UPC-A', 'UPC-E', 'QRCode'];
 
-export async function leseCode(bild: ImageData | Blob): Promise<string | undefined> {
-  const [treffer] = await readBarcodes(bild, OPTIONEN);
-  return treffer?.isValid ? treffer.text : undefined;
+/** Live: schnell, ein Ausschnitt pro Bild. */
+const LIVE: ReaderOptions = { formats: FORMATE, tryHarder: true, tryRotate: false, tryInvert: false, maxNumberOfSymbols: 1 };
+/** Foto: gründlich, auch gedreht, invertiert und verkleinert. */
+const FOTO: ReaderOptions = { formats: FORMATE, tryHarder: true, tryRotate: true, tryInvert: true, tryDownscale: true, maxNumberOfSymbols: 1 };
+
+export async function leseCode(bild: ImageData, gruendlich = false): Promise<string | undefined> {
+  const treffer = await readBarcodes(bild, gruendlich ? FOTO : LIVE);
+  return treffer.find((t) => t.isValid)?.text;
+}
+
+/** Handyfotos sind riesig (12 MP+). Verkleinert auf ~1600 px erkennt zxing Barcodes zuverlässiger und schneller. */
+export async function leseFoto(datei: Blob): Promise<string | undefined> {
+  const bitmap = await createImageBitmap(datei);
+  for (const maxSeite of [1600, 2400, 1000]) {
+    const f = Math.min(1, maxSeite / Math.max(bitmap.width, bitmap.height));
+    const leinwand = document.createElement('canvas');
+    leinwand.width = Math.round(bitmap.width * f);
+    leinwand.height = Math.round(bitmap.height * f);
+    const ctx = leinwand.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(bitmap, 0, 0, leinwand.width, leinwand.height);
+    const text = await leseCode(ctx.getImageData(0, 0, leinwand.width, leinwand.height), true);
+    if (text) return text;
+  }
+  return undefined;
 }
