@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
+import { ARTEN, BEREICHE, geraetKurz, rueckmeldungsText, type Art, type Bereich } from '../../app/rueckmeldung';
 import { href } from '../../app/router';
 import { ZutatSuche } from '../../components/ZutatSuche';
-import { Abschnitt, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
+import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { gerichtById, zutatById, zutatName } from '../../data';
 import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil } from '../../db/dexie';
@@ -34,6 +36,8 @@ export function ProfileTab() {
           </label>
         </Karte>
       </Abschnitt>
+
+      <AppFeedback />
 
       <Erkenntnisse />
 
@@ -293,6 +297,82 @@ function Wuensche() {
           ))}
         </ul>
       )}
+    </Abschnitt>
+  );
+}
+
+function AppFeedback() {
+  const [art, setArt] = useState<Art>('Idee');
+  const [bereich, setBereich] = useState<Bereich>('Allgemein');
+  const [text, setText] = useState('');
+
+  const nachricht = () =>
+    rueckmeldungsText({
+      art,
+      bereich,
+      text,
+      stand: __APP_STAND__,
+      geraet: geraetKurz(navigator.userAgent),
+      installiert: window.matchMedia('(display-mode: standalone)').matches,
+    });
+
+  async function senden() {
+    const inhalt = nachricht();
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: inhalt });
+      } catch {
+        return; // abgebrochen – Text bleibt stehen
+      }
+    } else {
+      window.location.href = `mailto:?subject=${encodeURIComponent(`Histamin-App – ${art}`)}&body=${encodeURIComponent(inhalt)}`;
+    }
+    setText('');
+    zeigeMeldung('Danke für dein Feedback!');
+  }
+
+  async function kopieren() {
+    await navigator.clipboard.writeText(nachricht());
+    zeigeMeldung('Text kopiert – jetzt einfach in eine Nachricht einfügen');
+  }
+
+  return (
+    <Abschnitt titel="Feedback zur App">
+      <p className="mb-2 text-xs text-stone-500">
+        Etwas klappt nicht, fehlt oder stimmt nicht? Schreib es hier auf. Beim Senden öffnet sich das Teilen-Menü – schick es
+        z. B. per WhatsApp an die Person, die die App betreut. Jede Rückmeldung fließt in die nächste Version ein.
+      </p>
+      <p className="mb-1 text-xs font-medium text-stone-500">Was ist es?</p>
+      <div className="mb-2 flex flex-wrap gap-2">
+        {ARTEN.map((a) => (
+          <Chip key={a} aktiv={art === a} onClick={() => setArt(a)}>
+            {a}
+          </Chip>
+        ))}
+      </div>
+      <p className="mb-1 text-xs font-medium text-stone-500">Wo in der App?</p>
+      <div className="mb-2 flex flex-wrap gap-2">
+        {BEREICHE.map((b) => (
+          <Chip key={b} aktiv={bereich === b} onClick={() => setBereich(b)}>
+            {b}
+          </Chip>
+        ))}
+      </div>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={4}
+        placeholder="z. B. Beim Abhaken in der Einkaufsliste passiert nichts."
+        className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+      />
+      <div className="mt-2 flex flex-wrap gap-2">
+        <Knopf disabled={text.trim().length < 3} onClick={senden}>
+          Feedback senden
+        </Knopf>
+        <Knopf art="sekundaer" disabled={text.trim().length < 3} onClick={kopieren}>
+          Text kopieren
+        </Knopf>
+      </div>
     </Abschnitt>
   );
 }

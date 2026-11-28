@@ -7,8 +7,12 @@ import { VitePWA } from 'vite-plugin-pwa';
 // GitHub Pages: Seite liegt unter /<repo-name>/. Repo-Name hier anpassen, falls er abweicht.
 const base = process.env.GITHUB_PAGES === 'true' ? '/histamin-app/' : '/';
 
+// App-Stand (UTC), erscheint im Feedback, damit klar ist, welche Version gemeint ist.
+const stand = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
 export default defineConfig({
   base,
+  define: { __APP_STAND__: JSON.stringify(stand) },
   plugins: [
     react(),
     tailwindcss(),
