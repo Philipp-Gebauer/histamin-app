@@ -34,13 +34,15 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 ```
 src/
   data/            foods.json, dishes.json, recipes.json, sources.json
-  domain/          types.ts, rating.ts (Bewertungsregeln), pantry.ts (Vorratslogik)
+  domain/          types.ts, rating.ts (Bewertungsregeln), pantry.ts (Vorratslogik),
+                   learning.ts (Lernen aus Bewertungen), search.ts (Fuse-Suche)
   db/              dexie.ts (Profil, Vorrat, Favoriten, Ausnahmen)
   features/
     recipes/       Rezepte-Reiter
     check/         Check-Reiter (Zutat / Produkt / Restaurantgericht)
     pantry/        Vorrat-Reiter
     knowledge/     Wissen & Quellen
+    profile/       Profil, Bewertungen, Lernvorschläge, Export
   components/      gemeinsame UI (StufenBadge, FodmapAmpel, BottomNav …)
 tests/             Vitest-Tests für domain/
 ```
@@ -106,12 +108,27 @@ Stufen von Rezepten und Gerichten werden NIE gespeichert, immer berechnet.
 2. Rezepte mit Stufe ≥ 2 oder persönlichem 'vertrage ich nicht' fallen raus;
    bei FODMAP an auch rote Ampel.
 3. Abdeckung = Anteil vorhandener Pflichtzutaten (optionale zählen nicht).
-4. 'Jetzt kochbar' = 100 % Abdeckung; Sortierung: Favorit, Zeit, verbrauchter Vorrat.
+4. 'Jetzt kochbar' = 100 % Abdeckung; Sortierung: Favorit, persönliche Bewertung, Zeit, verbrauchter Vorrat.
 5. 'Fast kochbar' = genau 1–2 fehlende Zutaten, fehlende werden genannt.
 6. Einkaufstipp: pro fehlender Zutat zählen, wie viele Rezepte sie freischaltet.
 7. Ersatz über `ersatzgruppe`: Rezept zählt als kochbar mit Hinweis.
 
 Alles läuft im Browser, kein Server.
+
+## Lernen & Bewertung (src/domain/learning.ts)
+
+Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
+
+1. Feedback zu Rezept oder Gericht: Geschmack 1–5, Verträglichkeit gut/mittel/schlecht, Notiz.
+2. Persönliche Bewertung eines Rezepts = Durchschnitt Geschmack, Abzug für schlecht vertragen;
+   fließt in die Sortierung ein.
+3. Möglicher Auslöser: Zutat in ≥ 2 schlecht vertragenen Mahlzeiten und in ≥ 50 % ihrer
+   Bewertungen (Grundvorrat ausgenommen) → Vorschlag 'vertrage ich nicht'.
+4. Gut vertragen: Zutat mit Stufe ≥ 1, ≥ 3-mal gut, nie schlecht → Vorschlag 'vertrage ich'.
+5. Eigene Rezepte (Dexie) zählen wie feste Rezepte; Rezeptwünsche als Freitext.
+6. Einkaufsliste: abgehakt → in den Vorrat, Kaufzähler steigt; häufig Gekauftes wird vorgeschlagen.
+7. Export als JSON (Bewertungen, Wünsche, eigene Rezepte) → wer die App betreut, wertet mit Claude aus,
+   neue Rezepte kommen per Update in recipes.json.
 
 ## Rezeptregeln
 
@@ -127,7 +144,7 @@ Alles läuft im Browser, kein Server.
 1. **Datenbasis:** ca. 200 Zutaten, 30 Gerichte, 40 Rezepte, sources.json.
    Jede Zutat mit Quellen-ID. Unsichere Einträge als `uneinheitlich` markieren.
    Prüfpunkt: Die Liste wird von den Nutzern gegengelesen.
-2. **Grundgerüst (MVP):** vier Reiter funktionsfähig, schlichtes Layout, PWA, offline.
+2. **Grundgerüst (MVP):** fünf Reiter (Rezepte, Check, Vorrat, Profil, Wissen) mit Bewertung und Einkaufsliste funktionsfähig, schlichtes Layout, PWA, offline.
    Prüfpunkt: Test auf iPhone (Safari → Zum Home-Bildschirm) und Android.
 3. **Grafisches Design:** Entwürfe abstimmen, dann umsetzen.
 4. **Launch & Extras:** GitHub Pages, Installation bei der Familie;

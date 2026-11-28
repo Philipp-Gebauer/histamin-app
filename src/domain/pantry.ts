@@ -1,0 +1,143 @@
+import { rezeptAmpel, zutatStufe } from './rating';
+import type { Ausnahmen, Rezept, Zutat } from './types';
+
+/** Regel 1: gilt immer als vorhanden. */
+export const GRUNDVORRAT_IMMER = ['salz', 'wasser', 'zucker', 'rapsoel', 'olivenoel', 'sonnenblumenoel'];
+
+export interface VorratKontext {
+  zutatById: Map<string, Zutat>;
+  vorrat: Set<string>;
+  grundvorrat: Set<string>;
+  ausnahmen: Ausnahmen;
+  fodmapAn: boolean;
+  abneigungen: Set<string>;
+}
+
+export function istVorhanden(id: string, k: Pick<VorratKontext, 'vorrat' | 'grundvorrat'>): boolean {
+  return GRUNDVORRAT_IMMER.includes(id) || k.grundvorrat.has(id) || k.vorrat.has(id);
+}
+
+/** Regel 2: Rezept passt zum Profil (Stufe < 2, keine Unverträglichkeit, keine Abneigung, FODMAP). */
+export function passtZumProfil(rezept: Rezept, k: VorratKontext): boolean {
+  for (const z of rezept.zutaten) {
+    const zutat = k.zutatById.get(z.id);
+    if (!zutat) return false;
+    if (z.optional) continue;
+    if (zutatStufe(zutat, k.ausnahmen) >= 2) return false;
+    if (k.abneigungen.has(z.id)) return false;
+  }
+  if (k.fodmapAn && rezeptAmpel(rezept, k.zutatById) === 'rot') return false;
+  return true;
+}
+
+export interface Ersatz {
+  fuer: string;
+  durch: string;
+}
+
+export interface RezeptAbgleich {
+  rezept: Rezept;
+  pflicht: number;
+  vorhanden: number;
+  /** Regel 3: Anteil vorhandener Pflichtzutaten (0–1). */
+  abdeckung: number;
+  fehlend: string[];
+  /** Regel 7: Ersatz aus gleicher Ersatzgruppe. */
+  ersatz: Ersatz[];
+  /** Pflichtzutaten aus dem eigenen Vorrat (ohne Grundvorrat). */
+  verbrauchterVorrat: number;
+  status: 'kochbar' | 'fast' | 'fehlt';
+}
+
+function findeErsatz(zutat: Zutat, k: VorratKontext): string | undefined {
+  if (!zutat.ersatzgruppe) return undefined;
+  for (const kandidat of k.zutatById.values()) {
+    if (kandidat.id === zutat.id || kandidat.ersatzgruppe !== zutat.ersatzgruppe) continue;
+    if (!istVorhanden(kandidat.id, k)) continue;
+    if (zutatStufe(kandidat, k.ausnahmen) >= 2 || k.abneigungen.has(kandidat.id)) continue;
+    return kandidat.id;
+  }
+  return undefined;
+}
+
+export function gleicheAb(rezept: Rezept, k: VorratKontext): RezeptAbgleich {
+  const pflichtZutaten = rezept.zutaten.filter((z) => !z.optional);
+  const fehlend: string[] = [];
+  const ersatz: Ersatz[] = [];
+  let vorhanden = 0;
+  let verbrauchterVorrat = 0;
+
+  for (const z of pflichtZutaten) {
+    if (istVorhanden(z.id, k)) {
+      vorhanden++;
+      if (k.vorrat.has(z.id)) verbrauchterVorrat++;
+      continue;
+    }
+    const zutat = k.zutatById.get(z.id);
+    const durch = zutat ? findeErsatz(zutat, k) : undefined;
+    if (durch) {
+      vorhanden++;
+      ersatz.push({ fuer: z.id, durch });
+      if (k.vorrat.has(durch)) verbrauchterVorrat++;
+    } else {
+      fehlend.push(z.id);
+    }
+  }
+
+  const pflicht = pflichtZutaten.length;
+  const status = fehlend.length === 0 ? 'kochbar' : fehlend.length <= 2 ? 'fast' : 'fehlt';
+  return {
+    rezept,
+    pflicht,
+    vorhanden,
+    abdeckung: pflicht === 0 ? 1 : vorhanden / pflicht,
+    fehlend,
+    ersatz,
+    verbrauchterVorrat,
+    status,
+  };
+}
+
+export interface SortierInfo {
+  favoriten: Set<string>;
+  /** Persönliche Bewertung je Rezept (höher = besser), siehe learning.ts. */
+  persoenlich: Map<string, number>;
+}
+
+/** Regel 4: Favorit, persönliche Bewertung, Zeit, verbrauchter Vorrat. */
+export function sortiereAbgleiche(liste: RezeptAbgleich[], info: SortierInfo): RezeptAbgleich[] {
+  return [...liste].sort((a, b) => {
+    const fav = Number(info.favoriten.has(b.rezept.id)) - Number(info.favoriten.has(a.rezept.id));
+    if (fav !== 0) return fav;
+    const pers = (info.persoenlich.get(b.rezept.id) ?? 0) - (info.persoenlich.get(a.rezept.id) ?? 0);
+    if (pers !== 0) return pers;
+    const zeit = a.rezept.minuten - b.rezept.minuten;
+    if (zeit !== 0) return zeit;
+    return b.verbrauchterVorrat - a.verbrauchterVorrat;
+  });
+}
+
+export interface Einkaufstipp {
+  zutatId: string;
+  /** Rezepte, die mit dieser Zutat komplett kochbar werden. */
+  freigeschaltet: string[];
+  /** Fast kochbare Rezepte, in denen die Zutat fehlt. */
+  inRezepten: number;
+}
+
+/** Regel 6: pro fehlender Zutat zählen, wie viele Rezepte sie freischaltet. */
+export function einkaufstipps(abgleiche: RezeptAbgleich[]): Einkaufstipp[] {
+  const tipps = new Map<string, Einkaufstipp>();
+  for (const a of abgleiche) {
+    if (a.status !== 'fast') continue;
+    for (const id of a.fehlend) {
+      const t = tipps.get(id) ?? { zutatId: id, freigeschaltet: [], inRezepten: 0 };
+      t.inRezepten++;
+      if (a.fehlend.length === 1) t.freigeschaltet.push(a.rezept.id);
+      tipps.set(id, t);
+    }
+  }
+  return [...tipps.values()].sort(
+    (a, b) => b.freigeschaltet.length - a.freigeschaltet.length || b.inRezepten - a.inRezepten,
+  );
+}

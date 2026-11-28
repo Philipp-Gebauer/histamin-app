@@ -1,0 +1,221 @@
+import { useState } from 'react';
+import { bewerteRezept, MAHLZEIT_TEXT, menge, TAG_TEXT, zutatenAus } from '../../app/bewertung';
+import { useNutzerdaten } from '../../app/nutzerdaten';
+import { href, navigiere } from '../../app/router';
+import { FeedbackForm } from '../../components/FeedbackForm';
+import { QuellenListe } from '../../components/QuellenListe';
+import { Abschnitt, FodmapAmpel, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Sterne, Warnmarken } from '../../components/ui';
+import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
+import { ZUTATEN, zutatById, zutatName } from '../../data';
+import { aufEinkaufsliste, db, toggleFavorit } from '../../db/dexie';
+import { gleicheAb, istVorhanden, passtZumProfil } from '../../domain/pantry';
+import { brauchtFrischeHinweis, FRISCHE_HINWEIS, zutatAmpel, zutatStufe } from '../../domain/rating';
+import type { Zutat } from '../../domain/types';
+
+export function RecipeDetail({ id }: { id: string }) {
+  const daten = useNutzerdaten();
+  const rezept = daten.rezeptById.get(id);
+  const [portionen, setPortionen] = useState<number>();
+  const [bewerten, setBewerten] = useState(false);
+  const [gespeichert, setGespeichert] = useState('');
+
+  if (!daten.geladen) return null;
+  if (!rezept)
+    return (
+      <div>
+        <Kopf titel="Rezept" zurueckNach={['rezepte']} />
+        <Abschnitt>
+          <Leer>Rezept nicht gefunden.</Leer>
+        </Abschnitt>
+      </div>
+    );
+
+  const p = portionen ?? rezept.portionen;
+  const faktor = p / rezept.portionen;
+  const b = bewerteRezept(rezept, daten.ausnahmen);
+  const abgleich = gleicheAb(rezept, daten.kontext);
+  const passt = passtZumProfil(rezept, daten.kontext);
+  const frische = brauchtFrischeHinweis(zutatenAus(rezept.zutaten.map((z) => z.id)));
+  const feedbacks = daten.feedbackNachZiel.get(`rezept:${rezept.id}`) ?? [];
+  const fav = daten.favoriten.has(rezept.id);
+  const eigenes = 'eigenes' in rezept;
+  const ersatzFuer = new Map(abgleich.ersatz.map((e) => [e.fuer, e.durch]));
+  const abneigungen = rezept.zutaten.filter((z) => !z.optional && daten.kontext.abneigungen.has(z.id));
+
+  async function fehlendeAufListe() {
+    await aufEinkaufsliste(abgleich.fehlend);
+    setGespeichert(`${abgleich.fehlend.length} Zutat${abgleich.fehlend.length === 1 ? '' : 'en'} auf die Einkaufsliste gesetzt.`);
+  }
+
+  return (
+    <div>
+      <Kopf
+        titel={rezept.titel}
+        zurueckNach={['rezepte']}
+        rechts={
+          <button
+            type="button"
+            onClick={() => toggleFavorit(rezept.id)}
+            className={`px-2 text-2xl ${fav ? 'text-amber-500' : 'text-stone-300'}`}
+            aria-label={fav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen'}
+          >
+            ★
+          </button>
+        }
+      />
+
+      <Abschnitt>
+        <div className="flex flex-wrap items-center gap-2">
+          <StufenBadge stufe={b.stufe} />
+          <Warnmarken marken={b.warnmarken} />
+          {daten.profil.fodmapAn && <FodmapAmpel ampel={b.ampel} mitText />}
+        </div>
+        <p className="mt-2 text-sm text-stone-600">
+          {MAHLZEIT_TEXT[rezept.mahlzeit]} · {rezept.minuten} Minuten
+          {rezept.tags.length > 0 && ' · ' + rezept.tags.map((t) => TAG_TEXT[t] ?? t).join(', ')}
+        </p>
+        <div className="mt-1">
+          <SicherheitHinweis sicherheit={b.sicherheit} />
+        </div>
+        {!passt && (
+          <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
+            Passt gerade nicht zu deinem Profil
+            {abneigungen.length > 0 && ` (enthält ${abneigungen.map((z) => zutatName(z.id)).join(', ')})`}.
+          </p>
+        )}
+        {frische && <p className="mt-2 rounded-lg bg-sky-50 p-2 text-sm text-sky-900">❄️ {FRISCHE_HINWEIS}</p>}
+      </Abschnitt>
+
+      <Abschnitt
+        titel="Zutaten"
+        rechts={
+          <span className="flex items-center gap-2 text-sm">
+            <button type="button" className="h-7 w-7 rounded-full ring-1 ring-stone-300" onClick={() => setPortionen(Math.max(1, p - 1))} aria-label="Weniger Portionen">
+              −
+            </button>
+            {p} Portion{p === 1 ? '' : 'en'}
+            <button type="button" className="h-7 w-7 rounded-full ring-1 ring-stone-300" onClick={() => setPortionen(p + 1)} aria-label="Mehr Portionen">
+              +
+            </button>
+          </span>
+        }
+      >
+        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          {rezept.zutaten.map((z) => {
+            const zutat = zutatById.get(z.id);
+            if (!zutat) return null;
+            const da = istVorhanden(z.id, daten.kontext);
+            const durch = ersatzFuer.get(z.id);
+            return (
+              <li key={z.id} className="flex items-center gap-2 px-3 py-2">
+                <span className={`w-4 text-center ${da || durch ? 'text-emerald-600' : 'text-stone-300'}`} title={da ? 'im Vorrat' : 'fehlt'}>
+                  {da || durch ? '✓' : '○'}
+                </span>
+                <a href={href('check', 'zutat', z.id)} className="flex-1">
+                  <span className={z.optional ? 'text-stone-500' : ''}>{zutat.name}</span>
+                  {z.optional && <span className="ml-1 text-xs text-stone-400">(optional)</span>}
+                  {durch && <span className="block text-xs text-teal-700">Ersatz im Vorrat: {zutatName(durch)}</span>}
+                </a>
+                <span className="text-sm text-stone-500">{menge(z.mengeG * faktor)}</span>
+                {daten.profil.fodmapAn && <FodmapAmpel ampel={zutatAmpel(zutat, z.mengeG / rezept.portionen)} />}
+                <StufenBadge stufe={zutatStufe(zutat, daten.ausnahmen)} klein persoenlich={z.id in daten.ausnahmen} />
+              </li>
+            );
+          })}
+        </ul>
+        {abgleich.fehlend.length > 0 && (
+          <div className="mt-2">
+            <Knopf art="sekundaer" onClick={fehlendeAufListe}>
+              Fehlende auf die Einkaufsliste ({abgleich.fehlend.length})
+            </Knopf>
+            {gespeichert && <p className="mt-1 text-sm text-emerald-700">{gespeichert}</p>}
+          </div>
+        )}
+        <Varianten zutaten={zutatenAus(rezept.zutaten.filter((z) => !z.optional).map((z) => z.id))} />
+      </Abschnitt>
+
+      <Abschnitt titel="Zubereitung">
+        <ol className="space-y-3">
+          {rezept.schritte.map((s, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-700 text-xs font-bold text-white">
+                {i + 1}
+              </span>
+              <span className="leading-relaxed">{s}</span>
+            </li>
+          ))}
+        </ol>
+      </Abschnitt>
+
+      <Abschnitt titel="Bewertung">
+        {bewerten ? (
+          <FeedbackForm ziel="rezept" zielId={rezept.id} onFertig={() => setBewerten(false)} />
+        ) : (
+          <Knopf onClick={() => setBewerten(true)}>Gekocht? Jetzt bewerten</Knopf>
+        )}
+        {feedbacks.length > 0 && (
+          <ul className="mt-3 space-y-2">
+            {feedbacks.map((f) => (
+              <li key={f.id} className="rounded-lg bg-white p-2 text-sm ring-1 ring-stone-200">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-stone-500">{datumKurz(f.datum)}</span>
+                  {f.geschmack && <Sterne wert={f.geschmack} groesse="text-sm" />}
+                </div>
+                {f.vertraeglichkeit && <p>{VERTRAEGLICHKEIT_TEXT[f.vertraeglichkeit]}</p>}
+                {f.notiz && <p className="text-stone-600">„{f.notiz}“</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Abschnitt>
+
+      <Abschnitt>
+        <QuellenListe ids={b.quellen} />
+        {eigenes && (
+          <div className="mt-4">
+            <Knopf
+              art="gefahr"
+              onClick={async () => {
+                if (!window.confirm('Dieses eigene Rezept wirklich löschen?')) return;
+                await db.eigeneRezepte.delete(rezept.id);
+                navigiere('rezepte');
+              }}
+            >
+              Eigenes Rezept löschen
+            </Knopf>
+          </div>
+        )}
+      </Abschnitt>
+    </div>
+  );
+}
+
+/** Tauschideen über die Ersatzgruppe (z. B. Reis ↔ Hirse), nur verträgliche Alternativen. */
+function Varianten({ zutaten }: { zutaten: Zutat[] }) {
+  const daten = useNutzerdaten();
+  const ideen = zutaten.flatMap((z) => {
+    if (!z.ersatzgruppe) return [];
+    const alt = ZUTATEN.filter(
+      (k) =>
+        k.id !== z.id &&
+        k.ersatzgruppe === z.ersatzgruppe &&
+        zutatStufe(k, daten.ausnahmen) <= 1 &&
+        !daten.kontext.abneigungen.has(k.id) &&
+        (!daten.profil.fodmapAn || k.fodmap.ampel !== 'rot'),
+    );
+    return alt.length ? [{ z, alt }] : [];
+  });
+  if (ideen.length === 0) return null;
+  return (
+    <details className="mt-3 text-sm">
+      <summary className="cursor-pointer select-none text-teal-700">Varianten: Zutaten tauschen</summary>
+      <ul className="mt-2 space-y-1 text-stone-700">
+        {ideen.map(({ z, alt }) => (
+          <li key={z.id}>
+            Statt <b>{z.name}</b>: {alt.map((a) => a.name).join(', ')}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}

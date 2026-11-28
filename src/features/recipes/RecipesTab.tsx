@@ -1,9 +1,171 @@
+import { useMemo, useState } from 'react';
+import { bewerteRezept, MAHLZEIT_TEXT } from '../../app/bewertung';
+import { useNutzerdaten } from '../../app/nutzerdaten';
+import { href } from '../../app/router';
+import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne } from '../../components/ui';
+import { zutatName } from '../../data';
+import { statistik } from '../../domain/learning';
+import { gleicheAb, passtZumProfil, sortiereAbgleiche, type RezeptAbgleich } from '../../domain/pantry';
+import { normalisiere } from '../../domain/search';
+import type { Mahlzeit } from '../../domain/types';
+
+const MAHLZEITEN: (Mahlzeit | 'alle')[] = ['alle', 'fruehstueck', 'mittag', 'abend', 'snack'];
+
 export function RecipesTab() {
+  const daten = useNutzerdaten();
+  const [mahlzeit, setMahlzeit] = useState<Mahlzeit | 'alle'>('alle');
+  const [text, setText] = useState('');
+  const [unpassendZeigen, setUnpassendZeigen] = useState(false);
+  const [nurFavoriten, setNurFavoriten] = useState(false);
+
+  const { kochbar, fast, weitere, unpassend } = useMemo(() => {
+    const q = normalisiere(text);
+    const gefiltert = daten.alleRezepte.filter(
+      (r) =>
+        (mahlzeit === 'alle' || r.mahlzeit === mahlzeit) &&
+        (!nurFavoriten || daten.favoriten.has(r.id)) &&
+        (!q ||
+          normalisiere(r.titel).includes(q) ||
+          r.zutaten.some((z) => normalisiere(zutatName(z.id)).includes(q))),
+    );
+    const passend: RezeptAbgleich[] = [];
+    const unpassend: RezeptAbgleich[] = [];
+    for (const r of gefiltert) {
+      (passtZumProfil(r, daten.kontext) ? passend : unpassend).push(gleicheAb(r, daten.kontext));
+    }
+    const info = { favoriten: daten.favoriten, persoenlich: daten.persoenlich };
+    const sortiert = sortiereAbgleiche(passend, info);
+    return {
+      kochbar: sortiert.filter((a) => a.status === 'kochbar'),
+      fast: sortiert.filter((a) => a.status === 'fast'),
+      weitere: sortiert.filter((a) => a.status === 'fehlt'),
+      unpassend: sortiereAbgleiche(unpassend, info),
+    };
+  }, [daten, mahlzeit, text, nurFavoriten]);
+
+  const vorratLeer = daten.vorrat.size === 0;
+
   return (
-    <section className="p-4">
-      <h1 className="mb-2 text-xl font-semibold">Rezepte</h1>
-      <p className="text-stone-600">Rezepte, die zu deinem Profil und Vorrat passen.</p>
-      <p className="mt-4 text-sm text-stone-400">Folgt in Phase 2.</p>
-    </section>
+    <div>
+      <Kopf
+        titel="Rezepte"
+        rechts={
+          <a href={href('rezept-neu')} className="rounded-lg px-2 py-1 text-sm font-medium text-teal-700">
+            + Eigenes
+          </a>
+        }
+      />
+      <div className="space-y-2 px-4 pt-3">
+        <input
+          type="search"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="Rezept oder Zutat suchen …"
+          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+        />
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+          {MAHLZEITEN.map((m) => (
+            <Chip key={m} aktiv={mahlzeit === m} onClick={() => setMahlzeit(m)}>
+              {m === 'alle' ? 'Alle' : MAHLZEIT_TEXT[m]}
+            </Chip>
+          ))}
+          <Chip aktiv={nurFavoriten} onClick={() => setNurFavoriten(!nurFavoriten)}>
+            ★ Favoriten
+          </Chip>
+        </div>
+      </div>
+
+      {vorratLeer && (
+        <Abschnitt>
+          <Karte className="border-teal-200 bg-teal-50">
+            <p className="text-sm">
+              Trag im Reiter <a className="font-medium text-teal-700 underline" href={href('vorrat')}>Vorrat</a> ein,
+              was du zu Hause hast – dann zeigt die App, was du sofort kochen kannst.
+            </p>
+          </Karte>
+        </Abschnitt>
+      )}
+
+      {kochbar.length > 0 && (
+        <Abschnitt titel={`Jetzt kochbar (${kochbar.length})`}>
+          <Liste abgleiche={kochbar} />
+        </Abschnitt>
+      )}
+      {fast.length > 0 && (
+        <Abschnitt titel={`Fast kochbar – 1 bis 2 Zutaten fehlen (${fast.length})`}>
+          <Liste abgleiche={fast} fehlendZeigen />
+        </Abschnitt>
+      )}
+      {weitere.length > 0 && (
+        <Abschnitt titel={`${vorratLeer ? 'Passende Rezepte' : 'Weitere passende Rezepte'} (${weitere.length})`}>
+          <Liste abgleiche={weitere} />
+        </Abschnitt>
+      )}
+      {kochbar.length + fast.length + weitere.length === 0 && (
+        <Abschnitt>
+          <Leer>Keine passenden Rezepte gefunden.</Leer>
+        </Abschnitt>
+      )}
+
+      {unpassend.length > 0 && (
+        <Abschnitt>
+          <button
+            type="button"
+            className="text-sm text-stone-500 underline"
+            onClick={() => setUnpassendZeigen(!unpassendZeigen)}
+          >
+            {unpassendZeigen ? 'Ausblenden' : 'Anzeigen'}: {unpassend.length} Rezept
+            {unpassend.length === 1 ? '' : 'e'}, die gerade nicht zu deinem Profil passen
+          </button>
+          {unpassendZeigen && (
+            <div className="mt-2 opacity-70">
+              <Liste abgleiche={unpassend} />
+            </div>
+          )}
+        </Abschnitt>
+      )}
+    </div>
+  );
+}
+
+function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehlendZeigen?: boolean }) {
+  const daten = useNutzerdaten();
+  return (
+    <ul className="space-y-2">
+      {abgleiche.map((a) => {
+        const r = a.rezept;
+        const b = bewerteRezept(r, daten.ausnahmen);
+        const stat = statistik(daten.feedbackNachZiel.get(`rezept:${r.id}`) ?? []);
+        return (
+          <li key={r.id}>
+            <Karte href={href('rezept', r.id)}>
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-medium leading-snug">
+                  {daten.favoriten.has(r.id) && <span className="text-amber-500">★ </span>}
+                  {r.titel}
+                </p>
+                <StufenBadge stufe={b.stufe} klein />
+              </div>
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
+                <span>{r.minuten} Min.</span>
+                <span>{MAHLZEIT_TEXT[r.mahlzeit]}</span>
+                {daten.profil.fodmapAn && <FodmapAmpel ampel={b.ampel} />}
+                {stat.geschmackSchnitt !== undefined && <Sterne wert={stat.geschmackSchnitt} groesse="text-xs" />}
+                {stat.schlecht > 0 && <span className="text-red-600">{stat.schlecht}× Beschwerden</span>}
+                {'eigenes' in r && <span className="text-teal-700">eigenes Rezept</span>}
+              </div>
+              {fehlendZeigen && a.fehlend.length > 0 && (
+                <p className="mt-1 text-xs text-amber-800">Es fehlt: {a.fehlend.map(zutatName).join(', ')}</p>
+              )}
+              {a.ersatz.length > 0 && (
+                <p className="mt-1 text-xs text-teal-700">
+                  Mit Ersatz: {a.ersatz.map((e) => `${zutatName(e.durch)} statt ${zutatName(e.fuer)}`).join(', ')}
+                </p>
+              )}
+            </Karte>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

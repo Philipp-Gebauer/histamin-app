@@ -55,3 +55,24 @@ export interface Quelle {
 /** Persönliche Ausnahme, überschreibt die Standardstufe einer Zutat. */
 export type Ausnahme = 'vertraegt' | 'vertraegt_nicht';
 export type Ausnahmen = Record<string, Ausnahme>;
+
+export type Mahlzeit = Rezept['mahlzeit'];
+
+export type Vertraeglichkeit = 'gut' | 'mittel' | 'schlecht';
+
+/** Bewertung einer gegessenen Mahlzeit (Rezept oder Gericht). */
+export interface Feedback {
+  id?: number;
+  ziel: 'rezept' | 'gericht';
+  zielId: string;
+  datum: number;
+  geschmack?: 1 | 2 | 3 | 4 | 5;
+  vertraeglichkeit?: Vertraeglichkeit;
+  notiz?: string;
+}
+
+/** Vom Nutzer angelegtes Rezept, gleiche Form wie Rezept. */
+export interface EigenesRezept extends Rezept {
+  eigenes: true;
+  erstelltAm: number;
+}

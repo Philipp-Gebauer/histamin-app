@@ -1,9 +1,243 @@
-export function PantryTab() {
+import { useMemo, useState } from 'react';
+import { useNutzerdaten } from '../../app/nutzerdaten';
+import { href } from '../../app/router';
+import { ZutatSuche } from '../../components/ZutatSuche';
+import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
+import { KATEGORIEN, zutatById, zutatName } from '../../data';
+import { aufEinkaufsliste, db, einkaufAbschliessen, zumVorrat } from '../../db/dexie';
+import { haeufigGekauft } from '../../domain/learning';
+import { einkaufstipps, gleicheAb, GRUNDVORRAT_IMMER, passtZumProfil } from '../../domain/pantry';
+import { zutatStufe } from '../../domain/rating';
+
+export function PantryTab({ ansicht }: { ansicht: 'vorrat' | 'einkauf' }) {
+  const daten = useNutzerdaten();
+  const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   return (
-    <section className="p-4">
-      <h1 className="mb-2 text-xl font-semibold">Vorrat</h1>
-      <p className="text-stone-600">Was hast du zu Hause?</p>
-      <p className="mt-4 text-sm text-stone-400">Folgt in Phase 2.</p>
-    </section>
+    <div>
+      <Kopf titel={ansicht === 'vorrat' ? 'Vorrat' : 'Einkaufsliste'} />
+      <div className="flex gap-2 px-4 pt-3">
+        <a href={href('vorrat')}>
+          <Chip aktiv={ansicht === 'vorrat'}>Vorrat ({daten.vorrat.size})</Chip>
+        </a>
+        <a href={href('einkauf')}>
+          <Chip aktiv={ansicht === 'einkauf'}>Einkaufsliste ({offen})</Chip>
+        </a>
+      </div>
+      {ansicht === 'vorrat' ? <Vorrat /> : <Einkauf />}
+    </div>
+  );
+}
+
+function useTipps() {
+  const daten = useNutzerdaten();
+  return useMemo(() => {
+    const abgleiche = daten.alleRezepte
+      .filter((r) => passtZumProfil(r, daten.kontext))
+      .map((r) => gleicheAb(r, daten.kontext));
+    const aufListe = new Set(daten.einkauf.filter((e) => !e.erledigt).map((e) => e.zutatId));
+    return einkaufstipps(abgleiche).filter((t) => !aufListe.has(t.zutatId));
+  }, [daten]);
+}
+
+function Tipps() {
+  const tipps = useTipps().slice(0, 5);
+  if (tipps.length === 0) return null;
+  return (
+    <Abschnitt titel="Einkaufstipps">
+      <p className="mb-2 text-xs text-stone-500">Diese Zutaten bringen dir die meisten neuen Rezepte.</p>
+      <ul className="space-y-2">
+        {tipps.map((t) => (
+          <li key={t.zutatId}>
+            <Karte>
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm">
+                  <b>{zutatName(t.zutatId)}</b>
+                  <span className="block text-xs text-stone-500">
+                    {t.freigeschaltet.length > 0
+                      ? `macht ${t.freigeschaltet.length} Rezept${t.freigeschaltet.length === 1 ? '' : 'e'} sofort kochbar`
+                      : `fehlt in ${t.inRezepten} fast kochbaren Rezepten`}
+                  </span>
+                </span>
+                <Knopf art="sekundaer" onClick={() => aufEinkaufsliste([t.zutatId])}>
+                  + Liste
+                </Knopf>
+              </div>
+            </Karte>
+          </li>
+        ))}
+      </ul>
+    </Abschnitt>
+  );
+}
+
+function Vorrat() {
+  const daten = useNutzerdaten();
+  const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
+  const grund = [...GRUNDVORRAT_IMMER, ...daten.profil.grundvorrat];
+
+  return (
+    <>
+      <Abschnitt>
+        <ZutatSuche
+          platzhalter="Was hast du zu Hause? Zutat hinzufügen …"
+          ausnahmen={daten.ausnahmen}
+          ausblenden={daten.vorrat}
+          onWahl={(z) => zumVorrat([z.id])}
+        />
+        {vorschlaege.length > 0 && (
+          <div className="mt-3">
+            <p className="mb-1 text-xs text-stone-500">Häufig gekauft:</p>
+            <div className="flex flex-wrap gap-2">
+              {vorschlaege.map((id) => (
+                <Chip key={id} onClick={() => zumVorrat([id])}>
+                  + {zutatName(id)}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        )}
+      </Abschnitt>
+
+      <Abschnitt titel="Im Vorrat">
+        {daten.vorrat.size === 0 ? (
+          <Leer>Noch nichts eingetragen.</Leer>
+        ) : (
+          <div className="space-y-3">
+            {KATEGORIEN.map((k) => {
+              const ids = [...daten.vorrat].filter((id) => zutatById.get(id)?.kategorie === k);
+              if (ids.length === 0) return null;
+              return (
+                <div key={k}>
+                  <p className="mb-1 text-xs font-medium text-stone-500">{k}</p>
+                  <ul className="flex flex-wrap gap-2">
+                    {ids.map((id) => (
+                      <li key={id} className="inline-flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm ring-1 ring-stone-300">
+                        <a href={href('check', 'zutat', id)}>{zutatName(id)}</a>
+                        <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
+                        <button type="button" onClick={() => db.vorrat.delete(id)} className="px-1.5 text-stone-400" aria-label={`${zutatName(id)} entfernen`}>
+                          ✕
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+            <Knopf
+              art="leise"
+              onClick={async () => {
+                if (window.confirm('Ganzen Vorrat leeren?')) await db.vorrat.clear();
+              }}
+            >
+              Vorrat leeren
+            </Knopf>
+          </div>
+        )}
+        <p className="mt-3 text-xs text-stone-500">
+          Immer vorhanden: {grund.map(zutatName).join(', ')}.{' '}
+          <a href={href('profil')} className="text-teal-700 underline">
+            Grundvorrat ändern
+          </a>
+        </p>
+      </Abschnitt>
+
+      <Tipps />
+    </>
+  );
+}
+
+function Einkauf() {
+  const daten = useNutzerdaten();
+  const [meldung, setMeldung] = useState('');
+  const offen = daten.einkauf.filter((e) => !e.erledigt);
+  const erledigt = daten.einkauf.filter((e) => e.erledigt);
+  const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat).filter(
+    (id) => !daten.einkauf.some((e) => e.zutatId === id),
+  );
+
+  async function abschliessen() {
+    const n = await einkaufAbschliessen();
+    setMeldung(`${n} Zutat${n === 1 ? '' : 'en'} in den Vorrat übernommen.`);
+  }
+
+  async function teilen() {
+    const text = 'Einkaufsliste:\n' + offen.map((e) => `• ${zutatName(e.zutatId)}`).join('\n');
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+      } catch {
+        /* abgebrochen */
+      }
+    } else {
+      await navigator.clipboard.writeText(text);
+      setMeldung('Liste in die Zwischenablage kopiert.');
+    }
+  }
+
+  return (
+    <>
+      <Abschnitt>
+        <ZutatSuche
+          platzhalter="Auf die Liste setzen …"
+          ausnahmen={daten.ausnahmen}
+          ausblenden={new Set(daten.einkauf.map((e) => e.zutatId))}
+          onWahl={(z) => aufEinkaufsliste([z.id])}
+        />
+        {vorschlaege.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {vorschlaege.map((id) => (
+              <Chip key={id} onClick={() => aufEinkaufsliste([id])}>
+                + {zutatName(id)}
+              </Chip>
+            ))}
+          </div>
+        )}
+      </Abschnitt>
+
+      <Abschnitt
+        titel="Zu kaufen"
+        rechts={
+          offen.length > 0 ? (
+            <button type="button" onClick={teilen} className="text-sm text-teal-700">
+              Teilen
+            </button>
+          ) : undefined
+        }
+      >
+        {daten.einkauf.length === 0 ? (
+          <Leer>Die Einkaufsliste ist leer. Fehlende Zutaten kannst du direkt im Rezept hinzufügen.</Leer>
+        ) : (
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+            {[...offen, ...erledigt].map((e) => {
+              const z = zutatById.get(e.zutatId);
+              return (
+                <li key={e.zutatId} className="flex items-center gap-3 px-3 py-2">
+                  <input
+                    type="checkbox"
+                    checked={e.erledigt}
+                    onChange={() => db.einkauf.update(e.zutatId, { erledigt: !e.erledigt })}
+                    className="h-5 w-5 accent-teal-700"
+                    aria-label={`${zutatName(e.zutatId)} abhaken`}
+                  />
+                  <span className={`flex-1 ${e.erledigt ? 'text-stone-400 line-through' : ''}`}>{zutatName(e.zutatId)}</span>
+                  {z?.notiz && z.kategorie.match(/Fleisch|Fisch/) && <span className="text-xs text-sky-700">frisch kaufen</span>}
+                  <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="px-1 text-stone-400" aria-label="Entfernen">
+                    ✕
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {erledigt.length > 0 && (
+          <Knopf className="mt-3" onClick={abschliessen}>
+            Eingekauft: {erledigt.length} in den Vorrat übernehmen
+          </Knopf>
+        )}
+        {meldung && <p className="mt-2 text-sm text-emerald-700">{meldung}</p>}
+      </Abschnitt>
+
+      <Tipps />
+    </>
   );
 }

@@ -5,7 +5,8 @@
     "synonyme": [
       "Möhre",
       "Rüebli",
-      "Mohrrübe"
+      "Mohrrübe",
+      "Karotten"
     ],
     "kategorie": "Gemüse",
     "histamin": 0,
@@ -26,7 +27,8 @@
     "name": "Kartoffel",
     "synonyme": [
       "Erdapfel",
-      "Grumbeere"
+      "Grumbeere",
+      "Kartoffeln"
     ],
     "kategorie": "Gemüse",
     "histamin": 0,
@@ -546,7 +548,8 @@
     "name": "Tomate",
     "synonyme": [
       "Paradeiser",
-      "Cherrytomate"
+      "Cherrytomate",
+      "Tomaten"
     ],
     "kategorie": "Gemüse",
     "histamin": 2,
@@ -753,7 +756,8 @@
     "name": "Zwiebel",
     "synonyme": [
       "Speisezwiebel",
-      "Schalotte"
+      "Schalotte",
+      "Zwiebeln"
     ],
     "kategorie": "Gemüse",
     "histamin": 0,
@@ -1937,7 +1941,10 @@
     "synonyme": [
       "Mehl",
       "Type 405",
-      "Type 550"
+      "Type 550",
+      "Weizengrieß",
+      "Hartweizengrieß",
+      "Grieß"
     ],
     "kategorie": "Getreide & Beilagen",
     "histamin": 0,
@@ -2175,7 +2182,8 @@
       "Hähnchen",
       "Hühnchen",
       "Hühnerbrust",
-      "Poulet"
+      "Poulet",
+      "Hähnchenfleisch"
     ],
     "kategorie": "Fleisch",
     "histamin": 0,
@@ -3211,7 +3219,9 @@
     "name": "Hühnerei",
     "synonyme": [
       "Ei",
-      "Eier"
+      "Eier",
+      "Vollei",
+      "Eipulver"
     ],
     "kategorie": "Eier",
     "histamin": 1,

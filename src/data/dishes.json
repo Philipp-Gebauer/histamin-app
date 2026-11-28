@@ -269,7 +269,7 @@
     ],
     "bestelltipps": [
       "ohne Käse, Ketchup, Senf, Gurke und Tomate bestellen",
-      "Chicken-Burger mit frischem Hähnchen wählen"
+      "Hähnchen-Burger mit frischem Hähnchen wählen"
     ],
     "alternativen": [
       "kartoffelpueree-haehnchen"
@@ -277,7 +277,7 @@
   },
   {
     "id": "caesar-salad",
-    "name": "Caesar Salad",
+    "name": "Caesar Salad (Römersalat mit Hähnchen)",
     "art": "restaurant",
     "zutaten": [
       "kopfsalat",

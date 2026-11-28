@@ -1,27 +1,24 @@
-export type Reiter = 'rezepte' | 'check' | 'vorrat' | 'wissen';
+import { href } from '../app/router';
+
+export type Reiter = 'rezepte' | 'check' | 'vorrat' | 'profil' | 'wissen';
 
 const REITER: { id: Reiter; label: string; icon: string }[] = [
   { id: 'rezepte', label: 'Rezepte', icon: '🍲' },
   { id: 'check', label: 'Check', icon: '🔍' },
   { id: 'vorrat', label: 'Vorrat', icon: '🧺' },
+  { id: 'profil', label: 'Profil', icon: '👤' },
   { id: 'wissen', label: 'Wissen', icon: '📚' },
 ];
 
-interface Props {
-  aktiv: Reiter;
-  onWechsel: (r: Reiter) => void;
-}
-
-export function BottomNav({ aktiv, onWechsel }: Props) {
+export function BottomNav({ aktiv, einkaufOffen }: { aktiv: Reiter; einkaufOffen: number }) {
   return (
-    <nav className="grid grid-cols-4 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
+    <nav className="grid grid-cols-5 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
       {REITER.map((r) => (
-        <button
+        <a
           key={r.id}
-          type="button"
-          onClick={() => onWechsel(r.id)}
+          href={href(r.id)}
           aria-current={aktiv === r.id ? 'page' : undefined}
-          className={`flex flex-col items-center gap-0.5 py-2 text-xs ${
+          className={`relative flex flex-col items-center gap-0.5 py-2 text-xs ${
             aktiv === r.id ? 'font-semibold text-teal-700' : 'text-stone-500'
           }`}
         >
@@ -29,7 +26,12 @@ export function BottomNav({ aktiv, onWechsel }: Props) {
             {r.icon}
           </span>
           {r.label}
-        </button>
+          {r.id === 'vorrat' && einkaufOffen > 0 && (
+            <span className="absolute right-3 top-1 rounded-full bg-teal-700 px-1.5 text-[10px] font-bold text-white">
+              {einkaufOffen}
+            </span>
+          )}
+        </a>
       ))}
     </nav>
   );

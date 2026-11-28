@@ -1,0 +1,334 @@
+import { useMemo, useState } from 'react';
+import { useNutzerdaten } from '../../app/nutzerdaten';
+import { href } from '../../app/router';
+import { ZutatSuche } from '../../components/ZutatSuche';
+import { Abschnitt, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
+import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
+import { gerichtById, zutatById, zutatName } from '../../data';
+import { allesLoeschen, db, exportiere, setzeAusnahme, speichereProfil } from '../../db/dexie';
+import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
+
+export function ProfileTab() {
+  const daten = useNutzerdaten();
+  const { profil } = daten;
+
+  return (
+    <div>
+      <Kopf titel="Profil" />
+
+      <Abschnitt titel="Einstellungen">
+        <Karte>
+          <label className="flex items-center justify-between gap-3">
+            <span>
+              <span className="font-medium">FODMAP berücksichtigen</span>
+              <span className="block text-xs text-stone-500">
+                Zusätzlich zu Histamin: Rezepte mit roter FODMAP-Ampel werden ausgeblendet (hilfreich bei Reizdarm).
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={profil.fodmapAn}
+              onChange={(e) => speichereProfil({ fodmapAn: e.target.checked })}
+              className="h-6 w-6 accent-teal-700"
+            />
+          </label>
+        </Karte>
+      </Abschnitt>
+
+      <Erkenntnisse />
+
+      <ListeBearbeiten
+        titel="Grundvorrat"
+        erklaerung="Salz, Öl, Wasser und Zucker gelten immer als vorhanden. Was hast du außerdem immer im Haus?"
+        ids={profil.grundvorrat}
+        onAendern={(grundvorrat) => speichereProfil({ grundvorrat })}
+      />
+
+      <ListeBearbeiten
+        titel="Mag ich nicht"
+        erklaerung="Rezepte mit diesen Zutaten werden ausgeblendet."
+        ids={profil.abneigungen}
+        onAendern={(abneigungen) => speichereProfil({ abneigungen })}
+      />
+
+      <Abschnitt titel="Persönliche Verträglichkeit">
+        {Object.keys(daten.ausnahmen).length === 0 ? (
+          <Leer>Noch keine Angaben. Bei jeder Zutat im Check kannst du „Vertrage ich“ oder „Vertrage ich nicht“ wählen.</Leer>
+        ) : (
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+            {Object.entries(daten.ausnahmen).map(([id, a]) => (
+              <li key={id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
+                <a href={href('check', 'zutat', id)}>{zutatName(id)}</a>
+                <span className={a === 'vertraegt' ? 'text-emerald-700' : 'text-red-700'}>
+                  {a === 'vertraegt' ? 'vertrage ich' : 'vertrage ich nicht'}
+                </span>
+                <button type="button" className="px-1 text-stone-400" onClick={() => setzeAusnahme(id, null)} aria-label="Zurücksetzen">
+                  ✕
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Abschnitt>
+
+      <Tagebuch />
+      <Wuensche />
+      <Daten />
+    </div>
+  );
+}
+
+function Erkenntnisse() {
+  const daten = useNutzerdaten();
+  const { ausloeser, gut, lieblinge } = useMemo(() => {
+    const stat = zutatStatistik(daten.feedback, daten.zutatenVon);
+    const lieblinge = [...daten.persoenlich.entries()]
+      .filter(([, s]) => s > 0.5)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([id]) => id);
+    return {
+      ausloeser: moeglicheAusloeser(stat, daten.ausnahmen),
+      gut: gutVertragen(stat, zutatById, daten.ausnahmen),
+      lieblinge,
+    };
+  }, [daten]);
+
+  const anzahl = daten.feedback.length;
+  return (
+    <Abschnitt titel="Was die App gelernt hat">
+      {anzahl < 3 ? (
+        <Leer>
+          Bewerte gekochte Rezepte und gegessene Gerichte (Geschmack und Verträglichkeit). Ab ein paar Bewertungen zeigt die
+          App hier, was dir schmeckt und was du verträgst. Bisher: {anzahl} Bewertung{anzahl === 1 ? '' : 'en'}.
+        </Leer>
+      ) : (
+        <div className="space-y-3">
+          {ausloeser.length > 0 && (
+            <Karte className="border-red-200 bg-red-50">
+              <p className="mb-1 text-sm font-medium text-red-900">Mögliche Auslöser</p>
+              <ul className="space-y-2 text-sm">
+                {ausloeser.map((e) => (
+                  <li key={e.zutatId} className="flex items-center justify-between gap-2">
+                    <span>
+                      {zutatName(e.zutatId)}
+                      <span className="block text-xs text-stone-600">
+                        in {e.schlecht} von {e.gesamt} Mahlzeiten mit Beschwerden
+                      </span>
+                    </span>
+                    <Knopf art="gefahr" onClick={() => setzeAusnahme(e.zutatId, 'vertraegt_nicht')}>
+                      Vertrage ich nicht
+                    </Knopf>
+                  </li>
+                ))}
+              </ul>
+            </Karte>
+          )}
+          {gut.length > 0 && (
+            <Karte className="border-emerald-200 bg-emerald-50">
+              <p className="mb-1 text-sm font-medium text-emerald-900">Offenbar gut verträglich für dich</p>
+              <ul className="space-y-2 text-sm">
+                {gut.map((e) => (
+                  <li key={e.zutatId} className="flex items-center justify-between gap-2">
+                    <span>
+                      {zutatName(e.zutatId)}
+                      <span className="block text-xs text-stone-600">{e.gut}× ohne Beschwerden</span>
+                    </span>
+                    <Knopf art="sekundaer" onClick={() => setzeAusnahme(e.zutatId, 'vertraegt')}>
+                      Vertrage ich
+                    </Knopf>
+                  </li>
+                ))}
+              </ul>
+            </Karte>
+          )}
+          {lieblinge.length > 0 && (
+            <Karte>
+              <p className="mb-1 text-sm font-medium">Deine Lieblingsrezepte</p>
+              <ul className="space-y-1 text-sm">
+                {lieblinge.map((id) => (
+                  <li key={id}>
+                    <a href={href('rezept', id)} className="text-teal-700 underline">
+                      {daten.rezeptById.get(id)?.titel ?? id}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Karte>
+          )}
+          {ausloeser.length === 0 && gut.length === 0 && lieblinge.length === 0 && (
+            <Leer>Noch keine klaren Muster – weiter bewerten.</Leer>
+          )}
+          <p className="text-xs text-stone-500">
+            Das sind Hinweise aus deinen Bewertungen, keine Diagnose. Nichts wird automatisch geändert.
+          </p>
+        </div>
+      )}
+    </Abschnitt>
+  );
+}
+
+function ListeBearbeiten({
+  titel,
+  erklaerung,
+  ids,
+  onAendern,
+}: {
+  titel: string;
+  erklaerung: string;
+  ids: string[];
+  onAendern: (ids: string[]) => void;
+}) {
+  const { ausnahmen } = useNutzerdaten();
+  return (
+    <Abschnitt titel={titel}>
+      <p className="mb-2 text-xs text-stone-500">{erklaerung}</p>
+      <ZutatSuche ausnahmen={ausnahmen} ausblenden={new Set(ids)} onWahl={(z) => onAendern([...ids, z.id])} />
+      {ids.length > 0 && (
+        <ul className="mt-2 flex flex-wrap gap-2">
+          {ids.map((id) => (
+            <li key={id} className="inline-flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm ring-1 ring-stone-300">
+              {zutatName(id)}
+              <button type="button" className="px-1.5 text-stone-400" onClick={() => onAendern(ids.filter((i) => i !== id))} aria-label="Entfernen">
+                ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Abschnitt>
+  );
+}
+
+function Tagebuch() {
+  const daten = useNutzerdaten();
+  const [alle, setAlle] = useState(false);
+  const liste = alle ? daten.feedback : daten.feedback.slice(0, 5);
+  const name = (ziel: string, id: string) =>
+    ziel === 'rezept' ? (daten.rezeptById.get(id)?.titel ?? id) : (gerichtById.get(id)?.name ?? id);
+  const s = statistik(daten.feedback);
+
+  return (
+    <Abschnitt titel="Essens-Tagebuch">
+      {daten.feedback.length === 0 ? (
+        <Leer>Noch keine Bewertungen.</Leer>
+      ) : (
+        <>
+          <p className="mb-2 text-xs text-stone-500">
+            {s.anzahl} Bewertung{s.anzahl === 1 ? '' : 'en'} · {s.gut}× gut vertragen · {s.schlecht}× Beschwerden
+          </p>
+          <ul className="space-y-2">
+            {liste.map((f) => (
+              <li key={f.id} className="rounded-lg bg-white p-2 text-sm ring-1 ring-stone-200">
+                <div className="flex items-start justify-between gap-2">
+                  <a href={f.ziel === 'rezept' ? href('rezept', f.zielId) : href('check', 'gericht', f.zielId)} className="font-medium">
+                    {name(f.ziel, f.zielId)}
+                  </a>
+                  <button
+                    type="button"
+                    className="text-xs text-stone-400"
+                    onClick={() => f.id !== undefined && db.feedback.delete(f.id)}
+                    aria-label="Bewertung löschen"
+                  >
+                    ✕
+                  </button>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-stone-600">
+                  <span>{datumKurz(f.datum)}</span>
+                  {f.geschmack && <Sterne wert={f.geschmack} groesse="text-xs" />}
+                  {f.vertraeglichkeit && <span>{VERTRAEGLICHKEIT_TEXT[f.vertraeglichkeit]}</span>}
+                </div>
+                {f.notiz && <p className="mt-1 text-stone-600">„{f.notiz}“</p>}
+              </li>
+            ))}
+          </ul>
+          {daten.feedback.length > 5 && (
+            <Knopf art="leise" onClick={() => setAlle(!alle)}>
+              {alle ? 'Weniger anzeigen' : `Alle ${daten.feedback.length} anzeigen`}
+            </Knopf>
+          )}
+        </>
+      )}
+    </Abschnitt>
+  );
+}
+
+function Wuensche() {
+  const { wuensche } = useNutzerdaten();
+  const [text, setText] = useState('');
+  return (
+    <Abschnitt titel="Rezeptwünsche">
+      <p className="mb-2 text-xs text-stone-500">
+        Was würdest du gern essen? Wünsche landen im Export, daraus entstehen neue Rezepte für die App.
+      </p>
+      <textarea
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={2}
+        placeholder="z. B. ein mildes Hähnchen-Curry ohne Tomate"
+        className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+      />
+      <Knopf
+        className="mt-2"
+        disabled={text.trim().length < 3}
+        onClick={async () => {
+          await db.wuensche.add({ text: text.trim(), datum: Date.now() });
+          setText('');
+        }}
+      >
+        Wunsch speichern
+      </Knopf>
+      {wuensche.length > 0 && (
+        <ul className="mt-3 space-y-1 text-sm">
+          {wuensche.map((w) => (
+            <li key={w.id} className="flex items-start justify-between gap-2 rounded bg-white p-2 ring-1 ring-stone-200">
+              <span>
+                {w.text}
+                <span className="block text-xs text-stone-400">{datumKurz(w.datum)}</span>
+              </span>
+              <button type="button" className="text-xs text-stone-400" onClick={() => w.id !== undefined && db.wuensche.delete(w.id)} aria-label="Wunsch löschen">
+                ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Abschnitt>
+  );
+}
+
+function Daten() {
+  async function exportieren() {
+    const daten = await exportiere();
+    const blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `histamin-app-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <Abschnitt titel="Daten">
+      <p className="mb-2 text-xs text-stone-500">
+        Alle Angaben bleiben auf diesem Gerät. Der Export enthält Bewertungen, Wünsche und eigene Rezepte – schick ihn an
+        die Person, die die App betreut, damit neue passende Rezepte in die App kommen.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Knopf art="sekundaer" onClick={exportieren}>
+          Daten exportieren
+        </Knopf>
+        <Knopf
+          art="gefahr"
+          onClick={async () => {
+            if (window.confirm('Wirklich alle Daten auf diesem Gerät löschen? Das lässt sich nicht rückgängig machen.'))
+              await allesLoeschen();
+          }}
+        >
+          Alles löschen
+        </Knopf>
+      </div>
+    </Abschnitt>
+  );
+}

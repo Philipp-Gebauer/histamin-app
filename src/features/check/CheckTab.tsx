@@ -1,9 +1,127 @@
+import { useState } from 'react';
+import { bewerteGericht } from '../../app/bewertung';
+import { useNutzerdaten } from '../../app/nutzerdaten';
+import { href } from '../../app/router';
+import { Abschnitt, Chip, Karte, Kopf, Leer, StufenBadge, Warnmarken } from '../../components/ui';
+import { GERICHTE, KATEGORIEN, suche, ZUTATEN } from '../../data';
+import { zutatStufe } from '../../domain/rating';
+import { ProduktCheck } from './ProduktCheck';
+
+type Modus = 'suche' | 'produkt' | 'restaurant';
+
 export function CheckTab() {
+  const { ausnahmen } = useNutzerdaten();
+  const [modus, setModus] = useState<Modus>('suche');
+  const [text, setText] = useState('');
+  const treffer = suche.suche(text, 25);
+
   return (
-    <section className="p-4">
-      <h1 className="mb-2 text-xl font-semibold">Check</h1>
-      <p className="text-stone-600">Zutat, Produkt oder Restaurantgericht prüfen.</p>
-      <p className="mt-4 text-sm text-stone-400">Folgt in Phase 2.</p>
-    </section>
+    <div>
+      <Kopf titel="Check" />
+      <div className="flex gap-2 overflow-x-auto px-4 pt-3">
+        <Chip aktiv={modus === 'suche'} onClick={() => setModus('suche')}>
+          Zutat
+        </Chip>
+        <Chip aktiv={modus === 'produkt'} onClick={() => setModus('produkt')}>
+          Produkt
+        </Chip>
+        <Chip aktiv={modus === 'restaurant'} onClick={() => setModus('restaurant')}>
+          Restaurant & Fertiggerichte
+        </Chip>
+      </div>
+
+      {modus === 'suche' && (
+        <>
+          <Abschnitt>
+            <input
+              type="search"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Was möchtest du prüfen? z. B. Tomate, Käse …"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+              autoFocus
+            />
+            <p className="mt-1 text-xs text-stone-500">Tippfehler und andere Namen (Möhre, Topfen …) werden erkannt.</p>
+          </Abschnitt>
+          {text.trim().length >= 2 ? (
+            <Abschnitt titel="Ergebnisse">
+              {treffer.length === 0 ? (
+                <Leer>Nichts gefunden. Probier einen anderen Namen.</Leer>
+              ) : (
+                <ul className="space-y-2">
+                  {treffer.map((t) =>
+                    t.art === 'zutat' ? (
+                      <li key={'z' + t.zutat.id}>
+                        <Karte href={href('check', 'zutat', t.zutat.id)}>
+                          <div className="flex items-center justify-between gap-2">
+                            <span>
+                              {t.zutat.name} <Warnmarken marken={t.zutat.warnmarken} />
+                              <span className="block text-xs text-stone-500">{t.zutat.kategorie}</span>
+                            </span>
+                            <StufenBadge stufe={zutatStufe(t.zutat, ausnahmen)} persoenlich={t.zutat.id in ausnahmen} />
+                          </div>
+                        </Karte>
+                      </li>
+                    ) : (
+                      <li key={'g' + t.gericht.id}>
+                        <Karte href={href('check', 'gericht', t.gericht.id)}>
+                          <div className="flex items-center justify-between gap-2">
+                            <span>
+                              {t.gericht.name}
+                              <span className="block text-xs text-stone-500">
+                                {t.gericht.art === 'restaurant' ? 'Restaurant' : 'Fertigprodukt'}
+                              </span>
+                            </span>
+                            <StufenBadge stufe={bewerteGericht(t.gericht, ausnahmen).stufe} />
+                          </div>
+                        </Karte>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              )}
+            </Abschnitt>
+          ) : (
+            <Abschnitt titel="Nach Kategorie stöbern">
+              <ul className="grid grid-cols-2 gap-2">
+                {KATEGORIEN.map((k) => (
+                  <li key={k}>
+                    <Karte href={href('check', 'kategorie', k)} className="text-sm">
+                      {k}
+                      <span className="block text-xs text-stone-400">
+                        {ZUTATEN.filter((z) => z.kategorie === k).length} Zutaten
+                      </span>
+                    </Karte>
+                  </li>
+                ))}
+              </ul>
+            </Abschnitt>
+          )}
+        </>
+      )}
+
+      {modus === 'produkt' && <ProduktCheck />}
+
+      {modus === 'restaurant' && (
+        <>
+          {(['restaurant', 'fertigprodukt'] as const).map((art) => (
+            <Abschnitt key={art} titel={art === 'restaurant' ? 'Im Restaurant' : 'Fertigprodukte'}>
+              <ul className="space-y-2">
+                {GERICHTE.filter((g) => g.art === art).map((g) => (
+                  <li key={g.id}>
+                    <Karte href={href('check', 'gericht', g.id)}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span>{g.name}</span>
+                        <StufenBadge stufe={bewerteGericht(g, ausnahmen).stufe} klein />
+                      </div>
+                    </Karte>
+                  </li>
+                ))}
+              </ul>
+            </Abschnitt>
+          ))}
+        </>
+      )}
+    </div>
   );
 }

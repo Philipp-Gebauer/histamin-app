@@ -1,0 +1,32 @@
+import 'fake-indexeddb/auto';
+import { beforeEach, describe, expect, it } from 'vitest';
+import { aufEinkaufsliste, db, einkaufAbschliessen, exportiere, speichereProfil, toggleFavorit } from '../src/db/dexie';
+
+beforeEach(async () => {
+  await db.transaction('rw', db.tables, async () => Promise.all(db.tables.map((t) => t.clear())));
+});
+
+describe('Dexie-Speicher', () => {
+  it('ergänzt das Profil, statt es zu überschreiben', async () => {
+    await speichereProfil({ fodmapAn: true });
+    await speichereProfil({ grundvorrat: ['reis'] });
+    expect(await db.profil.get('ich')).toMatchObject({ fodmapAn: true, grundvorrat: ['reis'], abneigungen: [] });
+  });
+
+  it('übernimmt erledigte Einkäufe in den Vorrat und zählt Käufe', async () => {
+    await aufEinkaufsliste(['reis', 'karotte']);
+    await db.einkauf.update('reis', { erledigt: true });
+    expect(await einkaufAbschliessen()).toBe(1);
+    expect(await db.vorrat.get('reis')).toBeDefined();
+    expect(await db.einkauf.get('reis')).toBeUndefined();
+    expect(await db.einkauf.get('karotte')).toMatchObject({ erledigt: false });
+    expect((await db.kaufHistorie.get('reis'))?.anzahl).toBe(1);
+  });
+
+  it('schaltet Favoriten um und exportiert sie', async () => {
+    await toggleFavorit('porridge-heidelbeeren');
+    expect((await exportiere()).favoriten).toEqual(['porridge-heidelbeeren']);
+    await toggleFavorit('porridge-heidelbeeren');
+    expect((await exportiere()).favoriten).toEqual([]);
+  });
+});

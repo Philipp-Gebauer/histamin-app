@@ -1,0 +1,77 @@
+import Fuse from 'fuse.js';
+import type { Gericht, Zutat } from './types';
+
+export type Treffer = { art: 'zutat'; zutat: Zutat } | { art: 'gericht'; gericht: Gericht };
+
+interface Eintrag {
+  name: string;
+  synonyme: string[];
+  treffer: Treffer;
+}
+
+/** Normalisiert für die Suche: Kleinbuchstaben, Umlaute ausgeschrieben. */
+export function normalisiere(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    .trim();
+}
+
+/** Bevorzugt bei ähnlichem Score Namen, deren Länge näher am Suchbegriff liegt (Kartoffel vor Kartoffelstärke). */
+function rangiere<T extends { item: Eintrag; score?: number }>(ergebnisse: T[], q: string): T[] {
+  const naehe = (e: Eintrag) =>
+    Math.min(...[e.name, ...e.synonyme].map((n) => Math.abs(n.length - q.length))) / Math.max(q.length, 1);
+  return [...ergebnisse].sort((a, b) => (a.score ?? 1) + 0.3 * naehe(a.item) - ((b.score ?? 1) + 0.3 * naehe(b.item)));
+}
+
+export function erstelleSuche(zutaten: Zutat[], gerichte: Gericht[] = []) {
+  const eintraege: Eintrag[] = [
+    ...zutaten.map((z) => ({
+      name: normalisiere(z.name),
+      synonyme: z.synonyme.map(normalisiere),
+      treffer: { art: 'zutat', zutat: z } as Treffer,
+    })),
+    ...gerichte.map((g) => ({
+      name: normalisiere(g.name),
+      synonyme: [],
+      treffer: { art: 'gericht', gericht: g } as Treffer,
+    })),
+  ];
+  const fuse = new Fuse(eintraege, {
+    keys: [
+      { name: 'name', weight: 2 },
+      { name: 'synonyme', weight: 1 },
+    ],
+    threshold: 0.35,
+    ignoreLocation: true,
+    includeScore: true,
+  });
+  return {
+    suche(text: string, max = 20): Treffer[] {
+      const q = normalisiere(text);
+      if (q.length < 2) return [];
+      return rangiere(fuse.search(q, { limit: max * 2 }), q)
+        .slice(0, max)
+        .map((r) => r.item.treffer);
+    },
+    /** Bester Treffer mit Score, für das Zerlegen von Zutatenlisten. */
+    besterTreffer(text: string): { treffer: Treffer; score: number } | undefined {
+      const q = normalisiere(text);
+      if (q.length < 2) return undefined;
+      const r = rangiere(fuse.search(q, { limit: 5 }), q)[0];
+      return r ? { treffer: r.item.treffer, score: r.score ?? 1 } : undefined;
+    },
+  };
+}
+
+/** Zerlegt eine Zutatenliste von der Verpackung in einzelne Begriffe. */
+export function zerlegeZutatenliste(text: string): string[] {
+  return text
+    .replace(/\([^)]*\)/g, (m) => `,${m.slice(1, -1)},`)
+    .split(/[,;:\n]|\bund\b/)
+    .map((t) => t.replace(/\d+([.,]\d+)?\s*%/g, '').replace(/[*.]/g, '').trim())
+    .filter((t) => t.length >= 2 && !/^zutaten$/i.test(t));
+}
