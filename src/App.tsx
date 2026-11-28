@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
+import { useMeldung } from './app/meldung';
 import { useRoute } from './app/router';
+import { jetztAktualisieren, useUpdateBereit } from './app/update';
 import { BottomNav, type Reiter } from './components/BottomNav';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
@@ -80,6 +82,8 @@ function Rahmen() {
   const daten = useNutzerdaten();
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   const main = useRef<HTMLElement>(null);
+  const updateBereit = useUpdateBereit();
+  const meldung = useMeldung();
   const pfad = route.join('/');
   useEffect(() => {
     main.current?.scrollTo(0, 0);
@@ -92,6 +96,20 @@ function Rahmen() {
           Ersetzt keine ärztliche Beratung. Verträglichkeit ist individuell.
         </p>
       </main>
+      {updateBereit && (
+        <button
+          type="button"
+          onClick={jetztAktualisieren}
+          className="mx-3 mb-2 rounded-lg bg-teal-800 px-3 py-2 text-left text-sm text-white shadow-lg"
+        >
+          Neue Version verfügbar – tippen zum Aktualisieren (sonst beim nächsten Start)
+        </button>
+      )}
+      {meldung && (
+        <p role="status" className="pointer-events-none mx-3 mb-2 rounded-lg bg-stone-800 px-3 py-2 text-center text-sm text-white shadow-lg">
+          {meldung}
+        </p>
+      )}
       <BottomNav aktiv={reiterFuer(route)} einkaufOffen={offen} />
       {daten.geladen && !daten.profil.hinweisGelesen && <Hinweis />}
     </div>

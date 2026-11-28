@@ -1,4 +1,5 @@
 import { bewerteRezept } from '../../app/bewertung';
+import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { QuellenListe } from '../../components/QuellenListe';
@@ -87,11 +88,24 @@ export function ZutatDetail({ id }: { id: string }) {
               ✓ Im Vorrat – entfernen
             </Knopf>
           ) : (
-            <Knopf art="sekundaer" onClick={() => zumVorrat([id])}>
+            <Knopf
+              art="sekundaer"
+              onClick={async () => {
+                await zumVorrat([id]);
+                zeigeMeldung(`${zutat.name} zum Vorrat hinzugefügt`);
+              }}
+            >
               Zum Vorrat
             </Knopf>
           )}
-          <Knopf art="sekundaer" disabled={aufListe} onClick={() => aufEinkaufsliste([id])}>
+          <Knopf
+            art="sekundaer"
+            disabled={aufListe}
+            onClick={async () => {
+              await aufEinkaufsliste([id]);
+              zeigeMeldung(`${zutat.name} auf die Einkaufsliste gesetzt`);
+            }}
+          >
             {aufListe ? '✓ Auf der Einkaufsliste' : 'Auf die Einkaufsliste'}
           </Knopf>
           <Knopf

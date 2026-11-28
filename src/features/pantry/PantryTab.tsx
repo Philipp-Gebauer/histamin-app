@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { ZutatSuche } from '../../components/ZutatSuche';
@@ -8,6 +9,16 @@ import { aufEinkaufsliste, db, einkaufAbschliessen, zumVorrat } from '../../db/d
 import { haeufigGekauft } from '../../domain/learning';
 import { einkaufstipps, gleicheAb, GRUNDVORRAT_IMMER, passtZumProfil } from '../../domain/pantry';
 import { zutatStufe } from '../../domain/rating';
+
+async function inVorrat(id: string) {
+  await zumVorrat([id]);
+  zeigeMeldung(`${zutatName(id)} zum Vorrat hinzugefügt`);
+}
+
+async function aufListe(id: string) {
+  await aufEinkaufsliste([id]);
+  zeigeMeldung(`${zutatName(id)} auf die Einkaufsliste gesetzt`);
+}
 
 export function PantryTab({ ansicht }: { ansicht: 'vorrat' | 'einkauf' }) {
   const daten = useNutzerdaten();
@@ -58,7 +69,7 @@ function Tipps() {
                       : `fehlt in ${t.inRezepten} fast kochbaren Rezepten`}
                   </span>
                 </span>
-                <Knopf art="sekundaer" onClick={() => aufEinkaufsliste([t.zutatId])}>
+                <Knopf art="sekundaer" onClick={() => aufListe(t.zutatId)}>
                   + Liste
                 </Knopf>
               </div>
@@ -82,14 +93,14 @@ function Vorrat() {
           platzhalter="Was hast du zu Hause? Zutat hinzufügen …"
           ausnahmen={daten.ausnahmen}
           ausblenden={daten.vorrat}
-          onWahl={(z) => zumVorrat([z.id])}
+          onWahl={(z) => inVorrat(z.id)}
         />
         {vorschlaege.length > 0 && (
           <div className="mt-3">
             <p className="mb-1 text-xs text-stone-500">Häufig gekauft:</p>
             <div className="flex flex-wrap gap-2">
               {vorschlaege.map((id) => (
-                <Chip key={id} onClick={() => zumVorrat([id])}>
+                <Chip key={id} onClick={() => inVorrat(id)}>
                   + {zutatName(id)}
                 </Chip>
               ))}
@@ -181,12 +192,12 @@ function Einkauf() {
           platzhalter="Auf die Liste setzen …"
           ausnahmen={daten.ausnahmen}
           ausblenden={new Set(daten.einkauf.map((e) => e.zutatId))}
-          onWahl={(z) => aufEinkaufsliste([z.id])}
+          onWahl={(z) => aufListe(z.id)}
         />
         {vorschlaege.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {vorschlaege.map((id) => (
-              <Chip key={id} onClick={() => aufEinkaufsliste([id])}>
+              <Chip key={id} onClick={() => aufListe(id)}>
                 + {zutatName(id)}
               </Chip>
             ))}
@@ -211,7 +222,8 @@ function Einkauf() {
             {[...offen, ...erledigt].map((e) => {
               const z = zutatById.get(e.zutatId);
               return (
-                <li key={e.zutatId} className="flex items-center gap-3 px-3 py-2">
+                <li key={e.zutatId} className="flex items-center gap-1 pr-2">
+                  <label className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 px-3 py-2">
                   <input
                     type="checkbox"
                     checked={e.erledigt}
@@ -221,7 +233,8 @@ function Einkauf() {
                   />
                   <span className={`flex-1 ${e.erledigt ? 'text-stone-400 line-through' : ''}`}>{zutatName(e.zutatId)}</span>
                   {z?.notiz && z.kategorie.match(/Fleisch|Fisch/) && <span className="text-xs text-sky-700">frisch kaufen</span>}
-                  <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="px-1 text-stone-400" aria-label="Entfernen">
+                  </label>
+                  <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="min-h-10 px-2 text-stone-400" aria-label="Entfernen">
                     ✕
                   </button>
                 </li>
