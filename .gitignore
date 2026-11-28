@@ -6,3 +6,6 @@ coverage
 .DS_Store
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Lokale Dokumente (Exporte, PDFs) nicht ins Repo
+*.pdf
