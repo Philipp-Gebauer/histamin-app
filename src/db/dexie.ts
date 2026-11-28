@@ -1,6 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { KaufEintrag } from '../domain/learning';
 import { nachVerbrauch } from '../domain/mengen';
+import { TAG_MS } from '../domain/frische';
+import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
 import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
 
 export interface Profil {
@@ -23,6 +25,26 @@ export interface VorratEintrag {
   hinzugefuegtAm: number;
   /** Menge in Gramm (Flüssigkeit ≈ ml); fehlt = Menge unbekannt. */
   mengeG?: number;
+  /** Eigenes Haltbarkeitsdatum (ms), überschreibt den Richtwert. */
+  haltbarBis?: number;
+}
+
+/** Gekochte Reste im Kühlschrank (nach 1 Tag essen oder einfrieren). */
+export interface Rest {
+  id?: number;
+  rezeptId: string;
+  portionen: number;
+  erstelltAm: number;
+}
+
+/** Tiefkühler: Zutat oder eingefrorene Reste eines Rezepts. */
+export interface TiefkuehlEintrag {
+  id?: number;
+  zutatId?: string;
+  rezeptId?: string;
+  mengeG?: number;
+  portionen?: number;
+  eingefrorenAm: number;
 }
 
 export interface Favorit {
@@ -38,6 +60,8 @@ export interface EinkaufEintrag {
   zutatId: string;
   erledigt: boolean;
   hinzugefuegtAm: number;
+  /** Zu kaufende Menge in Gramm; fehlt = egal/unbekannt. */
+  mengeG?: number;
 }
 
 export interface Rezeptwunsch {
@@ -56,6 +80,9 @@ export class HistaminDB extends Dexie {
   kaufHistorie!: EntityTable<KaufEintrag, 'zutatId'>;
   eigeneRezepte!: EntityTable<EigenesRezept, 'id'>;
   wuensche!: EntityTable<Rezeptwunsch, 'id'>;
+  reste!: EntityTable<Rest, 'id'>;
+  tiefkuehl!: EntityTable<TiefkuehlEintrag, 'id'>;
+  plan!: EntityTable<PlanEintrag, 'id'>;
 
   constructor(name = 'histamin-app') {
     super(name);
@@ -71,6 +98,11 @@ export class HistaminDB extends Dexie {
       kaufHistorie: 'zutatId',
       eigeneRezepte: 'id',
       wuensche: '++id',
+    });
+    this.version(3).stores({
+      reste: '++id, erstelltAm',
+      tiefkuehl: '++id, eingefrorenAm',
+      plan: '++id, datum, rezeptId',
     });
   }
 }
@@ -125,14 +157,91 @@ export async function vorratAbziehen(posten: { id: string; g: number; aufgebrauc
   });
 }
 
-export async function aufEinkaufsliste(ids: string[]): Promise<void> {
+/** Setzt Zutaten auf die Liste. Mit Menge: zu einer offenen Menge addieren (z. B. aus Wochenplan und Rezept). */
+export async function aufEinkaufsliste(ids: string[], mengen: Record<string, number | undefined> = {}): Promise<void> {
   const jetzt = Date.now();
   await db.transaction('rw', db.einkauf, async () => {
     for (const zutatId of ids) {
       const da = await db.einkauf.get(zutatId);
-      if (!da || da.erledigt) await db.einkauf.put({ zutatId, erledigt: false, hinzugefuegtAm: jetzt });
+      const neu = mengen[zutatId] !== undefined ? Math.round(mengen[zutatId]!) : undefined;
+      if (!da || da.erledigt) {
+        await db.einkauf.put({ zutatId, erledigt: false, hinzugefuegtAm: jetzt, ...(neu !== undefined && { mengeG: neu }) });
+      } else if (neu !== undefined) {
+        await db.einkauf.put({ ...da, mengeG: (da.mengeG ?? 0) + neu });
+      }
     }
   });
+}
+
+export async function setzeEinkaufMenge(zutatId: string, mengeG: number | undefined): Promise<void> {
+  const da = await db.einkauf.get(zutatId);
+  if (!da) return;
+  const eintrag: EinkaufEintrag = { zutatId, erledigt: da.erledigt, hinzugefuegtAm: da.hinzugefuegtAm };
+  if (mengeG !== undefined && mengeG > 0) eintrag.mengeG = Math.round(mengeG);
+  await db.einkauf.put(eintrag);
+}
+
+export async function setzeHaltbarBis(zutatId: string, bis: number | undefined): Promise<void> {
+  const da = await db.vorrat.get(zutatId);
+  if (!da) return;
+  const kopie: VorratEintrag = { ...da };
+  if (bis === undefined) delete kopie.haltbarBis;
+  else kopie.haltbarBis = bis;
+  await db.vorrat.put(kopie);
+}
+
+/** Zutat aus dem Vorrat in den Tiefkühler. */
+export async function einfrieren(zutatId: string): Promise<void> {
+  await db.transaction('rw', db.vorrat, db.tiefkuehl, async () => {
+    const da = await db.vorrat.get(zutatId);
+    await db.tiefkuehl.add({ zutatId, eingefrorenAm: Date.now(), ...(da?.mengeG !== undefined && { mengeG: da.mengeG }) });
+    await db.vorrat.delete(zutatId);
+  });
+}
+
+export async function resteSpeichern(rezeptId: string, portionen: number, gleichEinfrieren: boolean): Promise<void> {
+  if (portionen <= 0) return;
+  if (gleichEinfrieren) await db.tiefkuehl.add({ rezeptId, portionen, eingefrorenAm: Date.now() });
+  else await db.reste.add({ rezeptId, portionen, erstelltAm: Date.now() });
+}
+
+export async function resteEinfrieren(restId: number): Promise<void> {
+  await db.transaction('rw', db.reste, db.tiefkuehl, async () => {
+    const r = await db.reste.get(restId);
+    if (!r) return;
+    await db.tiefkuehl.add({ rezeptId: r.rezeptId, portionen: r.portionen, eingefrorenAm: Date.now() });
+    await db.reste.delete(restId);
+  });
+}
+
+/** Auftauen: Zutaten zurück in den Vorrat (nur noch 1 Tag haltbar), Reste zurück in den Kühlschrank. */
+export async function auftauen(id: number): Promise<void> {
+  await db.transaction('rw', db.tiefkuehl, db.vorrat, db.reste, async () => {
+    const t = await db.tiefkuehl.get(id);
+    if (!t) return;
+    const jetzt = Date.now();
+    if (t.zutatId) {
+      const da = await db.vorrat.get(t.zutatId);
+      const mengeG = t.mengeG === undefined ? undefined : (da?.mengeG ?? 0) + t.mengeG;
+      await db.vorrat.put({ zutatId: t.zutatId, hinzugefuegtAm: jetzt, haltbarBis: jetzt + TAG_MS, ...(mengeG !== undefined && { mengeG }) });
+    } else if (t.rezeptId) {
+      await db.reste.add({ rezeptId: t.rezeptId, portionen: t.portionen ?? 1, erstelltAm: jetzt });
+    }
+    await db.tiefkuehl.delete(id);
+  });
+}
+
+export async function planHinzufuegen(rezeptId: string, datum: string, portionen: number): Promise<void> {
+  await db.plan.add({ rezeptId, datum, portionen });
+}
+
+/** Nach „Gekocht!“: den frühesten offenen Planeintrag dieses Rezepts (bis heute) abhaken. */
+export async function planGekocht(rezeptId: string): Promise<void> {
+  const heute = datumSchluessel(new Date());
+  const offen = (await db.plan.where('rezeptId').equals(rezeptId).toArray())
+    .filter((p) => !p.gekocht && p.datum <= heute)
+    .sort((a, b) => a.datum.localeCompare(b.datum))[0];
+  if (offen?.id !== undefined) await db.plan.update(offen.id, { gekocht: true });
 }
 
 /** Erledigte Einkäufe in den Vorrat übernehmen und den Kaufzähler erhöhen. */
@@ -141,8 +250,10 @@ export async function einkaufAbschliessen(): Promise<number> {
     const erledigt = await db.einkauf.filter((e) => e.erledigt).toArray();
     const jetzt = Date.now();
     for (const e of erledigt) {
-      // Gekaufte Menge ist unbekannt: Menge zurücksetzen, damit nichts Falsches dasteht
-      await db.vorrat.put({ zutatId: e.zutatId, hinzugefuegtAm: jetzt });
+      // Mit eingetragener Kaufmenge wird addiert; ohne ist die Gesamtmenge unbekannt
+      const da = await db.vorrat.get(e.zutatId);
+      const mengeG = e.mengeG === undefined ? undefined : (da?.mengeG ?? 0) + e.mengeG;
+      await db.vorrat.put({ zutatId: e.zutatId, hinzugefuegtAm: jetzt, ...(mengeG !== undefined && { mengeG }) });
       const h = await db.kaufHistorie.get(e.zutatId);
       await db.kaufHistorie.put({ zutatId: e.zutatId, anzahl: (h?.anzahl ?? 0) + 1, zuletzt: jetzt });
     }
@@ -175,6 +286,9 @@ export interface ExportDaten {
   /** Ab App-Stand mit Import enthalten; ältere Exporte haben diese Felder nicht. */
   vorrat?: VorratEintrag[];
   einkauf?: EinkaufEintrag[];
+  reste?: Rest[];
+  tiefkuehl?: TiefkuehlEintrag[];
+  plan?: PlanEintrag[];
 }
 
 export async function exportiere(): Promise<ExportDaten> {
@@ -191,6 +305,9 @@ export async function exportiere(): Promise<ExportDaten> {
     kaufHistorie: await db.kaufHistorie.toArray(),
     vorrat: await db.vorrat.toArray(),
     einkauf: await db.einkauf.toArray(),
+    reste: await db.reste.toArray(),
+    tiefkuehl: await db.tiefkuehl.toArray(),
+    plan: await db.plan.toArray(),
   };
 }
 
@@ -227,6 +344,10 @@ export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
     await db.eigeneRezepte.bulkPut(d.eigeneRezepte ?? []);
     await db.vorrat.bulkPut(d.vorrat ?? []);
     await db.einkauf.bulkPut(d.einkauf ?? []);
+    // Reste, Tiefkühler und Plan: auf dem neuen Gerät übernehmen, wenn dort noch leer
+    if ((await db.reste.count()) === 0) await db.reste.bulkAdd((d.reste ?? []).map(ohneId));
+    if ((await db.tiefkuehl.count()) === 0) await db.tiefkuehl.bulkAdd((d.tiefkuehl ?? []).map(ohneId));
+    if ((await db.plan.count()) === 0) await db.plan.bulkAdd((d.plan ?? []).map(ohneId));
 
     const fbSchluessel = (f: Feedback) => `${f.ziel}|${f.zielId}|${f.datum}`;
     const vorhandenFb = new Set((await db.feedback.toArray()).map(fbSchluessel));

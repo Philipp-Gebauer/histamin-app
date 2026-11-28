@@ -5,20 +5,23 @@ import { href, navigiere } from '../../app/router';
 import { FeedbackForm } from '../../components/FeedbackForm';
 import { VorratAbziehen } from './VorratAbziehen';
 import { QuellenListe } from '../../components/QuellenListe';
-import { Abschnitt, FodmapAmpel, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Sterne, Warnmarken } from '../../components/ui';
+import { Abschnitt, Chip, FodmapAmpel, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Sterne, Warnmarken } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { ZUTATEN, zutatById, zutatName } from '../../data';
-import { aufEinkaufsliste, db, toggleFavorit } from '../../db/dexie';
+import { aufEinkaufsliste, db, planHinzufuegen, toggleFavorit } from '../../db/dexie';
+import { naechsteTage, tagText } from '../../domain/wochenplan';
+import { zeigeMeldung } from '../../app/meldung';
 import { gleicheAb, istVorhanden, passtZumProfil } from '../../domain/pantry';
 import { brauchtFrischeHinweis, FRISCHE_HINWEIS, zutatAmpel, zutatStufe } from '../../domain/rating';
 import type { Zutat } from '../../domain/types';
 
-export function RecipeDetail({ id }: { id: string }) {
+export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekochtStart?: boolean }) {
   const daten = useNutzerdaten();
   const rezept = daten.rezeptById.get(id);
   const [portionen, setPortionen] = useState<number>();
   const [bewerten, setBewerten] = useState(false);
-  const [gekocht, setGekocht] = useState(false);
+  const [gekocht, setGekocht] = useState(gekochtStart);
+  const [planen, setPlanen] = useState(false);
   const [gespeichert, setGespeichert] = useState('');
 
   if (!daten.geladen) return null;
@@ -42,10 +45,19 @@ export function RecipeDetail({ id }: { id: string }) {
   const fav = daten.favoriten.has(rezept.id);
   const eigenes = 'eigenes' in rezept;
   const ersatzFuer = new Map(abgleich.ersatz.map((e) => [e.fuer, e.durch]));
+  const tkIds = new Set(daten.tiefkuehl.flatMap((t) => (t.zutatId ? [t.zutatId] : [])));
+  const imTiefkuehler = rezept.zutaten.filter((z) => !daten.vorrat.has(z.id) && tkIds.has(z.id)).map((z) => z.id);
   const abneigungen = rezept.zutaten.filter((z) => !z.optional && daten.kontext.abneigungen.has(z.id));
 
   async function fehlendeAufListe() {
-    await aufEinkaufsliste(abgleich.fehlend);
+    // Mit Menge: was für die gewählten Portionen fehlt (bei „zu wenig“ nur die Differenz)
+    const mengen = Object.fromEntries(
+      abgleich.fehlend.map((fid) => {
+        const noetig = (rezept!.zutaten.find((z) => z.id === fid)?.mengeG ?? 0) * faktor;
+        return [fid, Math.max(0, noetig - (daten.vorratMengen.get(fid) ?? 0))];
+      }),
+    );
+    await aufEinkaufsliste(abgleich.fehlend, mengen);
     setGespeichert(`${abgleich.fehlend.length} Zutat${abgleich.fehlend.length === 1 ? '' : 'en'} auf die Einkaufsliste gesetzt.`);
   }
 
@@ -133,7 +145,39 @@ export function RecipeDetail({ id }: { id: string }) {
             {gespeichert && <p className="mt-1 text-sm text-emerald-700">{gespeichert}</p>}
           </div>
         )}
+        {imTiefkuehler.length > 0 && (
+          <p className="mt-2 rounded-lg bg-sky-50 p-2 text-sm text-sky-900">
+            Im Tiefkühler: {imTiefkuehler.map(zutatName).join(', ')} – rechtzeitig im Kühlschrank auftauen.
+          </p>
+        )}
         <Varianten zutaten={zutatenAus(rezept.zutaten.filter((z) => !z.optional).map((z) => z.id))} />
+      </Abschnitt>
+
+      <Abschnitt>
+        <div className="flex flex-wrap gap-2">
+          <a href={href('kochen', rezept.id, String(p))} className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white">
+            Kochmodus starten
+          </a>
+          <Knopf art="sekundaer" onClick={() => setPlanen(!planen)}>
+            In den Wochenplan
+          </Knopf>
+        </div>
+        {planen && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            {naechsteTage(7).map((tag) => (
+              <Chip
+                key={tag}
+                onClick={async () => {
+                  await planHinzufuegen(rezept.id, tag, p);
+                  setPlanen(false);
+                  zeigeMeldung(`${tagText(tag)}: ${rezept.titel} geplant (${p} Portion${p === 1 ? '' : 'en'})`);
+                }}
+              >
+                {tagText(tag)}
+              </Chip>
+            ))}
+          </div>
+        )}
       </Abschnitt>
 
       <Abschnitt titel="Zubereitung">

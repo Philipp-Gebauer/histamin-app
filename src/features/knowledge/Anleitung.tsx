@@ -52,8 +52,22 @@ export function Anleitung() {
             Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
           </li>
           <li>
+            <b>Kochmodus starten:</b> große Schritte, der Bildschirm bleibt an. Steht eine Zeit im Schritt („10 Minuten“),
+            startet ein Tipp den Timer.
+          </li>
+          <li>
             Nach dem Kochen auf <b>„Gekocht!“</b> tippen: Die App zieht die verbrauchten Mengen aus dem Vorrat ab (vorher
-            prüfen und abwählen möglich) und fragt nach Geschmack und Verträglichkeit.
+            prüfen und abwählen möglich), fragt nach <b>Resten</b> (bis morgen essen oder gleich einfrieren) und nach
+            Geschmack und Verträglichkeit.
+          </li>
+          <li>
+            <b>Wochenplan</b> (Schalter oben im Reiter Rezepte): Rezepte auf Tage legen – im Rezept „In den Wochenplan“
+            oder direkt im Plan. Darunter steht, was für die Woche fehlt, mit Mengen; ein Tipp setzt alles auf die
+            Einkaufsliste.
+          </li>
+          <li>
+            <b>⏳ Aufbrauchen:</b> Zutaten wählen, die weg müssen – die App zeigt Rezepte, die möglichst viele davon
+            verbrauchen. Auch im Vorrat bei jeder Zutat über „Rezepte damit“.
           </li>
           <li>
             Oben rechts im Reiter Rezepte lassen sich <b>eigene Rezepte</b> anlegen.
@@ -78,19 +92,29 @@ export function Anleitung() {
         </ul>
       </Punkt>
 
-      <Punkt titel="4. Vorrat und Einkauf">
+      <Punkt titel="4. Vorrat, Frische und Einkauf">
+        <p>Der Reiter Vorrat hat vier Bereiche: <b>Bald weg · Vorrat · Tiefkühler · Einkauf</b>.</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            Reiter <b>Vorrat</b>: Zutaten über die Suche hinzufügen. Mit <b>− / +</b> die Menge zählen (z. B. „10 Stk.“
-            Eier), auf die Zahl tippen für eine genaue Eingabe.
+            <b>Vorrat:</b> Zutaten über die Suche hinzufügen. Mit <b>− / +</b> die Menge zählen (z. B. „10 Stk.“ Eier), auf
+            die Zahl tippen für eine genaue Eingabe. Unter jeder Zutat steht, wie lange sie noch hält.
           </li>
           <li>
-            <b>Einkauf per Barcode eintragen:</b> Produkte nacheinander scannen, lose Ware über die Suche ergänzen, dann die
-            Liste prüfen und übernehmen.
+            <b>Bald weg:</b> was heute oder bald verbraucht werden sollte, auch gekochte Reste. Von dort: Rezepte damit,
+            einfrieren, „Hält länger“ (Datum von der Packung) oder austragen. Die Haltbarkeit sind vorsichtige Richtwerte.
+            Beim Öffnen der App erscheint einmal am Tag ein Hinweis, und am Vorrat-Symbol steht eine orange Zahl.
           </li>
           <li>
-            <b>Einkaufsliste:</b> Zeile antippen zum Abhaken, danach „Eingekauft: … in den Vorrat übernehmen“. Häufig
-            Gekauftes und Einkaufstipps (was die meisten neuen Rezepte freischaltet) stehen darunter.
+            <b>Tiefkühler:</b> Eingefrorenes mit Datum, älteste zuerst. „Auftauen“ legt es zurück in den Vorrat (dann bis
+            morgen verbrauchen).
+          </li>
+          <li>
+            <b>Eingekauft?</b> Barcodes nacheinander scannen oder den <b>Kassenbon fotografieren</b> (die Texterkennung
+            läuft auf dem Handy, beim ersten Mal wird sie geladen). Danach die Liste prüfen und übernehmen.
+          </li>
+          <li>
+            <b>Einkaufsliste:</b> nach Supermarkt-Gängen sortiert, mit Mengen (− / +). Zeile antippen zum Abhaken, danach
+            „Eingekauft: … in den Vorrat übernehmen“ – die Mengen kommen mit.
           </li>
         </ul>
       </Punkt>

@@ -3,7 +3,7 @@ import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { Knopf } from '../../components/ui';
 import { zutatName } from '../../data';
-import { vorratAbziehen } from '../../db/dexie';
+import { planGekocht, resteSpeichern, vorratAbziehen } from '../../db/dexie';
 import { mengeText, verbrauchFuer } from '../../domain/mengen';
 import { gleicheAb } from '../../domain/pantry';
 import type { Rezept } from '../../domain/types';
@@ -21,6 +21,39 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
     .filter((v) => daten.vorrat.has(v.id));
   const [abwahl, setAbwahl] = useState<Set<string>>(new Set());
   const [aufgebraucht, setAufgebraucht] = useState<Set<string>>(new Set());
+  const [reste, setReste] = useState(0);
+  const [resteEinfrieren, setResteEinfrieren] = useState(false);
+
+  /** Reste übrig? Bei Histamin: bis morgen essen oder gleich einfrieren. */
+  const resteBlock = (
+    <div className="mt-3 rounded-lg bg-stone-100 p-2">
+      <div className="flex items-center justify-between gap-2 text-sm">
+        <span>Reste übrig?</span>
+        <span className="inline-flex items-center gap-1">
+          <button type="button" className="h-10 w-9 text-lg text-teal-700" onClick={() => setReste(Math.max(0, reste - 1))} aria-label="Weniger Reste">
+            −
+          </button>
+          <span className="min-w-20 text-center tabular-nums">
+            {reste} Portion{reste === 1 ? '' : 'en'}
+          </span>
+          <button type="button" className="h-10 w-9 text-lg text-teal-700" onClick={() => setReste(reste + 1)} aria-label="Mehr Reste">
+            +
+          </button>
+        </span>
+      </div>
+      {reste > 0 && (
+        <label className="flex min-h-9 cursor-pointer items-center gap-2 text-xs text-stone-600">
+          <input type="checkbox" checked={resteEinfrieren} onChange={() => setResteEinfrieren(!resteEinfrieren)} className="h-4 w-4 accent-teal-700" />
+          gleich einfrieren (sonst: bis morgen essen – die App erinnert dich)
+        </label>
+      )}
+    </div>
+  );
+
+  async function nachDemKochen() {
+    await resteSpeichern(rezept.id, reste, resteEinfrieren);
+    await planGekocht(rezept.id);
+  }
 
   const umschalten = (menge: Set<string>, setzen: (s: Set<string>) => void, id: string) => {
     const neu = new Set(menge);
@@ -33,6 +66,7 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
     const n = await vorratAbziehen(
       posten.filter((p) => !abwahl.has(p.id)).map((p) => ({ ...p, aufgebraucht: aufgebraucht.has(p.id) })),
     );
+    await nachDemKochen();
     zeigeMeldung(n > 0 ? `Vorrat aktualisiert (${n} Zutat${n === 1 ? '' : 'en'})` : 'Vorrat unverändert');
     onFertig();
   }
@@ -41,7 +75,14 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
     return (
       <div className="rounded-xl border border-stone-200 bg-flaeche p-3 text-sm">
         <p>Keine Zutat dieses Rezepts steht in deinem Vorrat – es gibt nichts abzuziehen.</p>
-        <Knopf className="mt-2" onClick={onFertig}>
+        {resteBlock}
+        <Knopf
+          className="mt-2"
+          onClick={async () => {
+            await nachDemKochen();
+            onFertig();
+          }}
+        >
           Weiter zur Bewertung
         </Knopf>
       </div>
@@ -84,6 +125,7 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
           );
         })}
       </ul>
+      {resteBlock}
       <div className="mt-2 flex flex-wrap gap-2">
         <Knopf onClick={abziehen}>Abziehen und bewerten</Knopf>
         <Knopf art="leise" onClick={onFertig}>

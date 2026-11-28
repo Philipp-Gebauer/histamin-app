@@ -28,6 +28,7 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 - Dexie.js (IndexedDB) für lokalen Speicher
 - zxing-wasm (Barcode/QR-Scan, .wasm lokal ausgeliefert), Open Food Facts API (nur Barcode-Nummer)
 - qrcode für QR-Codes beim Teilen von Vorrat und Einkaufsliste
+- tesseract.js für Kassenbons (Texterkennung auf dem Gerät; Programm und Sprachdaten beim ersten Mal vom CDN, danach gecacht)
 - Hosting: GitHub Pages via GitHub Actions (Vite `base` auf den Repo-Namen setzen)
 
 ## Ordnerstruktur

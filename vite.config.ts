@@ -39,6 +39,18 @@ export default defineConfig({
         // .wasm = Barcode-Scanner (ca. 1 MB), damit er auch offline funktioniert
         globPatterns: ['**/*.{js,css,html,svg,png,json,webmanifest,wasm}'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // Texterkennung für Kassenbons (tesseract.js) lädt Programm und Sprachdaten beim ersten Mal vom CDN
+        runtimeCaching: [
+          {
+            urlPattern: /^https:\/\/cdn\.jsdelivr\.net\/.*/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'texterkennung',
+              expiration: { maxEntries: 30, maxAgeSeconds: 365 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

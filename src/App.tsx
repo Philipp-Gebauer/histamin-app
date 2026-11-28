@@ -1,8 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
 import { setzeDarstellung } from './app/darstellung';
 import { useMeldung } from './app/meldung';
-import { useRoute } from './app/router';
+import { navigiere, useRoute } from './app/router';
+import { FRISCHE_FARBE } from './components/texte';
+import { zutatName } from './data';
 import { jetztAktualisieren, useUpdateBereit } from './app/update';
 import { BottomNav, type Reiter } from './components/BottomNav';
 import { Knopf } from './components/ui';
@@ -18,12 +20,20 @@ import { ProfileTab } from './features/profile/ProfileTab';
 import { RecipeDetail } from './features/recipes/RecipeDetail';
 import { RecipeForm } from './features/recipes/RecipeForm';
 import { RecipesTab } from './features/recipes/RecipesTab';
+import { Aufbrauchen } from './features/recipes/Aufbrauchen';
+import { Kochmodus } from './features/recipes/Kochmodus';
 
 function Seite({ route }: { route: string[] }) {
   const [a, b, c] = route;
   switch (a) {
     case 'rezept':
-      return <RecipeDetail id={b} />;
+      return <RecipeDetail key={`${b}-${c ?? ''}`} id={b} gekochtStart={c === 'gekocht'} />;
+    case 'wochenplan':
+      return <RecipesTab ansicht="wochenplan" />;
+    case 'aufbrauchen':
+      return <Aufbrauchen key={b ?? ''} start={b} />;
+    case 'kochen':
+      return <Kochmodus id={b} portionen={c} />;
     case 'rezept-neu':
       return <RecipeForm />;
     case 'check':
@@ -32,7 +42,7 @@ function Seite({ route }: { route: string[] }) {
       if (b === 'kategorie') return <KategorieListe kategorie={c} />;
       return <CheckTab />;
     case 'vorrat':
-      return <PantryTab ansicht="vorrat" />;
+      return <PantryTab ansicht={b === 'bald' ? 'bald' : b === 'tiefkuehl' ? 'tiefkuehl' : 'vorrat'} />;
     case 'einkauf':
       return <PantryTab ansicht="einkauf" />;
     case 'teilen':
@@ -61,6 +71,64 @@ function reiterFuer(route: string[]): Reiter {
     default:
       return 'rezepte';
   }
+}
+
+const HINWEIS_SCHLUESSEL = 'histamin-frische-hinweis';
+
+/** Beim Öffnen (höchstens einmal am Tag): was heute oder morgen verbraucht werden sollte. */
+function FrischeHinweis() {
+  const { baldWeg, rezeptById } = useNutzerdaten();
+  const heute = new Date().toDateString();
+  const [zu, setZu] = useState(() => {
+    try {
+      return localStorage.getItem(HINWEIS_SCHLUESSEL) === heute;
+    } catch {
+      return false;
+    }
+  });
+  const dringend = baldWeg.filter((b) => b.frische.tage <= 1);
+  if (zu || dringend.length === 0) return null;
+
+  function schliessen() {
+    try {
+      localStorage.setItem(HINWEIS_SCHLUESSEL, heute);
+    } catch {
+      /* egal */
+    }
+    setZu(true);
+  }
+
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Bald verbrauchen">
+      <div className="w-full max-w-md space-y-3 rounded-2xl bg-flaeche p-5 shadow-xl">
+        <h2 className="text-lg font-semibold">Bald verbrauchen</h2>
+        <ul className="space-y-1 text-sm">
+          {dringend.slice(0, 5).map((b) => (
+            <li key={b.art === 'rest' ? `r${b.rest.id}` : b.zutatId} className="flex justify-between gap-2">
+              <span>{b.art === 'rest' ? `Reste: ${rezeptById.get(b.rest.rezeptId)?.titel ?? 'Gericht'}` : zutatName(b.zutatId)}</span>
+              <span className={FRISCHE_FARBE[b.frische.stufe]}>
+                {b.frische.tage < 0 ? 'prüfen' : b.frische.tage === 0 ? 'heute' : 'morgen'}
+              </span>
+            </li>
+          ))}
+          {dringend.length > 5 && <li className="text-stone-500">… und {dringend.length - 5} weitere</li>}
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          <Knopf
+            onClick={() => {
+              schliessen();
+              navigiere('vorrat', 'bald');
+            }}
+          >
+            Ansehen
+          </Knopf>
+          <Knopf art="leise" onClick={schliessen}>
+            Später
+          </Knopf>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 function Hinweis() {
@@ -122,8 +190,9 @@ function Rahmen() {
           {meldung}
         </p>
       )}
-      <BottomNav aktiv={reiterFuer(route)} einkaufOffen={offen} />
+      <BottomNav aktiv={reiterFuer(route)} einkaufOffen={offen} baldWeg={daten.baldWeg.filter((b) => b.frische.tage <= 1).length} />
       {daten.geladen && !daten.profil.hinweisGelesen && <Hinweis />}
+      {daten.geladen && daten.profil.hinweisGelesen && <FrischeHinweis />}
     </div>
   );
 }

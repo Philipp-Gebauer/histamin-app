@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { bewerteRezept, MAHLZEIT_TEXT } from '../../app/bewertung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
+import { Wochenplan } from './Wochenplan';
 import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne } from '../../components/ui';
 import { zutatName } from '../../data';
 import { statistik } from '../../domain/learning';
@@ -11,7 +12,7 @@ import type { Mahlzeit } from '../../domain/types';
 
 const MAHLZEITEN: (Mahlzeit | 'alle')[] = ['alle', 'fruehstueck', 'mittag', 'abend', 'snack'];
 
-export function RecipesTab() {
+export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'wochenplan' }) {
   const daten = useNutzerdaten();
   const [mahlzeit, setMahlzeit] = useState<Mahlzeit | 'alle'>('alle');
   const [text, setText] = useState('');
@@ -55,6 +56,18 @@ export function RecipesTab() {
           </a>
         }
       />
+      <div className="flex gap-2 px-4 pt-3">
+        <a href={href('rezepte')}>
+          <Chip aktiv={ansicht === 'rezepte'}>Rezepte</Chip>
+        </a>
+        <a href={href('wochenplan')}>
+          <Chip aktiv={ansicht === 'wochenplan'}>Wochenplan ({daten.plan.filter((p) => !p.gekocht).length})</Chip>
+        </a>
+      </div>
+      {ansicht === 'wochenplan' ? (
+        <Wochenplan />
+      ) : (
+        <>
       <div className="space-y-2 px-4 pt-3">
         <input
           type="search"
@@ -72,6 +85,9 @@ export function RecipesTab() {
           <Chip aktiv={nurFavoriten} onClick={() => setNurFavoriten(!nurFavoriten)}>
             ★ Favoriten
           </Chip>
+          <a href={href('aufbrauchen')} className="shrink-0">
+            <Chip>⏳ Aufbrauchen</Chip>
+          </a>
         </div>
       </div>
 
@@ -124,12 +140,15 @@ export function RecipesTab() {
           )}
         </Abschnitt>
       )}
+        </>
+      )}
     </div>
   );
 }
 
 function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehlendZeigen?: boolean }) {
   const daten = useNutzerdaten();
+  const tkIds = new Set(daten.tiefkuehl.flatMap((t) => (t.zutatId ? [t.zutatId] : [])));
   return (
     <ul className="space-y-2">
       {abgleiche.map((a) => {
@@ -155,7 +174,7 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
                 {'eigenes' in r && <span className="text-teal-700">eigenes Rezept</span>}
               </div>
               {fehlendZeigen && a.fehlend.length > 0 && (
-                <p className="mt-1 text-xs text-amber-800">Es fehlt: {a.fehlend.map((id) => zutatName(id) + (a.zuWenig.includes(id) ? ' (zu wenig)' : '')).join(', ')}</p>
+                <p className="mt-1 text-xs text-amber-800">Es fehlt: {a.fehlend.map((id) => zutatName(id) + (a.zuWenig.includes(id) ? ' (zu wenig)' : tkIds.has(id) ? ' (im Tiefkühler)' : '')).join(', ')}</p>
               )}
               {a.ersatz.length > 0 && (
                 <p className="mt-1 text-xs text-teal-700">

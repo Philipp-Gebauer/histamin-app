@@ -23,3 +23,10 @@ export const VERTRAEGLICHKEIT_TEXT: Record<Vertraeglichkeit, string> = {
 export function datumKurz(ms: number): string {
   return new Date(ms).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
 }
+
+export const FRISCHE_FARBE: Record<'ok' | 'bald' | 'heute' | 'abgelaufen', string> = {
+  ok: 'text-stone-500',
+  bald: 'text-amber-800',
+  heute: 'text-red-700 font-medium',
+  abgelaufen: 'text-red-700 font-medium',
+};

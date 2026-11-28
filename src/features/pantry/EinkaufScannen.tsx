@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { CodeScanner } from '../../components/CodeScanner';
@@ -7,6 +7,7 @@ import { Abschnitt, Knopf, Leer } from '../../components/ui';
 import { zutatenSuche, zutatName } from '../../data';
 import { zumVorrat } from '../../db/dexie';
 import { einheitFuer, mengeText } from '../../domain/mengen';
+import { bonZeilen } from '../../domain/bon';
 import { erkenneCode, offAuswerten, offUrl } from '../../domain/produkt';
 import { erkenneZutat } from '../../domain/search';
 
@@ -24,11 +25,43 @@ interface Posten {
  * Einkauf scannen: Barcodes nacheinander scannen, jedes Produkt wird einer Zutat zugeordnet.
  * Erst nach dem Bestätigen landet etwas im Vorrat – jede Zeile lässt sich abwählen oder ändern.
  */
-export function EinkaufScannen({ onFertig }: { onFertig: () => void }) {
+export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; bonDatei?: File }) {
   const { ausnahmen } = useNutzerdaten();
   const [posten, setPosten] = useState<Posten[]>([]);
-  const [scannen, setScannen] = useState(true);
+  const [scannen, setScannen] = useState(!bonDatei);
   const [aendern, setAendern] = useState<string>();
+  const [bonStatus, setBonStatus] = useState('');
+
+  /** Kassenbon: Texterkennung läuft auf dem Handy (tesseract.js), das Foto verlässt das Gerät nicht. */
+  async function bonLesen(datei: File | undefined) {
+    if (!datei) return;
+    setScannen(false);
+    setBonStatus('Texterkennung wird geladen … (beim ersten Mal ca. 5 MB, braucht Internet)');
+    try {
+      const { createWorker } = await import('tesseract.js');
+      const worker = await createWorker('deu', 1, {
+        logger: (m: { status: string; progress: number }) => {
+          if (m.status === 'recognizing text') setBonStatus(`Bon wird gelesen … ${Math.round(m.progress * 100)} %`);
+        },
+      });
+      const { data } = await worker.recognize(datei);
+      await worker.terminate();
+      const zeilen = bonZeilen(data.text);
+      const neu: Posten[] = zeilen.map((zeile, i) => {
+        const zutat = erkenneZutat(zutatenSuche, zeile);
+        return { schluessel: `bon-${Date.now()}-${i}`, status: 'ok', produkt: `Bon: ${zeile}`, zutatId: zutat?.id, an: !!zutat };
+      });
+      setPosten((alt) => [...neu, ...alt]);
+      const erkannt = neu.filter((p) => p.zutatId).length;
+      setBonStatus(
+        zeilen.length === 0
+          ? 'Auf dem Foto wurde kein Artikel erkannt. Bon gerade, hell und ganz fotografieren.'
+          : `${zeilen.length} Zeilen gelesen, ${erkannt} Zutaten zugeordnet. Bitte prüfen – Nicht-Lebensmittel einfach abgewählt lassen.`,
+      );
+    } catch {
+      setBonStatus('Der Bon konnte nicht gelesen werden. Beim ersten Mal braucht die Texterkennung Internet.');
+    }
+  }
 
   const aktualisiere = (schluessel: string, teil: Partial<Posten>) =>
     setPosten((alt) => alt.map((p) => (p.schluessel === schluessel ? { ...p, ...teil } : p)));
@@ -90,6 +123,16 @@ export function EinkaufScannen({ onFertig }: { onFertig: () => void }) {
     zeigeMeldung(`${ids.length} Zutat${ids.length === 1 ? '' : 'en'} in den Vorrat übernommen`);
     onFertig();
   }
+
+  // Direkt mit einem Bon-Foto geöffnet (aus dem Vorrat): sofort lesen
+  const bonGestartet = useRef(false);
+  useEffect(() => {
+    if (bonDatei && !bonGestartet.current) {
+      bonGestartet.current = true;
+      void bonLesen(bonDatei);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const anzahl = posten.filter((p) => p.an && p.zutatId).length;
 
@@ -159,6 +202,15 @@ export function EinkaufScannen({ onFertig }: { onFertig: () => void }) {
             ))}
           </ul>
         )}
+        <div className="mt-3 rounded-lg bg-stone-100 p-2">
+          <label className="inline-block cursor-pointer rounded-lg bg-flaeche px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40">
+            Kassenbon fotografieren
+            <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void bonLesen(e.target.files?.[0])} />
+          </label>
+          <p className="mt-1 text-xs text-stone-500">
+            {bonStatus || 'Liest die Artikel vom Bon und ordnet sie Zutaten zu. Die Texterkennung läuft auf dem Handy.'}
+          </p>
+        </div>
         <div className="mt-3">
           <p className="mb-1 text-xs text-stone-500">Ohne Barcode (Obst, Gemüse, Fleischtheke):</p>
           <ZutatSuche

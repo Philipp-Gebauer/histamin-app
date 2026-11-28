@@ -6,8 +6,13 @@ import {
   STANDARD_PROFIL,
   type EinkaufEintrag,
   type Profil,
+  type Rest,
   type Rezeptwunsch,
+  type TiefkuehlEintrag,
+  type VorratEintrag,
 } from '../db/dexie';
+import { frische, haltbarkeitTage, RESTE_TAGE, type Frische } from '../domain/frische';
+import type { PlanEintrag } from '../domain/wochenplan';
 import { gruppiereNachZiel, persoenlicheBewertung, type KaufEintrag } from '../domain/learning';
 import type { VorratKontext } from '../domain/pantry';
 import type { Ausnahmen, EigenesRezept, Feedback, Rezept } from '../domain/types';
@@ -24,7 +29,14 @@ interface Rohdaten {
   kaufHistorie: KaufEintrag[];
   eigeneRezepte: EigenesRezept[];
   wuensche: Rezeptwunsch[];
+  vorratListe: VorratEintrag[];
+  reste: Rest[];
+  tiefkuehl: TiefkuehlEintrag[];
+  plan: PlanEintrag[];
 }
+
+/** Eintrag für „Bald weg“: eine Zutat im Vorrat oder gekochte Reste. */
+export type BaldWeg = { frische: Frische } & ({ art: 'zutat'; zutatId: string } | { art: 'rest'; rest: Rest });
 
 export interface Nutzerdaten extends Rohdaten {
   alleRezepte: Rezept[];
@@ -33,6 +45,10 @@ export interface Nutzerdaten extends Rohdaten {
   feedbackNachZiel: Map<string, Feedback[]>;
   persoenlich: Map<string, number>;
   zutatenVon: (f: Feedback) => string[];
+  /** Frische je Vorratszutat. */
+  frischeVon: Map<string, Frische>;
+  /** Alles, was bald verbraucht werden sollte (Stufe bald/heute/abgelaufen), dringendstes zuerst. */
+  baldWeg: BaldWeg[];
 }
 
 const LEER: Rohdaten = {
@@ -47,10 +63,14 @@ const LEER: Rohdaten = {
   kaufHistorie: [],
   eigeneRezepte: [],
   wuensche: [],
+  vorratListe: [],
+  reste: [],
+  tiefkuehl: [],
+  plan: [],
 };
 
 async function ladeAlles(): Promise<Rohdaten> {
-  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche] =
+  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche, reste, tiefkuehl, plan] =
     await Promise.all([
       db.profil.get('ich'),
       db.vorrat.toArray(),
@@ -61,6 +81,9 @@ async function ladeAlles(): Promise<Rohdaten> {
       db.kaufHistorie.toArray(),
       db.eigeneRezepte.toArray(),
       db.wuensche.toArray(),
+      db.reste.toArray(),
+      db.tiefkuehl.orderBy('eingefrorenAm').toArray(),
+      db.plan.orderBy('datum').toArray(),
     ]);
   return {
     geladen: true,
@@ -74,6 +97,10 @@ async function ladeAlles(): Promise<Rohdaten> {
     kaufHistorie,
     eigeneRezepte: eigeneRezepte.sort((a, b) => b.erstelltAm - a.erstelltAm),
     wuensche: wuensche.sort((a, b) => b.datum - a.datum),
+    vorratListe: vorrat,
+    reste,
+    tiefkuehl,
+    plan,
   };
 }
 
@@ -100,8 +127,19 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
       f.ziel === 'rezept'
         ? (rezeptById.get(f.zielId)?.zutaten.filter((z) => !z.optional).map((z) => z.id) ?? [])
         : (gerichtById.get(f.zielId)?.zutaten ?? []);
+    const frischeVon = new Map(
+      roh.vorratListe.map((v) => [v.zutatId, frische(v.hinzugefuegtAm, haltbarkeitTage(zutatById.get(v.zutatId)), v.haltbarBis)]),
+    );
+    const baldWeg: BaldWeg[] = [
+      ...[...frischeVon].map(([zutatId, f]) => ({ art: 'zutat' as const, zutatId, frische: f })),
+      ...roh.reste.map((rest) => ({ art: 'rest' as const, rest, frische: frische(rest.erstelltAm, RESTE_TAGE) })),
+    ]
+      .filter((b) => b.frische.stufe !== 'ok')
+      .sort((a, b) => a.frische.tage - b.frische.tage);
     return {
       ...roh,
+      frischeVon,
+      baldWeg,
       alleRezepte,
       rezeptById,
       feedbackNachZiel,

@@ -57,6 +57,17 @@ export function erstelleSuche(zutaten: Zutat[], gerichte: Gericht[] = []) {
         .slice(0, max)
         .map((r) => r.item.treffer);
     },
+    /** Längster Name (ab 5 Zeichen), mit dem der Text beginnt: „Hähnchenbrustfilet“ → Hähnchenbrust. */
+    praefix(text: string): Treffer | undefined {
+      const q = normalisiere(text).replace(/\s+/g, '');
+      let bester: { n: number; t: Treffer } | undefined;
+      for (const e of eintraege)
+        for (const n of [e.name, ...e.synonyme]) {
+          const kurz = n.replace(/\s+/g, '');
+          if (kurz.length >= 5 && q.startsWith(kurz) && (!bester || kurz.length > bester.n)) bester = { n: kurz.length, t: e.treffer };
+        }
+      return bester?.t;
+    },
     /** Bester Treffer mit Score, für das Zerlegen von Zutatenlisten. */
     besterTreffer(text: string): { treffer: Treffer; score: number } | undefined {
       const q = normalisiere(text);
@@ -108,6 +119,8 @@ export function erkenneZutat(
   };
   const ganz = passend(begriff);
   if (ganz) return ganz;
+  const vorne = suche.praefix(begriff);
+  if (vorne?.art === 'zutat') return vorne.zutat;
   const woerter = begriff
     .split(/[\s/-]+/)
     .filter((w) => w.length >= 4)

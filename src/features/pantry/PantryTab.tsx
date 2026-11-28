@@ -8,7 +8,12 @@ import { TeilenDialog } from '../../components/TeilenDialog';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
 import { KATEGORIEN, zutatById, zutatName } from '../../data';
-import { aufEinkaufsliste, db, einkaufAbschliessen, setzeMenge, zumVorrat } from '../../db/dexie';
+import { aufEinkaufsliste, db, einkaufAbschliessen, setzeEinkaufMenge, setzeMenge, zumVorrat } from '../../db/dexie';
+import { frischeText } from '../../domain/frische';
+import { FRISCHE_FARBE } from '../../components/texte';
+import { nachGaengen } from '../../domain/gaenge';
+import { BaldWeg } from './BaldWeg';
+import { Tiefkuehler } from './Tiefkuehler';
 import { einheitFuer, mengeText, schrittG } from '../../domain/mengen';
 import { haeufigGekauft } from '../../domain/learning';
 import { erkenneCode } from '../../domain/produkt';
@@ -26,21 +31,34 @@ async function aufListe(id: string) {
   zeigeMeldung(`${zutatName(id)} auf die Einkaufsliste gesetzt`);
 }
 
-export function PantryTab({ ansicht }: { ansicht: 'vorrat' | 'einkauf' }) {
+export type VorratAnsicht = 'bald' | 'vorrat' | 'tiefkuehl' | 'einkauf';
+
+export function PantryTab({ ansicht }: { ansicht: VorratAnsicht }) {
   const daten = useNutzerdaten();
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
+  const reiter: { id: VorratAnsicht; text: string; ziel: string[] }[] = [
+    { id: 'bald', text: `Bald weg (${daten.baldWeg.length})`, ziel: ['vorrat', 'bald'] },
+    { id: 'vorrat', text: `Vorrat (${daten.vorrat.size})`, ziel: ['vorrat'] },
+    { id: 'tiefkuehl', text: `Tiefkühler (${daten.tiefkuehl.length})`, ziel: ['vorrat', 'tiefkuehl'] },
+    { id: 'einkauf', text: `Einkauf (${offen})`, ziel: ['einkauf'] },
+  ];
+  const titel = { bald: 'Bald verbrauchen', vorrat: 'Vorrat', tiefkuehl: 'Tiefkühler', einkauf: 'Einkaufsliste' }[ansicht];
   return (
     <div>
-      <Kopf titel={ansicht === 'vorrat' ? 'Vorrat' : 'Einkaufsliste'} />
-      <div className="flex gap-2 px-4 pt-3">
-        <a href={href('vorrat')}>
-          <Chip aktiv={ansicht === 'vorrat'}>Vorrat ({daten.vorrat.size})</Chip>
-        </a>
-        <a href={href('einkauf')}>
-          <Chip aktiv={ansicht === 'einkauf'}>Einkaufsliste ({offen})</Chip>
-        </a>
+      <Kopf titel={titel} />
+      <div className="flex gap-2 overflow-x-auto px-4 pt-3">
+        {reiter.map((r) => (
+          <a key={r.id} href={href(...r.ziel)} className="shrink-0">
+            <Chip aktiv={ansicht === r.id}>
+              <span className={r.id === 'bald' && daten.baldWeg.length > 0 && ansicht !== 'bald' ? 'text-amber-800' : ''}>{r.text}</span>
+            </Chip>
+          </a>
+        ))}
       </div>
-      {ansicht === 'vorrat' ? <Vorrat /> : <Einkauf />}
+      {ansicht === 'bald' && <BaldWeg />}
+      {ansicht === 'vorrat' && <Vorrat />}
+      {ansicht === 'tiefkuehl' && <Tiefkuehler />}
+      {ansicht === 'einkauf' && <Einkauf />}
     </div>
   );
 }
@@ -138,18 +156,28 @@ function TeilenKnopf({ art, ids }: { art: TeilArt; ids: string[] }) {
 }
 
 /** − Menge + ; Tippen auf die Zahl erlaubt eine genaue Eingabe. Ohne Menge: „Menge?“. */
-function MengenRegler({ id, mengeG }: { id: string; mengeG: number | undefined }) {
+export function MengenRegler({
+  id,
+  mengeG,
+  setzen = setzeMenge,
+  frage = 'Wie viel',
+}: {
+  id: string;
+  mengeG: number | undefined;
+  setzen?: (id: string, g: number | undefined) => Promise<void>;
+  frage?: string;
+}) {
   const schritt = schrittG(id);
   const e = einheitFuer(id);
   const einheit = e.art === 'stk' ? 'Stück' : e.art === 'ml' ? 'ml' : 'g';
 
   function eingeben() {
     const vorher = mengeG === undefined ? '' : String(e.art === 'stk' ? Math.round((mengeG / e.g) * 2) / 2 : Math.round(mengeG));
-    const antwort = window.prompt(`Wie viel ${zutatName(id)} hast du? (in ${einheit}, leer = unbekannt)`, vorher);
+    const antwort = window.prompt(`${frage} ${zutatName(id)}? (in ${einheit}, leer = unbekannt)`, vorher);
     if (antwort === null) return;
     const zahl = Number(antwort.replace(',', '.'));
-    if (!antwort.trim()) void setzeMenge(id, undefined);
-    else if (zahl > 0) void setzeMenge(id, e.art === 'stk' ? zahl * e.g : zahl);
+    if (!antwort.trim()) void setzen(id, undefined);
+    else if (zahl > 0) void setzen(id, e.art === 'stk' ? zahl * e.g : zahl);
   }
 
   if (mengeG === undefined)
@@ -162,7 +190,7 @@ function MengenRegler({ id, mengeG }: { id: string; mengeG: number | undefined }
     <span className="inline-flex items-center gap-0.5">
       <button
         type="button"
-        onClick={() => void setzeMenge(id, mengeG - schritt > 0 ? mengeG - schritt : undefined)}
+        onClick={() => void setzen(id, mengeG - schritt > 0 ? mengeG - schritt : undefined)}
         className="h-10 w-9 rounded-lg text-lg text-teal-700"
         aria-label={`${zutatName(id)} weniger`}
       >
@@ -173,7 +201,7 @@ function MengenRegler({ id, mengeG }: { id: string; mengeG: number | undefined }
       </button>
       <button
         type="button"
-        onClick={() => void setzeMenge(id, mengeG + schritt)}
+        onClick={() => void setzen(id, mengeG + schritt)}
         className="h-10 w-9 rounded-lg text-lg text-teal-700"
         aria-label={`${zutatName(id)} mehr`}
       >
@@ -185,11 +213,11 @@ function MengenRegler({ id, mengeG }: { id: string; mengeG: number | undefined }
 
 function Vorrat() {
   const daten = useNutzerdaten();
-  const [einkaufScannen, setEinkaufScannen] = useState(false);
+  const [einkaufScannen, setEinkaufScannen] = useState<false | { bon?: File }>(false);
   const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
   const grund = [...GRUNDVORRAT_IMMER, ...daten.profil.grundvorrat];
 
-  if (einkaufScannen) return <EinkaufScannen onFertig={() => setEinkaufScannen(false)} />;
+  if (einkaufScannen) return <EinkaufScannen bonDatei={einkaufScannen.bon} onFertig={() => setEinkaufScannen(false)} />;
 
   return (
     <>
@@ -202,8 +230,25 @@ function Vorrat() {
         />
         <div className="mt-3 rounded-xl border border-stone-200 bg-flaeche p-3">
           <p className="text-sm font-medium">Eingekauft?</p>
-          <p className="mb-2 text-xs text-stone-500">Barcodes der Produkte nacheinander scannen, danach prüfen und übernehmen.</p>
-          <Knopf onClick={() => setEinkaufScannen(true)}>Einkauf per Barcode eintragen</Knopf>
+          <p className="mb-2 text-xs text-stone-500">
+            Barcodes nacheinander scannen oder den Kassenbon fotografieren – danach prüfen und übernehmen.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Knopf onClick={() => setEinkaufScannen({})}>Barcodes scannen</Knopf>
+            <label className="cursor-pointer rounded-lg bg-flaeche px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40">
+              Kassenbon fotografieren
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                className="sr-only"
+                onChange={(e) => {
+                  const datei = e.target.files?.[0];
+                  if (datei) setEinkaufScannen({ bon: datei });
+                }}
+              />
+            </label>
+          </div>
         </div>
         <ListeUebernehmen />
         {vorschlaege.length > 0 && (
@@ -237,10 +282,20 @@ function Vorrat() {
                   <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
                     {ids.map((id) => (
                       <li key={id} className="flex min-h-12 items-center gap-2 py-1 pl-3 pr-1 text-sm">
-                        <a href={href('check', 'zutat', id)} className="flex min-w-0 flex-1 items-center gap-1.5">
-                          <span className="truncate">{zutatName(id)}</span>
-                          <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
-                        </a>
+                        <div className="min-w-0 flex-1">
+                          <a href={href('check', 'zutat', id)} className="flex items-center gap-1.5">
+                            <span className="truncate">{zutatName(id)}</span>
+                            <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
+                          </a>
+                          <span className="flex flex-wrap gap-x-2 text-xs">
+                            {daten.frischeVon.get(id) && (
+                              <span className={FRISCHE_FARBE[daten.frischeVon.get(id)!.stufe]}>{frischeText(daten.frischeVon.get(id)!)}</span>
+                            )}
+                            <a href={href('aufbrauchen', id)} className="text-teal-700">
+                              Rezepte damit
+                            </a>
+                          </span>
+                        </div>
                         <MengenRegler id={id} mengeG={daten.vorratMengen.get(id)} />
                         <button type="button" onClick={() => db.vorrat.delete(id)} className="min-h-10 px-2 text-stone-400" aria-label={`${zutatName(id)} entfernen`}>
                           ✕
@@ -317,29 +372,42 @@ function Einkauf() {
         {daten.einkauf.length === 0 ? (
           <Leer>Die Einkaufsliste ist leer. Fehlende Zutaten kannst du direkt im Rezept hinzufügen.</Leer>
         ) : (
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
-            {[...offen, ...erledigt].map((e) => {
-              const z = zutatById.get(e.zutatId);
-              return (
-                <li key={e.zutatId} className="flex items-center gap-1 pr-2">
-                  <label className="flex min-h-12 flex-1 cursor-pointer items-center gap-3 px-3 py-2">
-                  <input
-                    type="checkbox"
-                    checked={e.erledigt}
-                    onChange={() => db.einkauf.update(e.zutatId, { erledigt: !e.erledigt })}
-                    className="h-5 w-5 accent-teal-700"
-                    aria-label={`${zutatName(e.zutatId)} abhaken`}
-                  />
-                  <span className={`flex-1 ${e.erledigt ? 'text-stone-400 line-through' : ''}`}>{zutatName(e.zutatId)}</span>
-                  {z?.notiz && z.kategorie.match(/Fleisch|Fisch/) && <span className="text-xs text-sky-700">frisch kaufen</span>}
-                  </label>
-                  <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="min-h-10 px-2 text-stone-400" aria-label="Entfernen">
-                    ✕
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <div className="space-y-3">
+            {[
+              ...nachGaengen(offen, (e) => zutatById.get(e.zutatId)).map((g) => ({ titel: g.gang, eintraege: g.eintraege })),
+              ...(erledigt.length > 0 ? [{ titel: 'Im Wagen', eintraege: erledigt }] : []),
+            ].map((gruppe) => (
+              <div key={gruppe.titel}>
+                <p className="mb-1 text-xs font-medium text-stone-500">{gruppe.titel}</p>
+                <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
+                  {gruppe.eintraege.map((e) => {
+                    const z = zutatById.get(e.zutatId);
+                    return (
+                      <li key={e.zutatId} className="flex items-center gap-1 pr-1">
+                        <label className="flex min-h-12 min-w-0 flex-1 cursor-pointer items-center gap-3 px-3 py-2">
+                          <input
+                            type="checkbox"
+                            checked={e.erledigt}
+                            onChange={() => db.einkauf.update(e.zutatId, { erledigt: !e.erledigt })}
+                            className="h-5 w-5 shrink-0 accent-teal-700"
+                            aria-label={`${zutatName(e.zutatId)} abhaken`}
+                          />
+                          <span className={`min-w-0 flex-1 ${e.erledigt ? 'text-stone-400 line-through' : ''}`}>
+                            {zutatName(e.zutatId)}
+                            {z?.kategorie.match(/Fleisch|Fisch/) && <span className="block text-xs text-sky-700">frisch kaufen</span>}
+                          </span>
+                        </label>
+                        <MengenRegler id={e.zutatId} mengeG={e.mengeG} setzen={setzeEinkaufMenge} frage="Wie viel" />
+                        <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="min-h-10 px-2 text-stone-400" aria-label="Entfernen">
+                          ✕
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
         )}
         {erledigt.length > 0 && (
           <Knopf className="mt-3" onClick={abschliessen}>
