@@ -13,7 +13,7 @@ export function KategorieListe({ kategorie }: { kategorie: string }) {
     <div>
       <Kopf titel={kategorie} zurueckNach={['check']} />
       <Abschnitt>
-        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
           {zutaten.map((z) => (
             <li key={z.id}>
               <a href={href('check', 'zutat', z.id)} className="flex items-center justify-between gap-2 px-3 py-2">

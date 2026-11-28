@@ -38,7 +38,7 @@ export function CheckTab() {
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder="Was möchtest du prüfen? z. B. Tomate, Käse …"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+              className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
               autoFocus
             />
             <p className="mt-1 text-xs text-stone-500">Tippfehler und andere Namen (Möhre, Topfen …) werden erkannt.</p>
@@ -121,7 +121,7 @@ function GerichteListe() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Gericht suchen, z. B. Pizza, Tortellini, Parmesan …"
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+          className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
         <p className="mt-1 text-xs text-stone-500">Sucht im Namen und in den typischen Zutaten der Gerichte.</p>
       </Abschnitt>

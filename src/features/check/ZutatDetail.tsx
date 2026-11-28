@@ -128,7 +128,7 @@ export function ZutatDetail({ id }: { id: string }) {
           <ul className="flex flex-wrap gap-2">
             {ersatz.map((z) => (
               <li key={z.id}>
-                <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-sm ring-1 ring-stone-300">
+                <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-flaeche px-3 py-1 text-sm ring-1 ring-stone-300">
                   {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen)} klein />
                 </a>
               </li>

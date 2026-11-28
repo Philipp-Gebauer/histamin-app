@@ -52,6 +52,17 @@ describe('passtZumProfil', () => {
   });
 });
 
+describe('gleicheAb mit Mengen', () => {
+  it('zählt eine zu kleine Menge als fehlend, eine unbekannte als vorhanden', () => {
+    const vorrat = new Set(['reis', 'haehnchen', 'karotte']);
+    const zuWenig = gleicheAb(reisHuhn, kontext({ vorrat, mengen: new Map([['reis', 1]]) }));
+    expect(zuWenig.status).toBe('fast');
+    expect(zuWenig.zuWenig).toEqual(['reis']);
+    const genug = gleicheAb(reisHuhn, kontext({ vorrat, mengen: new Map([['reis', 5000]]) }));
+    expect(genug.status).toBe('kochbar');
+  });
+});
+
 describe('gleicheAb', () => {
   it('zählt Grundvorrat als vorhanden und optionale Zutaten nicht mit', () => {
     const a = gleicheAb(reisHuhn, kontext({ vorrat: new Set(['reis', 'haehnchen', 'karotte']) }));

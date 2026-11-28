@@ -51,7 +51,7 @@ export function RecipeForm() {
     navigiere('rezept', id);
   }
 
-  const feld = 'w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base';
+  const feld = 'w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base';
 
   return (
     <div>
@@ -101,7 +101,7 @@ export function RecipeForm() {
             <Leer>Noch keine Zutaten.</Leer>
           </div>
         ) : (
-          <ul className="mt-2 divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          <ul className="mt-2 divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {zutaten.map((z, i) => {
               const zutat = zutatById.get(z.id)!;
               return (

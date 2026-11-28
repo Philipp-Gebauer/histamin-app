@@ -37,6 +37,8 @@ export function ProfileTab() {
         </Karte>
       </Abschnitt>
 
+      <Darstellung />
+
       <AppFeedback />
 
       <Erkenntnisse />
@@ -59,7 +61,7 @@ export function ProfileTab() {
         {Object.keys(daten.ausnahmen).length === 0 ? (
           <Leer>Noch keine Angaben. Bei jeder Zutat im Check kannst du „Vertrage ich“ oder „Vertrage ich nicht“ wählen.</Leer>
         ) : (
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {Object.entries(daten.ausnahmen).map(([id, a]) => (
               <li key={id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
                 <a href={href('check', 'zutat', id)}>{zutatName(id)}</a>
@@ -191,7 +193,7 @@ function ListeBearbeiten({
       {ids.length > 0 && (
         <ul className="mt-2 flex flex-wrap gap-2">
           {ids.map((id) => (
-            <li key={id} className="inline-flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm ring-1 ring-stone-300">
+            <li key={id} className="inline-flex items-center gap-1 rounded-full bg-flaeche py-1 pl-3 pr-1 text-sm ring-1 ring-stone-300">
               {zutatName(id)}
               <button type="button" className="px-1.5 text-stone-400" onClick={() => onAendern(ids.filter((i) => i !== id))} aria-label="Entfernen">
                 ✕
@@ -223,7 +225,7 @@ function Tagebuch() {
           </p>
           <ul className="space-y-2">
             {liste.map((f) => (
-              <li key={f.id} className="rounded-lg bg-white p-2 text-sm ring-1 ring-stone-200">
+              <li key={f.id} className="rounded-lg bg-flaeche p-2 text-sm ring-1 ring-stone-200">
                 <div className="flex items-start justify-between gap-2">
                   <a href={f.ziel === 'rezept' ? href('rezept', f.zielId) : href('check', 'gericht', f.zielId)} className="font-medium">
                     {name(f.ziel, f.zielId)}
@@ -270,7 +272,7 @@ function Wuensche() {
         onChange={(e) => setText(e.target.value)}
         rows={2}
         placeholder="z. B. ein mildes Hähnchen-Curry ohne Tomate"
-        className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+        className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
       />
       <Knopf
         className="mt-2"
@@ -285,7 +287,7 @@ function Wuensche() {
       {wuensche.length > 0 && (
         <ul className="mt-3 space-y-1 text-sm">
           {wuensche.map((w) => (
-            <li key={w.id} className="flex items-start justify-between gap-2 rounded bg-white p-2 ring-1 ring-stone-200">
+            <li key={w.id} className="flex items-start justify-between gap-2 rounded bg-flaeche p-2 ring-1 ring-stone-200">
               <span>
                 {w.text}
                 <span className="block text-xs text-stone-400">{datumKurz(w.datum)}</span>
@@ -297,6 +299,42 @@ function Wuensche() {
           ))}
         </ul>
       )}
+    </Abschnitt>
+  );
+}
+
+function Darstellung() {
+  const { profil } = useNutzerdaten();
+  const design = profil.design ?? 'klassisch';
+  const schema = profil.farbschema ?? 'system';
+  const designs = [
+    { wert: 'klassisch', text: 'Klassisch' },
+    { wert: 'frisch', text: 'Frisch & ruhig' },
+  ] as const;
+  const schemata = [
+    { wert: 'system', text: 'Wie das Handy' },
+    { wert: 'hell', text: 'Hell' },
+    { wert: 'dunkel', text: 'Dunkel' },
+  ] as const;
+  return (
+    <Abschnitt titel="Darstellung">
+      <p className="mb-1 text-xs font-medium text-stone-500">Design</p>
+      <div className="mb-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Design">
+        {designs.map((d) => (
+          <Chip key={d.wert} aktiv={design === d.wert} onClick={() => speichereProfil({ design: d.wert })}>
+            {d.text}
+          </Chip>
+        ))}
+      </div>
+      <p className="mb-1 text-xs font-medium text-stone-500">Hell oder dunkel</p>
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Hell oder dunkel">
+        {schemata.map((d) => (
+          <Chip key={d.wert} aktiv={schema === d.wert} onClick={() => speichereProfil({ farbschema: d.wert })}>
+            {d.text}
+          </Chip>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-stone-500">„Wie das Handy“ wechselt automatisch mit der Einstellung des Handys.</p>
     </Abschnitt>
   );
 }
@@ -366,7 +404,7 @@ function AppFeedback() {
         onChange={(e) => setText(e.target.value)}
         rows={4}
         placeholder="z. B. Beim Abhaken in der Einkaufsliste passiert nichts."
-        className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+        className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
       />
       <div className="mt-2 flex flex-wrap gap-2">
         <Knopf disabled={text.trim().length < 3} onClick={senden}>
@@ -424,7 +462,7 @@ function Daten() {
         <Knopf art="sekundaer" onClick={exportieren}>
           Daten exportieren
         </Knopf>
-        <label className="cursor-pointer rounded-lg bg-white px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50">
+        <label className="cursor-pointer rounded-lg bg-flaeche px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50">
           Daten importieren
           <input
             type="file"

@@ -16,6 +16,7 @@ interface Rohdaten {
   geladen: boolean;
   profil: Profil;
   vorrat: Set<string>;
+  vorratMengen: Map<string, number>;
   favoriten: Set<string>;
   ausnahmen: Ausnahmen;
   feedback: Feedback[];
@@ -38,6 +39,7 @@ const LEER: Rohdaten = {
   geladen: false,
   profil: STANDARD_PROFIL,
   vorrat: new Set(),
+  vorratMengen: new Map(),
   favoriten: new Set(),
   ausnahmen: {},
   feedback: [],
@@ -64,6 +66,7 @@ async function ladeAlles(): Promise<Rohdaten> {
     geladen: true,
     profil: { ...STANDARD_PROFIL, ...profil },
     vorrat: new Set(vorrat.map((v) => v.zutatId)),
+    vorratMengen: new Map(vorrat.flatMap((v) => (v.mengeG !== undefined ? [[v.zutatId, v.mengeG] as const] : []))),
     favoriten: new Set(favoriten.map((f) => f.rezeptId)),
     ausnahmen: Object.fromEntries(ausnahmen.map((a) => [a.zutatId, a.ausnahme])),
     feedback,
@@ -111,6 +114,7 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
         ausnahmen: roh.ausnahmen,
         fodmapAn: roh.profil.fodmapAn,
         abneigungen: new Set(roh.profil.abneigungen),
+        mengen: roh.vorratMengen,
       },
     };
   }, [roh]);

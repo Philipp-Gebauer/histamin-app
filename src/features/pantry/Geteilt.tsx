@@ -33,7 +33,7 @@ export function Geteilt({ art, liste }: { art?: string; liste?: string }) {
         </p>
         <ul className="mb-3 flex flex-wrap gap-2">
           {ids.map((id) => (
-            <li key={id} className="rounded-full bg-white px-3 py-1 text-sm ring-1 ring-stone-300">
+            <li key={id} className="rounded-full bg-flaeche px-3 py-1 text-sm ring-1 ring-stone-300">
               {zutatName(id)}
             </li>
           ))}
@@ -65,7 +65,7 @@ export function Geteilt({ art, liste }: { art?: string; liste?: string }) {
         {!window.matchMedia('(display-mode: standalone)').matches && (
           <p className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900 ring-1 ring-amber-700/20">
             Du siehst das im Browser. Ist die App auf dem Home-Bildschirm installiert, hat sie eine eigene Liste: Dann
-            die App öffnen und unter <b>Vorrat › Code scannen</b> den QR-Code scannen.
+            die App öffnen und unter <b>Vorrat › Geteilte Liste scannen</b> den QR-Code scannen.
           </p>
         )}
       </Abschnitt>

@@ -12,7 +12,7 @@ const REITER: { id: Reiter; label: string; icon: string }[] = [
 
 export function BottomNav({ aktiv, einkaufOffen }: { aktiv: Reiter; einkaufOffen: number }) {
   return (
-    <nav className="grid grid-cols-5 border-t border-stone-200 bg-white pb-[env(safe-area-inset-bottom)]">
+    <nav className="grid grid-cols-5 border-t border-stone-200 bg-flaeche pb-[env(safe-area-inset-bottom)]">
       {REITER.map((r) => (
         <a
           key={r.id}

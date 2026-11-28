@@ -6,7 +6,7 @@ import type { HistaminStufe } from '../../domain/types';
 
 function Thema({ titel, children, offen }: { titel: string; children: ReactNode; offen?: boolean }) {
   return (
-    <details open={offen} className="rounded-xl border border-stone-200 bg-white p-3">
+    <details open={offen} className="rounded-xl border border-stone-200 bg-flaeche p-3">
       <summary className="cursor-pointer select-none font-medium">{titel}</summary>
       <div className="mt-2 space-y-2 text-sm leading-relaxed text-stone-700">{children}</div>
     </details>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
+import { setzeDarstellung } from './app/darstellung';
 import { useMeldung } from './app/meldung';
 import { useRoute } from './app/router';
 import { jetztAktualisieren, useUpdateBereit } from './app/update';
@@ -65,7 +66,7 @@ function reiterFuer(route: string[]): Reiter {
 function Hinweis() {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-      <div className="max-w-md space-y-3 rounded-2xl bg-white p-5 shadow-xl">
+      <div className="max-w-md space-y-3 rounded-2xl bg-flaeche p-5 shadow-xl">
         <h2 className="text-lg font-semibold">Willkommen!</h2>
         <p className="text-sm leading-relaxed text-stone-700">
           Diese App hilft dir, histaminarm und bauchfreundlich zu kochen. Sie zeigt, welche Zutaten und Gerichte meist gut
@@ -84,6 +85,10 @@ function Hinweis() {
 function Rahmen() {
   const route = useRoute();
   const daten = useNutzerdaten();
+  const { design, farbschema } = daten.profil;
+  useEffect(() => {
+    if (daten.geladen) setzeDarstellung(design, farbschema);
+  }, [daten.geladen, design, farbschema]);
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   const main = useRef<HTMLElement>(null);
   const updateBereit = useUpdateBereit();
@@ -110,7 +115,7 @@ function Rahmen() {
         </button>
       )}
       {meldung && (
-        <p role="status" className="pointer-events-none mx-3 mb-2 rounded-lg bg-stone-800 px-3 py-2 text-center text-sm text-white shadow-lg">
+        <p role="status" className="pointer-events-none mx-3 mb-2 rounded-lg bg-stone-800 px-3 py-2 text-center text-sm text-stone-50 shadow-lg">
           {meldung}
         </p>
       )}

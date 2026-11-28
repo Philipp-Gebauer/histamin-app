@@ -61,7 +61,7 @@ export function RecipesTab() {
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="Rezept oder Zutat suchen …"
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+          className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           {MAHLZEITEN.map((m) => (
@@ -155,7 +155,7 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
                 {'eigenes' in r && <span className="text-teal-700">eigenes Rezept</span>}
               </div>
               {fehlendZeigen && a.fehlend.length > 0 && (
-                <p className="mt-1 text-xs text-amber-800">Es fehlt: {a.fehlend.map(zutatName).join(', ')}</p>
+                <p className="mt-1 text-xs text-amber-800">Es fehlt: {a.fehlend.map((id) => zutatName(id) + (a.zuWenig.includes(id) ? ' (zu wenig)' : '')).join(', ')}</p>
               )}
               {a.ersatz.length > 0 && (
                 <p className="mt-1 text-xs text-teal-700">

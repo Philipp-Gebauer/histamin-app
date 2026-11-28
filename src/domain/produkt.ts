@@ -15,13 +15,30 @@ export function istGueltigerBarcode(code: string): boolean {
 }
 
 export function offUrl(code: string): string {
-  return `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_de,brands,ingredients_text_de,ingredients_text`;
+  return `https://world.openfoodfacts.org/api/v2/product/${code}.json?fields=product_name,product_name_de,generic_name_de,brands,ingredients_text_de,ingredients_text,quantity`;
 }
 
 export interface Produktinfo {
   name: string;
   marke?: string;
   zutatenText?: string;
+  /** Allgemeine Bezeichnung, z. B. „Karotten“ – hilft beim Zuordnen zu einer Zutat. */
+  gattung?: string;
+  /** Packungsgröße in Gramm bzw. ml, falls angegeben. */
+  mengeG?: number;
+}
+
+/** „500 g“, „1,5 l“, „6 x 125 g“, „1kg“ → Gramm (ml zählt wie g). */
+export function leseMenge(text: string | undefined): number | undefined {
+  if (!text) return undefined;
+  const m = text
+    .toLowerCase()
+    .replace(',', '.')
+    .match(/(?:(\d+)\s*[x×]\s*)?(\d+(?:\.\d+)?)\s*(kg|g|l|ml|cl)(?![a-zäöü])/);
+  if (!m) return undefined;
+  const anzahl = m[1] ? Number(m[1]) : 1;
+  const faktor = { kg: 1000, g: 1, l: 1000, ml: 1, cl: 10 }[m[3] as 'kg' | 'g' | 'l' | 'ml' | 'cl'];
+  return Math.round(anzahl * Number(m[2]) * faktor);
 }
 
 /** Liest Name und (bevorzugt deutsche) Zutatenliste aus der Open-Food-Facts-Antwort. */
@@ -35,6 +52,8 @@ export function offAuswerten(antwort: unknown): Produktinfo | undefined {
     name: text('product_name_de') ?? text('product_name') ?? 'Unbekanntes Produkt',
     marke: text('brands'),
     zutatenText: text('ingredients_text_de') ?? text('ingredients_text'),
+    gattung: text('generic_name_de'),
+    mengeG: leseMenge(text('quantity')),
   };
 }
 

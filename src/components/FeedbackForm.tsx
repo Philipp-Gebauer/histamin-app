@@ -49,7 +49,7 @@ export function FeedbackForm({ ziel, zielId, onFertig }: Props) {
               type="button"
               onClick={() => setVertraeglichkeit(o.wert)}
               className={`rounded-lg p-2 text-center text-xs ring-1 ${
-                vertraeglichkeit === o.wert ? `${o.farbe} ring-2` : 'bg-white ring-stone-300'
+                vertraeglichkeit === o.wert ? `${o.farbe} ring-2` : 'bg-flaeche ring-stone-300'
               }`}
             >
               <span className="block text-2xl">{o.symbol}</span>
@@ -65,7 +65,7 @@ export function FeedbackForm({ ziel, zielId, onFertig }: Props) {
           onChange={(e) => setNotiz(e.target.value)}
           rows={2}
           placeholder="z. B. weniger Salz, mit Hirse statt Reis gekocht …"
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+          className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
       </label>
       <div className="flex gap-2">

@@ -11,6 +11,8 @@ export interface VorratKontext {
   ausnahmen: Ausnahmen;
   fodmapAn: boolean;
   abneigungen: Set<string>;
+  /** Bekannte Mengen im Vorrat in Gramm. Fehlt eine Zutat hier, gilt ihre Menge als unbekannt (= reicht). */
+  mengen?: Map<string, number>;
 }
 
 export function istVorhanden(id: string, k: Pick<VorratKontext, 'vorrat' | 'grundvorrat'>): boolean {
@@ -46,6 +48,8 @@ export interface RezeptAbgleich {
   ersatz: Ersatz[];
   /** Pflichtzutaten aus dem eigenen Vorrat (ohne Grundvorrat). */
   verbrauchterVorrat: number;
+  /** Im Vorrat, aber laut eingetragener Menge zu wenig (zählt auch als fehlend). */
+  zuWenig: string[];
   status: 'kochbar' | 'fast' | 'fehlt';
 }
 
@@ -64,10 +68,17 @@ export function gleicheAb(rezept: Rezept, k: VorratKontext): RezeptAbgleich {
   const pflichtZutaten = rezept.zutaten.filter((z) => !z.optional);
   const fehlend: string[] = [];
   const ersatz: Ersatz[] = [];
+  const zuWenig: string[] = [];
   let vorhanden = 0;
   let verbrauchterVorrat = 0;
 
   for (const z of pflichtZutaten) {
+    const menge = k.vorrat.has(z.id) ? k.mengen?.get(z.id) : undefined;
+    if (menge !== undefined && menge < z.mengeG * 0.9) {
+      zuWenig.push(z.id);
+      fehlend.push(z.id);
+      continue;
+    }
     if (istVorhanden(z.id, k)) {
       vorhanden++;
       if (k.vorrat.has(z.id)) verbrauchterVorrat++;
@@ -94,6 +105,7 @@ export function gleicheAb(rezept: Rezept, k: VorratKontext): RezeptAbgleich {
     fehlend,
     ersatz,
     verbrauchterVorrat,
+    zuWenig,
     status,
   };
 }

@@ -129,7 +129,7 @@ export function Abschnitt({ titel, children, rechts }: { titel?: string; childre
 }
 
 export function Karte({ children, href, className = '' }: { children: ReactNode; href?: string; className?: string }) {
-  const cls = `block rounded-xl border border-stone-200 bg-white p-3 shadow-sm ${className}`;
+  const cls = `karte block rounded-xl border border-stone-200 bg-flaeche p-3 shadow-sm ${className}`;
   return href ? (
     <a href={href} className={`${cls} active:bg-stone-100`}>
       {children}
@@ -154,8 +154,8 @@ export function Knopf({
 }) {
   const stile = {
     primaer: 'bg-teal-700 text-white active:bg-teal-800',
-    sekundaer: 'bg-white text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50',
-    gefahr: 'bg-white text-red-700 ring-1 ring-red-300 active:bg-red-50',
+    sekundaer: 'bg-flaeche text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50',
+    gefahr: 'bg-flaeche text-red-700 ring-1 ring-red-300 active:bg-red-50',
     leise: 'text-teal-700 active:bg-teal-50',
   };
   return (
@@ -175,8 +175,8 @@ export function Chip({ children, aktiv, onClick }: { children: ReactNode; aktiv?
     <button
       type="button"
       onClick={onClick}
-      className={`shrink-0 rounded-full px-3 py-1 text-sm ring-1 ${
-        aktiv ? 'bg-teal-700 text-white ring-teal-700' : 'bg-white text-stone-700 ring-stone-300'
+      className={`chip shrink-0 rounded-full px-3 py-1 text-sm ring-1 ${
+        aktiv ? 'bg-teal-700 text-white ring-teal-700' : 'bg-flaeche text-stone-700 ring-stone-300'
       }`}
     >
       {children}

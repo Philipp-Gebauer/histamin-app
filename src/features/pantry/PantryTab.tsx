@@ -3,11 +3,13 @@ import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href, navigiere } from '../../app/router';
 import { CodeScanner } from '../../components/CodeScanner';
+import { EinkaufScannen } from './EinkaufScannen';
 import { TeilenDialog } from '../../components/TeilenDialog';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
 import { KATEGORIEN, zutatById, zutatName } from '../../data';
-import { aufEinkaufsliste, db, einkaufAbschliessen, zumVorrat } from '../../db/dexie';
+import { aufEinkaufsliste, db, einkaufAbschliessen, setzeMenge, zumVorrat } from '../../db/dexie';
+import { einheitFuer, mengeText, schrittG } from '../../domain/mengen';
 import { haeufigGekauft } from '../../domain/learning';
 import { erkenneCode } from '../../domain/produkt';
 import type { TeilArt } from '../../domain/teilen';
@@ -91,7 +93,7 @@ function ScanKnopf() {
   return (
     <>
       <Knopf art="sekundaer" onClick={() => setOffen(true)}>
-        Code scannen
+        Geteilte Liste scannen
       </Knopf>
       {offen && (
         <CodeScanner
@@ -122,10 +124,59 @@ function TeilenKnopf({ art, ids }: { art: TeilArt; ids: string[] }) {
   );
 }
 
+/** − Menge + ; Tippen auf die Zahl erlaubt eine genaue Eingabe. Ohne Menge: „Menge?“. */
+function MengenRegler({ id, mengeG }: { id: string; mengeG: number | undefined }) {
+  const schritt = schrittG(id);
+  const e = einheitFuer(id);
+  const einheit = e.art === 'stk' ? 'Stück' : e.art === 'ml' ? 'ml' : 'g';
+
+  function eingeben() {
+    const vorher = mengeG === undefined ? '' : String(e.art === 'stk' ? Math.round((mengeG / e.g) * 2) / 2 : Math.round(mengeG));
+    const antwort = window.prompt(`Wie viel ${zutatName(id)} hast du? (in ${einheit}, leer = unbekannt)`, vorher);
+    if (antwort === null) return;
+    const zahl = Number(antwort.replace(',', '.'));
+    if (!antwort.trim()) void setzeMenge(id, undefined);
+    else if (zahl > 0) void setzeMenge(id, e.art === 'stk' ? zahl * e.g : zahl);
+  }
+
+  if (mengeG === undefined)
+    return (
+      <button type="button" onClick={eingeben} className="min-h-10 rounded-lg px-2 text-xs text-stone-500 ring-1 ring-stone-300">
+        Menge?
+      </button>
+    );
+  return (
+    <span className="inline-flex items-center gap-0.5">
+      <button
+        type="button"
+        onClick={() => void setzeMenge(id, mengeG - schritt > 0 ? mengeG - schritt : undefined)}
+        className="h-10 w-9 rounded-lg text-lg text-teal-700"
+        aria-label={`${zutatName(id)} weniger`}
+      >
+        −
+      </button>
+      <button type="button" onClick={eingeben} className="min-h-10 min-w-16 rounded-lg px-1 text-center font-medium tabular-nums">
+        {mengeText(id, mengeG)}
+      </button>
+      <button
+        type="button"
+        onClick={() => void setzeMenge(id, mengeG + schritt)}
+        className="h-10 w-9 rounded-lg text-lg text-teal-700"
+        aria-label={`${zutatName(id)} mehr`}
+      >
+        +
+      </button>
+    </span>
+  );
+}
+
 function Vorrat() {
   const daten = useNutzerdaten();
+  const [einkaufScannen, setEinkaufScannen] = useState(false);
   const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
   const grund = [...GRUNDVORRAT_IMMER, ...daten.profil.grundvorrat];
+
+  if (einkaufScannen) return <EinkaufScannen onFertig={() => setEinkaufScannen(false)} />;
 
   return (
     <>
@@ -136,7 +187,8 @@ function Vorrat() {
           ausblenden={daten.vorrat}
           onWahl={(z) => inVorrat(z.id)}
         />
-        <div className="mt-2">
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Knopf onClick={() => setEinkaufScannen(true)}>Einkauf scannen</Knopf>
           <ScanKnopf />
         </div>
         {vorschlaege.length > 0 && (
@@ -167,12 +219,15 @@ function Vorrat() {
               return (
                 <div key={k}>
                   <p className="mb-1 text-xs font-medium text-stone-500">{k}</p>
-                  <ul className="flex flex-wrap gap-2">
+                  <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
                     {ids.map((id) => (
-                      <li key={id} className="inline-flex items-center gap-1 rounded-full bg-white py-1 pl-3 pr-1 text-sm ring-1 ring-stone-300">
-                        <a href={href('check', 'zutat', id)}>{zutatName(id)}</a>
-                        <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
-                        <button type="button" onClick={() => db.vorrat.delete(id)} className="px-1.5 text-stone-400" aria-label={`${zutatName(id)} entfernen`}>
+                      <li key={id} className="flex min-h-12 items-center gap-2 py-1 pl-3 pr-1 text-sm">
+                        <a href={href('check', 'zutat', id)} className="flex min-w-0 flex-1 items-center gap-1.5">
+                          <span className="truncate">{zutatName(id)}</span>
+                          <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
+                        </a>
+                        <MengenRegler id={id} mengeG={daten.vorratMengen.get(id)} />
+                        <button type="button" onClick={() => db.vorrat.delete(id)} className="min-h-10 px-2 text-stone-400" aria-label={`${zutatName(id)} entfernen`}>
                           ✕
                         </button>
                       </li>
@@ -249,7 +304,7 @@ function Einkauf() {
         {daten.einkauf.length === 0 ? (
           <Leer>Die Einkaufsliste ist leer. Fehlende Zutaten kannst du direkt im Rezept hinzufügen.</Leer>
         ) : (
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {[...offen, ...erledigt].map((e) => {
               const z = zutatById.get(e.zutatId);
               return (

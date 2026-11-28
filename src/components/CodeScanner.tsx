@@ -7,7 +7,18 @@ type Leser = (bild: ImageData | Blob) => Promise<string | undefined>;
  * Kamera-Scanner für Barcodes und QR-Codes. Liest alle ~300 ms ein Bild aus dem Video.
  * Ohne Kamera(-Erlaubnis) bleibt „Foto aufnehmen“ als Ausweg.
  */
-export function CodeScanner({ onCode, onSchliessen }: { onCode: (text: string) => void; onSchliessen: () => void }) {
+export function CodeScanner({
+  onCode,
+  onSchliessen,
+  fortlaufend = false,
+  hinweis,
+}: {
+  onCode: (text: string) => void;
+  onSchliessen: () => void;
+  /** Mehrere Codes nacheinander (Einkauf scannen); derselbe Code zählt erst nach 3 s erneut. */
+  fortlaufend?: boolean;
+  hinweis?: string;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState('Kamera wird gestartet …');
   const [kameraFehlt, setKameraFehlt] = useState(false);
@@ -22,6 +33,8 @@ export function CodeScanner({ onCode, onSchliessen }: { onCode: (text: string) =
     fertig.current = false;
     let stream: MediaStream | undefined;
     let timer: number | undefined;
+    let letzter = '';
+    let letzteZeit = 0;
     const leinwand = document.createElement('canvas');
     const ctx = leinwand.getContext('2d', { willReadFrequently: true });
 
@@ -47,7 +60,18 @@ export function CodeScanner({ onCode, onSchliessen }: { onCode: (text: string) =
           leinwand.height = v.videoHeight;
           ctx.drawImage(v, 0, 0);
           const text = await modul.leseCode(ctx.getImageData(0, 0, leinwand.width, leinwand.height));
-          if (text && !fertig.current) {
+          if (text && !fertig.current && fortlaufend) {
+            const neu = text !== letzter || Date.now() - letzteZeit > 3000;
+            letzter = text;
+            letzteZeit = Date.now();
+            if (neu) {
+              navigator.vibrate?.(60);
+              meldeCode.current(text);
+              setStatus('✓ Erkannt – nächstes Produkt ins Bild halten');
+              timer = window.setTimeout(runde, 1200);
+              return;
+            }
+          } else if (text && !fertig.current) {
             fertig.current = true;
             navigator.vibrate?.(60);
             meldeCode.current(text);
@@ -65,6 +89,8 @@ export function CodeScanner({ onCode, onSchliessen }: { onCode: (text: string) =
       window.clearTimeout(timer);
       stream?.getTracks().forEach((t) => t.stop());
     };
+    // fortlaufend ändert sich während des Scannens nicht
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function ausFoto(datei: File | undefined) {
@@ -86,13 +112,14 @@ export function CodeScanner({ onCode, onSchliessen }: { onCode: (text: string) =
         <p className="text-center text-sm" role="status">
           {status}
         </p>
+        {hinweis && <p className="text-center text-sm font-semibold">{hinweis}</p>}
         <div className="flex justify-center gap-2">
-          <label className="cursor-pointer rounded-lg bg-white px-3 py-2 text-sm font-medium text-stone-900">
+          <label className="cursor-pointer rounded-lg bg-flaeche px-3 py-2 text-sm font-medium text-stone-900">
             Foto aufnehmen
             <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => void ausFoto(e.target.files?.[0])} />
           </label>
           <Knopf art="sekundaer" onClick={onSchliessen}>
-            Abbrechen
+            {fortlaufend ? 'Fertig' : 'Abbrechen'}
           </Knopf>
         </div>
       </div>

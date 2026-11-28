@@ -9,6 +9,15 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Histamin-App</title>
+    <script>
+      // Design und Hell/Dunkel vor dem ersten Zeichnen setzen (Wert aus src/app/darstellung.ts)
+      try {
+        var d = JSON.parse(localStorage.getItem('histamin-darstellung') || '{}');
+        var dunkel = d.farbschema === 'dunkel' || (d.farbschema !== 'hell' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.design = d.design || 'klassisch';
+        document.documentElement.dataset.dunkel = String(dunkel);
+      } catch (e) {}
+    </script>
   </head>
   <body class="bg-stone-50 text-stone-900">
     <div id="root"></div>

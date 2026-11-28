@@ -117,7 +117,7 @@ export function GerichtDetail({ id }: { id: string }) {
         <ul className="flex flex-wrap gap-2">
           {zutaten.map((z) => (
             <li key={z.id}>
-              <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-sm ring-1 ring-stone-300">
+              <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-flaeche px-2 py-0.5 text-sm ring-1 ring-stone-300">
                 {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen)} klein />
               </a>
             </li>

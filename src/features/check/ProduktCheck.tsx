@@ -80,7 +80,7 @@ export function ProduktCheck() {
             onChange={(e) => setNummer(e.target.value)}
             placeholder="oder Barcode-Nummer eingeben"
             aria-label="Barcode-Nummer"
-            className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+            className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
           />
           <Knopf art="sekundaer" disabled={nummer.trim().length < 8}>
             Suchen
@@ -106,7 +106,7 @@ export function ProduktCheck() {
           onChange={(e) => setText(e.target.value)}
           rows={4}
           placeholder="z. B. Weizenmehl, Wasser, Tomaten (20 %), Mozzarella, Salz, Hefe"
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base"
+          className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
         <Knopf className="mt-2" onClick={() => setGeprueft(text)} disabled={text.trim().length < 2}>
           Prüfen
@@ -123,7 +123,7 @@ export function ProduktCheck() {
               <Warnmarken marken={gesamt.warnmarken} />
             </div>
           )}
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {ergebnisse.map((e, i) => (
               <li key={i} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
                 {e.zutat ? (

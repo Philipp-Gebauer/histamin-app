@@ -26,11 +26,11 @@ export function ZutatSuche({ onWahl, platzhalter = 'Zutat suchen …', ausnahmen
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={platzhalter}
-        className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-base outline-none focus:border-teal-600"
+        className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base outline-none focus:border-teal-600"
         enterKeyHint="search"
       />
       {treffer.length > 0 && (
-        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-lg border border-stone-200 bg-white shadow-lg">
+        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-lg border border-stone-200 bg-flaeche shadow-lg">
           {treffer.map((z) => (
             <li key={z.id}>
               <button

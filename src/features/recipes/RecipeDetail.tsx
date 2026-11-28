@@ -3,6 +3,7 @@ import { bewerteRezept, MAHLZEIT_TEXT, menge, TAG_TEXT, zutatenAus } from '../..
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href, navigiere } from '../../app/router';
 import { FeedbackForm } from '../../components/FeedbackForm';
+import { VorratAbziehen } from './VorratAbziehen';
 import { QuellenListe } from '../../components/QuellenListe';
 import { Abschnitt, FodmapAmpel, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Sterne, Warnmarken } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
@@ -17,6 +18,7 @@ export function RecipeDetail({ id }: { id: string }) {
   const rezept = daten.rezeptById.get(id);
   const [portionen, setPortionen] = useState<number>();
   const [bewerten, setBewerten] = useState(false);
+  const [gekocht, setGekocht] = useState(false);
   const [gespeichert, setGespeichert] = useState('');
 
   if (!daten.geladen) return null;
@@ -100,7 +102,7 @@ export function RecipeDetail({ id }: { id: string }) {
           </span>
         }
       >
-        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-white">
+        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
           {rezept.zutaten.map((z) => {
             const zutat = zutatById.get(z.id);
             if (!zutat) return null;
@@ -148,15 +150,29 @@ export function RecipeDetail({ id }: { id: string }) {
       </Abschnitt>
 
       <Abschnitt titel="Bewertung">
-        {bewerten ? (
+        {gekocht ? (
+          <VorratAbziehen
+            rezept={rezept}
+            portionen={p}
+            onFertig={() => {
+              setGekocht(false);
+              setBewerten(true);
+            }}
+          />
+        ) : bewerten ? (
           <FeedbackForm ziel="rezept" zielId={rezept.id} onFertig={() => setBewerten(false)} />
         ) : (
-          <Knopf onClick={() => setBewerten(true)}>Gekocht? Jetzt bewerten</Knopf>
+          <div className="flex flex-wrap gap-2">
+            <Knopf onClick={() => setGekocht(true)}>Gekocht!</Knopf>
+            <Knopf art="sekundaer" onClick={() => setBewerten(true)}>
+              Nur bewerten
+            </Knopf>
+          </div>
         )}
         {feedbacks.length > 0 && (
           <ul className="mt-3 space-y-2">
             {feedbacks.map((f) => (
-              <li key={f.id} className="rounded-lg bg-white p-2 text-sm ring-1 ring-stone-200">
+              <li key={f.id} className="rounded-lg bg-flaeche p-2 text-sm ring-1 ring-stone-200">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-stone-500">{datumKurz(f.datum)}</span>
                   {f.geschmack && <Sterne wert={f.geschmack} groesse="text-sm" />}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { erkenneCode, istGueltigerBarcode, offAuswerten } from '../src/domain/produkt';
+import { erkenneCode, istGueltigerBarcode, leseMenge, offAuswerten } from '../src/domain/produkt';
 
 describe('Barcode', () => {
   it('prüft die Prüfziffer', () => {
@@ -27,7 +27,7 @@ describe('Open Food Facts', () => {
         status: 1,
         product: { product_name: 'Pasta', product_name_de: 'Nudeln', brands: 'Marke', ingredients_text: 'durum wheat', ingredients_text_de: 'Hartweizengrieß' },
       }),
-    ).toEqual({ name: 'Nudeln', marke: 'Marke', zutatenText: 'Hartweizengrieß' });
+    ).toEqual({ name: 'Nudeln', marke: 'Marke', zutatenText: 'Hartweizengrieß', gattung: undefined, mengeG: undefined });
   });
 
   it('meldet unbekannte Produkte', () => {
@@ -36,6 +36,18 @@ describe('Open Food Facts', () => {
       name: 'Unbekanntes Produkt',
       marke: undefined,
       zutatenText: undefined,
+      gattung: undefined,
+      mengeG: undefined,
     });
+  });
+});
+
+describe('Packungsgröße', () => {
+  it('liest übliche Angaben', () => {
+    expect(leseMenge('500 g')).toBe(500);
+    expect(leseMenge('1,5 l')).toBe(1500);
+    expect(leseMenge('6 x 125 g')).toBe(750);
+    expect(leseMenge('1kg')).toBe(1000);
+    expect(leseMenge('Stück')).toBeUndefined();
   });
 });

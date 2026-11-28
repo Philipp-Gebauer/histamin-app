@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { KaufEintrag } from '../domain/learning';
+import { nachVerbrauch } from '../domain/mengen';
 import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
 
 export interface Profil {
@@ -12,11 +13,16 @@ export interface Profil {
   abneigungen: string[];
   /** Hinweis „ersetzt keine ärztliche Beratung“ bestätigt. */
   hinweisGelesen?: boolean;
+  /** Aussehen der App. */
+  design?: 'klassisch' | 'frisch';
+  farbschema?: 'system' | 'hell' | 'dunkel';
 }
 
 export interface VorratEintrag {
   zutatId: string;
   hinzugefuegtAm: number;
+  /** Menge in Gramm (Flüssigkeit ≈ ml); fehlt = Menge unbekannt. */
+  mengeG?: number;
 }
 
 export interface Favorit {
@@ -80,9 +86,43 @@ export async function speichereProfil(teil: Partial<Omit<Profil, 'id'>>): Promis
   });
 }
 
-export async function zumVorrat(ids: string[]): Promise<void> {
+/** Fügt Zutaten hinzu. Mit Menge wird sie zu einer vorhandenen Menge addiert, ohne Menge bleibt eine bekannte Menge stehen. */
+export async function zumVorrat(ids: string[], mengen: Record<string, number | undefined> = {}): Promise<void> {
   const jetzt = Date.now();
-  await db.vorrat.bulkPut(ids.map((zutatId) => ({ zutatId, hinzugefuegtAm: jetzt })));
+  await db.transaction('rw', db.vorrat, async () => {
+    for (const zutatId of ids) {
+      const da = await db.vorrat.get(zutatId);
+      const neu = mengen[zutatId];
+      const mengeG = neu === undefined ? da?.mengeG : (da?.mengeG ?? 0) + neu;
+      await db.vorrat.put({ zutatId, hinzugefuegtAm: jetzt, ...(mengeG !== undefined && { mengeG }) });
+    }
+  });
+}
+
+/** Setzt die Menge direkt (undefined = unbekannt). */
+export async function setzeMenge(zutatId: string, mengeG: number | undefined): Promise<void> {
+  const da = await db.vorrat.get(zutatId);
+  if (!da) return;
+  const eintrag: VorratEintrag = { zutatId, hinzugefuegtAm: da.hinzugefuegtAm };
+  if (mengeG !== undefined && mengeG > 0) eintrag.mengeG = Math.round(mengeG);
+  await db.vorrat.put(eintrag);
+}
+
+/** Nach dem Kochen: Mengen abziehen, Aufgebrauchtes entfernen. */
+export async function vorratAbziehen(posten: { id: string; g: number; aufgebraucht: boolean }[]): Promise<number> {
+  return db.transaction('rw', db.vorrat, async () => {
+    let geaendert = 0;
+    for (const p of posten) {
+      const da = await db.vorrat.get(p.id);
+      if (!da) continue;
+      const neu = nachVerbrauch(da.mengeG, p.g, p.aufgebraucht);
+      if (neu === 'unveraendert') continue;
+      geaendert++;
+      if (neu === undefined) await db.vorrat.delete(p.id);
+      else await db.vorrat.put({ ...da, mengeG: Math.round(neu) });
+    }
+    return geaendert;
+  });
 }
 
 export async function aufEinkaufsliste(ids: string[]): Promise<void> {
@@ -101,6 +141,7 @@ export async function einkaufAbschliessen(): Promise<number> {
     const erledigt = await db.einkauf.filter((e) => e.erledigt).toArray();
     const jetzt = Date.now();
     for (const e of erledigt) {
+      // Gekaufte Menge ist unbekannt: Menge zurücksetzen, damit nichts Falsches dasteht
       await db.vorrat.put({ zutatId: e.zutatId, hinzugefuegtAm: jetzt });
       const h = await db.kaufHistorie.get(e.zutatId);
       await db.kaufHistorie.put({ zutatId: e.zutatId, anzahl: (h?.anzahl ?? 0) + 1, zuletzt: jetzt });
