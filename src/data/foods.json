@@ -2943,6 +2943,27 @@
     ]
   },
   {
+    "id": "skyr",
+    "name": "Skyr",
+    "synonyme": [
+      "Skyr natur",
+      "Isländischer Joghurt"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "frisch und ungesüßt (natur) kaufen; wird wie Joghurt mit Kulturen hergestellt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
     "id": "quark",
     "name": "Quark",
     "synonyme": [

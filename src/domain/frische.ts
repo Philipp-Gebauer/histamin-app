@@ -79,6 +79,7 @@ const NACH_ZUTAT: Record<string, number> = {
   sahne: 3,
   joghurt: 7,
   'joghurt-laktosefrei': 7,
+  skyr: 7,
   quark: 7,
   huettenkaese: 5,
   frischkaese: 7,
