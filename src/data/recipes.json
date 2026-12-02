@@ -2990,5 +2990,424 @@
       "suess",
       "glutenfrei"
     ]
+  },
+  {
+    "id": "skyr-bowl-heidelbeeren",
+    "titel": "Skyr-Bowl mit Heidelbeeren und gerösteten Haferflocken",
+    "portionen": 1,
+    "minuten": 8,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "skyr",
+        "mengeG": 200
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 80
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 30
+      },
+      {
+        "id": "butter",
+        "mengeG": 5
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      },
+      {
+        "id": "kuerbiskerne",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Haferflocken in Butter in einer Pfanne 2–3 Minuten goldbraun rösten und abkühlen lassen.",
+      "Skyr glatt rühren und in eine Schale geben.",
+      "Mit Heidelbeeren und den gerösteten Haferflocken bestreuen, nach Wunsch mit Ahornsirup und Kürbiskernen."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "vegetarisch",
+      "suess"
+    ]
+  },
+  {
+    "id": "porridge-skyr-vanille",
+    "titel": "Vanille-Porridge mit Skyr-Haube",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "skyr",
+        "mengeG": 100
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 50,
+        "optional": true
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Haferflocken mit Milch, Vanille und einer Prise Salz aufkochen.",
+      "Bei kleiner Hitze 3–5 Minuten unter Rühren quellen lassen.",
+      "In eine Schale geben und den kalten Skyr als Haube daraufsetzen – nicht mitkochen, so bleibt er cremig.",
+      "Nach Wunsch mit Heidelbeeren und Ahornsirup servieren."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "skyr-pfannkuchen",
+    "titel": "Fluffige Skyr-Pfannkuchen",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 120
+      },
+      {
+        "id": "skyr",
+        "mengeG": 150
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 80
+      },
+      {
+        "id": "backpulver",
+        "mengeG": 4
+      },
+      {
+        "id": "zucker",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "butter",
+        "mengeG": 10
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 100,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Skyr, Eier, Milch und Zucker glatt rühren.",
+      "Mehl, Backpulver und Salz untermischen, nur so lange rühren, bis keine Klümpchen mehr da sind.",
+      "In einer Pfanne mit wenig Butter kleine Pfannkuchen bei mittlerer Hitze von beiden Seiten je 2 Minuten backen.",
+      "Mit Heidelbeeren oder einem Klecks Skyr servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "suess"
+    ]
+  },
+  {
+    "id": "ofenkartoffeln-skyr-dip",
+    "titel": "Ofenkartoffeln mit Skyr-Gurken-Dip",
+    "portionen": 3,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 900
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "skyr",
+        "mengeG": 300
+      },
+      {
+        "id": "gurke",
+        "mengeG": 150
+      },
+      {
+        "id": "dill",
+        "mengeG": 6
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 6
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen. Kartoffeln gründlich waschen und in Spalten schneiden.",
+      "Mit Öl, Salz und Rosmarin mischen und auf einem Blech etwa 35 Minuten knusprig backen.",
+      "Gurke fein raspeln, gut ausdrücken und mit Skyr, Dill, Schnittlauch und einer Prise Salz verrühren – wie Tzatziki, nur ohne Knoblauch.",
+      "Kartoffeln mit dem Dip servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "skyr-haehnchen-reis",
+    "titel": "Zartes Skyr-Hähnchen mit Reis und Zucchini",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "skyr",
+        "mengeG": 100
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 250
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 6
+      }
+    ],
+    "schritte": [
+      "Hähnchen in Streifen schneiden und mit Skyr, Kurkuma und Salz mischen. 15 Minuten im Kühlschrank ziehen lassen – der Skyr macht das Fleisch zart.",
+      "Inzwischen den Reis nach Packung garen.",
+      "Hähnchen in Öl rundum durchbraten, Zucchiniwürfel dazugeben und 4–5 Minuten mitbraten.",
+      "Mit Petersilie bestreuen und mit dem Reis servieren."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "nudeln-skyr-kraeutersosse",
+    "titel": "Nudeln mit Skyr-Kräutersoße und Zucchini",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 250
+      },
+      {
+        "id": "butter",
+        "mengeG": 15
+      },
+      {
+        "id": "skyr",
+        "mengeG": 200
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 6
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 4
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser garen, eine Tasse Nudelwasser aufheben.",
+      "Zucchini würfeln und in Butter 5 Minuten weich dünsten.",
+      "Herd ausschalten, Skyr mit etwas Nudelwasser glatt rühren und mit den Nudeln und der Zucchini mischen – nicht mehr kochen, sonst flockt der Skyr.",
+      "Mit Basilikum, Petersilie, Salz und nach Wunsch einem Spritzer Zitrone abschmecken."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "lachs-skyr-dill-kartoffeln",
+    "titel": "Lachs mit Skyr-Dill-Soße und Salzkartoffeln",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "lachs",
+        "mengeG": 250
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "butter",
+        "mengeG": 10
+      },
+      {
+        "id": "skyr",
+        "mengeG": 150
+      },
+      {
+        "id": "dill",
+        "mengeG": 6
+      },
+      {
+        "id": "gurke",
+        "mengeG": 100
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen und in Salzwasser etwa 20 Minuten garen.",
+      "Lachs salzen und in Butter bei mittlerer Hitze von jeder Seite 3–4 Minuten braten.",
+      "Skyr mit gehacktem Dill, fein gewürfelter Gurke und einer Prise Salz verrühren.",
+      "Lachs mit Kartoffeln und der kalten Soße servieren. Fisch am Kauftag zubereiten."
+    ],
+    "tags": [
+      "mild",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "skyr-kuchen-heidelbeeren",
+    "titel": "Skyr-Käsekuchen ohne Boden mit Heidelbeeren",
+    "portionen": 6,
+    "minuten": 70,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "skyr",
+        "mengeG": 500
+      },
+      {
+        "id": "quark",
+        "mengeG": 250
+      },
+      {
+        "id": "ei",
+        "mengeG": 180
+      },
+      {
+        "id": "zucker",
+        "mengeG": 100
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 50
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "butter",
+        "mengeG": 5
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 150
+      }
+    ],
+    "schritte": [
+      "Ofen auf 170 °C vorheizen, eine Springform (24 cm) mit Butter einfetten.",
+      "Skyr, Quark, Eier, Zucker, Stärke und Vanille glatt rühren.",
+      "Heidelbeeren unterheben und die Masse in die Form füllen.",
+      "Etwa 55 Minuten backen, im ausgeschalteten Ofen bei leicht geöffneter Tür abkühlen lassen. Im Kühlschrank aufbewahren und in 2–3 Tagen aufessen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "suess",
+      "glutenfrei",
+      "vorkochen"
+    ]
   }
 ]
