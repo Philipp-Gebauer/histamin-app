@@ -3409,5 +3409,567 @@
       "glutenfrei",
       "vorkochen"
     ]
+  },
+  {
+    "id": "griessbrei-heidelbeeren",
+    "titel": "Grießbrei mit Heidelbeeren",
+    "portionen": 2,
+    "minuten": 12,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 500
+      },
+      {
+        "id": "griess",
+        "mengeG": 70
+      },
+      {
+        "id": "zucker",
+        "mengeG": 20
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 120
+      },
+      {
+        "id": "butter",
+        "mengeG": 5,
+        "optional": true
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Milch mit Zucker, Vanille und einer Prise Salz aufkochen.",
+      "Grieß unter ständigem Rühren einrieseln lassen und bei kleiner Hitze 3–4 Minuten quellen lassen.",
+      "Nach Wunsch ein Stückchen Butter unterrühren.",
+      "Mit Heidelbeeren und nach Wunsch etwas Zimt servieren."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "vegetarisch",
+      "suess",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "amaranth-porridge-birne",
+    "titel": "Amaranth-Porridge mit Birne",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "amaranth",
+        "mengeG": 100
+      },
+      {
+        "id": "wasser",
+        "mengeG": 250
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "birne",
+        "mengeG": 150
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 15,
+        "optional": true
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Amaranth in einem Sieb gründlich abspülen.",
+      "Mit Wasser und einer Prise Salz aufkochen und zugedeckt 15 Minuten leise köcheln lassen.",
+      "Milch dazugeben und weitere 5 Minuten cremig rühren.",
+      "Birne würfeln, unterheben und nach Wunsch mit Ahornsirup und Zimt abschmecken."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei",
+      "suess",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kabeljau-petersilienwurzel-pueree",
+    "titel": "Kabeljau aus dem Ofen mit Kartoffel-Petersilienwurzel-Püree",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weissfisch",
+        "mengeG": 300
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 450
+      },
+      {
+        "id": "petersilienwurzel",
+        "mengeG": 200
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 100
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 10
+      },
+      {
+        "id": "dill",
+        "mengeG": 5
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln und Petersilienwurzel schälen, würfeln und in Salzwasser etwa 20 Minuten weich kochen.",
+      "Ofen auf 200 °C vorheizen. Den Fisch salzen, mit Öl beträufeln und 12–15 Minuten garen – tiefgekühlten Fisch gefroren in den Ofen geben und 5–8 Minuten länger garen.",
+      "Gemüse abgießen, mit Butter und warmer Milch zu Püree stampfen, salzen.",
+      "Fisch mit Dill bestreuen, nach Wunsch mit Zitrone beträufeln und mit dem Püree servieren."
+    ],
+    "tags": [
+      "mild",
+      "glutenfrei",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "putenfrikadellen-kartoffelsalat",
+    "titel": "Geflügelfrikadellen mit warmem Kartoffelsalat",
+    "portionen": 3,
+    "minuten": 45,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "gefluegelhack",
+        "mengeG": 400
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "paniermehl",
+        "mengeG": 30
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 8
+      },
+      {
+        "id": "salz",
+        "mengeG": 8
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 45
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 800
+      },
+      {
+        "id": "branntweinessig",
+        "mengeG": 10
+      },
+      {
+        "id": "gurke",
+        "mengeG": 200
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 6
+      }
+    ],
+    "schritte": [
+      "Kartoffeln mit Schale 20 Minuten kochen, pellen und noch warm in Scheiben schneiden; 150 ml Kochwasser aufheben.",
+      "Warmes Kochwasser mit wenig Essig, 2 EL Öl und Salz verrühren, über die Kartoffeln gießen. Gurke in dünnen Scheiben und Schnittlauch unterheben – so bleibt der Salat mild.",
+      "Hack mit Ei, Paniermehl, Petersilie und Salz verkneten, 6 Frikadellen formen.",
+      "In Öl bei mittlerer Hitze von jeder Seite 5–6 Minuten durchbraten. Hack am Kauftag verarbeiten."
+    ],
+    "tags": [
+      "mild",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "kuerbis-gnocchi-salbei",
+    "titel": "Kürbis-Gnocchi mit Salbeibutter",
+    "portionen": 3,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "butternut",
+        "mengeG": 300
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 300
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 200
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "butter",
+        "mengeG": 40
+      },
+      {
+        "id": "salbei",
+        "mengeG": 4
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kürbis und Kartoffeln schälen, würfeln und weich dämpfen oder kochen, gut ausdampfen lassen.",
+      "Fein zerdrücken und mit Mehl, Eigelb, Salz und nach Wunsch Muskat zu einem weichen Teig verkneten.",
+      "Rollen formen, in 2 cm lange Stücke schneiden und in siedendem Salzwasser garen, bis sie oben schwimmen.",
+      "Butter mit Salbeiblättern leicht bräunen und die Gnocchi darin schwenken."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "tortellini-kuerbis-ricotta",
+    "titel": "Selbstgemachte Tortellini mit Kürbis-Ricotta-Füllung",
+    "portionen": 3,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 200
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "butternut",
+        "mengeG": 250
+      },
+      {
+        "id": "ricotta",
+        "mengeG": 150
+      },
+      {
+        "id": "salz",
+        "mengeG": 7
+      },
+      {
+        "id": "butter",
+        "mengeG": 40
+      },
+      {
+        "id": "salbei",
+        "mengeG": 4
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Mehl und Eier zu einem glatten Nudelteig kneten, 20 Minuten abgedeckt ruhen lassen.",
+      "Kürbis würfeln, weich garen, gut abtropfen lassen und fein zerdrücken. Mit Ricotta, Salz und nach Wunsch Muskat verrühren.",
+      "Teig dünn ausrollen, in 6-cm-Quadrate schneiden, je einen Teelöffel Füllung daraufsetzen, zu Dreiecken falten und die Enden um den Finger zusammendrücken.",
+      "In Salzwasser 3–4 Minuten garen und in Salbeibutter schwenken. Die Füllung ist ohne Schinken und ohne gereiften Käse."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "lieblingsgericht",
+      "ohne-fertigfuellung"
+    ]
+  },
+  {
+    "id": "haehnchen-glasnudel-pfanne",
+    "titel": "Hähnchen-Glasnudel-Pfanne mit Karotte und Pak Choi",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "glasnudeln",
+        "mengeG": 120
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "pak-choi",
+        "mengeG": 200
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 15
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 10
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 5,
+        "optional": true
+      },
+      {
+        "id": "sesam",
+        "mengeG": 8,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Glasnudeln nach Packung in heißem Wasser einweichen, abtropfen lassen und mit der Schere etwas kürzen.",
+      "Hähnchen in Streifen schneiden, salzen und in Öl rundum durchbraten.",
+      "Karotte in feine Streifen, Pak Choi in Stücke schneiden und 3–4 Minuten mitbraten, nach Wunsch etwas Ingwer dazu.",
+      "Glasnudeln, Ahornsirup und das Grün der Frühlingszwiebel unterheben, salzen und nach Wunsch mit Sesam bestreuen."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "glutenfrei",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "maronen-pueree-putenbrust",
+    "titel": "Putenbrust mit Maronen-Kartoffel-Püree",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "putenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 450
+      },
+      {
+        "id": "maronen",
+        "mengeG": 150
+      },
+      {
+        "id": "butter",
+        "mengeG": 30
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 120
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "thymian",
+        "mengeG": 2
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen, würfeln und 15 Minuten kochen; vorgegarte Maronen die letzten 5 Minuten mitkochen.",
+      "Abgießen und mit Butter und warmer Milch fein pürieren, salzen.",
+      "Putenbrust salzen und in Öl mit Thymian von jeder Seite 5–6 Minuten durchbraten, kurz ruhen lassen.",
+      "In Scheiben schneiden und mit dem Püree servieren."
+    ],
+    "tags": [
+      "mild",
+      "glutenfrei",
+      "lieblingsgericht"
+    ]
+  },
+  {
+    "id": "pastinaken-pommes-skyr-dip",
+    "titel": "Ofen-Pastinaken-Pommes mit Skyr-Kräuter-Dip",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "pastinake",
+        "mengeG": 500
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "skyr",
+        "mengeG": 200
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 6
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 4
+      }
+    ],
+    "schritte": [
+      "Ofen auf 210 °C vorheizen. Pastinaken schälen und in Stifte schneiden.",
+      "Mit Öl, Salz und Rosmarin mischen und auf einem Blech mit Abstand verteilen.",
+      "Etwa 25 Minuten backen, nach der Hälfte wenden.",
+      "Skyr mit Schnittlauch, Petersilie und einer Prise Salz verrühren und dazu reichen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "griessnockerlsuppe",
+    "titel": "Grießnockerlsuppe",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenschenkel",
+        "mengeG": 400
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 80
+      },
+      {
+        "id": "petersilienwurzel",
+        "mengeG": 100
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1500
+      },
+      {
+        "id": "salz",
+        "mengeG": 10
+      },
+      {
+        "id": "butter",
+        "mengeG": 50
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "griess",
+        "mengeG": 100
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 6
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Hähnchenschenkel mit Karotte, Sellerie, Petersilienwurzel, Lorbeer und Salz im Wasser 45 Minuten leise köcheln lassen, dann abseihen. Gemüse klein schneiden und zurückgeben.",
+      "Für die Nockerl weiche Butter mit Ei schaumig rühren, Grieß, eine Prise Salz und nach Wunsch Muskat unterrühren und 15 Minuten quellen lassen.",
+      "Mit zwei nassen Teelöffeln Nockerl formen und in der leicht siedenden Brühe zugedeckt 15 Minuten ziehen lassen.",
+      "Mit Schnittlauch servieren. Brühe lässt sich gut portionsweise einfrieren."
+    ],
+    "tags": [
+      "mild",
+      "vorkochen"
+    ]
   }
 ]

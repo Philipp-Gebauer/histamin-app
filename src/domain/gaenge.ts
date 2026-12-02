@@ -49,6 +49,13 @@ const NACH_ZUTAT: Record<string, Gang> = {
   ingwer: 'Obst & Gemüse',
   'milch-laktosefrei': 'Kühlregal',
   passata: 'Trockenware',
+  salbei: 'Obst & Gemüse',
+  kerbel: 'Obst & Gemüse',
+  liebstoeckel: 'Obst & Gemüse',
+  zitronenmelisse: 'Obst & Gemüse',
+  maronen: 'Obst & Gemüse',
+  'sahne-laktosefrei': 'Kühlregal',
+  butterschmalz: 'Kühlregal',
   tomatenmark: 'Trockenware',
 };
 

@@ -59,6 +59,39 @@ export function KnowledgeTab() {
               <li>Alkohol hemmt den Abbau von Histamin zusätzlich.</li>
             </ul>
           </Thema>
+          <Thema titel="Was die Forschung sagt">
+            <p>Kurz zusammengefasst aus den Quellen unten – und wo die Studienlage dünn ist.</p>
+            <ul className="list-disc space-y-1 pl-5">
+              <li>
+                <b>Lagerzeit zählt mehr als das Lebensmittel:</b> Histamin entsteht durch Bakterien, solange etwas lagert.
+                Deshalb ist frisches oder schnell eingefrorenes Essen meist besser verträglich als Reste aus dem Kühlschrank.
+              </li>
+              <li>
+                <b>Fisch:</b> Histamin bildet sich erst nach dem Fang. Direkt auf See tiefgefrorener Fisch liegt meist
+                deutlich niedriger als lange gekühlter Fisch aus der Theke.
+              </li>
+              <li>
+                <b>Käse:</b> Entscheidend ist die Reifezeit. Frischkäse, Ricotta, Mozzarella und junger Gouda sind meist gut
+                verträglich, lange gereifter Käse oft nicht.
+              </li>
+              <li>
+                <b>Gesäuerte Milchprodukte</b> (Joghurt, Skyr, Schmand) werden nur kurz mit Kulturen hergestellt. Die Daten
+                sind uneinheitlich, deshalb stehen sie auf Stufe 1 – am besten selbst austesten.
+              </li>
+              <li>
+                <b>Liberatoren</b> (z. B. Tomate, Erdbeere, Zitrusfrüchte) setzen körpereigenes Histamin frei. Wie stark das
+                beim Essen wirkt, ist wenig untersucht; die Einstufung beruht vor allem auf Erfahrungsberichten.
+              </li>
+              <li>
+                <b>Vitamin C und B6</b> sind Hilfsstoffe des Abbauenzyms DAO. Dass eine Ernährung reich daran Beschwerden
+                lindert, ist <b>nicht belegt</b>.
+              </li>
+              <li>
+                <b>Kein Dauerverzicht:</b> Die Leitlinie empfiehlt eine kurze histaminarme Phase und danach schrittweises
+                Austesten mit Tagebuch – genau dafür sind die Bewertungen in der App da.
+              </li>
+            </ul>
+          </Thema>
           <Thema titel="FODMAP (für den Reizdarm)">
             <p>
               FODMAP sind bestimmte Zucker und Ballaststoffe, die bei Reizdarm Blähungen und Bauchschmerzen auslösen können.

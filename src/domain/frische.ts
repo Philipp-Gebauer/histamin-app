@@ -27,6 +27,7 @@ const NACH_KATEGORIE: Record<string, number> = {
 const NACH_ZUTAT: Record<string, number> = {
   // Fleisch & Fisch: frisch am Kauftag bzw. am Tag danach verarbeiten oder einfrieren
   rinderhack: 0,
+  gefluegelhack: 0,
   haehnchenbrust: 1,
   haehnchenschenkel: 1,
   putenbrust: 1,
@@ -100,6 +101,22 @@ const NACH_ZUTAT: Record<string, number> = {
   marmelade: 30,
   ei: 14,
   eigelb: 1,
+  // Ergänzungen Dezember 2026
+  petersilienwurzel: 14,
+  steckrube: 21,
+  butternut: 60,
+  romanasalat: 4,
+  chicoree: 5,
+  kaki: 5,
+  physalis: 7,
+  stachelbeere: 3,
+  maronen: 7,
+  'sahne-laktosefrei': 5,
+  ziegenfrischkaese: 5,
+  salbei: 5,
+  kerbel: 3,
+  liebstoeckel: 4,
+  zitronenmelisse: 4,
 };
 
 /** Gekochte Reste: nach spätestens 24 Stunden essen oder einfrieren. */
