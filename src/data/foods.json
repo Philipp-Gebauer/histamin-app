@@ -1059,7 +1059,7 @@
       "ampel": "gelb"
     },
     "sicherheit": "gut_belegt",
-    "notiz": "in größeren Mengen FODMAP-reicher als Hokkaido",
+    "notiz": "enthält Mannit (FODMAP): bei Reizdarm nur kleine Portionen, Hokkaido ist die verträglichere Wahl",
     "quellen": [
       "sanchezperez2021",
       "comasbaste2020",
@@ -3248,7 +3248,7 @@
       "ampel": "gelb"
     },
     "sicherheit": "uneinheitlich",
-    "notiz": "frisch und ungesüßt (natur) kaufen; wird wie Joghurt mit Kulturen hergestellt",
+    "notiz": "frisch und ungesüßt (natur) kaufen; wird wie Quark mit Milchsäurebakterien und Lab hergestellt; bei Reizdarm gibt es laktosefreien Skyr",
     "quellen": [
       "maintz2007",
       "comasbaste2020",
@@ -4033,13 +4033,13 @@
       "Maroni"
     ],
     "kategorie": "Nüsse & Samen",
-    "histamin": 0,
+    "histamin": 1,
     "warnmarken": [],
     "fodmap": {
       "ampel": "gelb"
     },
     "sicherheit": "uneinheitlich",
-    "notiz": "gegart oder vorgegart (vakuumiert); kleine Mengen FODMAP-ärmer",
+    "notiz": "Quellen widersprüchlich (Nüsse gelten teils als ungeeignet, Maronen werden oft als verträglich genannt) – erst kleine Mengen testen; gegart oder vorgegart (vakuumiert)",
     "quellen": [
       "maintz2007",
       "hrubisko2021",

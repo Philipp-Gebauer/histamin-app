@@ -3239,7 +3239,7 @@
       }
     ],
     "schritte": [
-      "Hähnchen in Streifen schneiden und mit Skyr, Kurkuma und Salz mischen. 15 Minuten im Kühlschrank ziehen lassen – der Skyr macht das Fleisch zart.",
+      "Hähnchen in Streifen schneiden und mit Skyr, Kurkuma und Salz mischen. Zugedeckt im Kühlschrank 15 Minuten bis 2 Stunden ziehen lassen – der Skyr macht das Fleisch zart.",
       "Inzwischen den Reis nach Packung garen.",
       "Hähnchen in Öl rundum durchbraten, Zucchiniwürfel dazugeben und 4–5 Minuten mitbraten.",
       "Mit Petersilie bestreuen und mit dem Reis servieren."
@@ -3470,7 +3470,7 @@
     "id": "amaranth-porridge-birne",
     "titel": "Amaranth-Porridge mit Birne",
     "portionen": 2,
-    "minuten": 25,
+    "minuten": 35,
     "mahlzeit": "fruehstueck",
     "zutaten": [
       {
@@ -3479,11 +3479,11 @@
       },
       {
         "id": "wasser",
-        "mengeG": 250
+        "mengeG": 200
       },
       {
         "id": "milch-laktosefrei",
-        "mengeG": 200
+        "mengeG": 150
       },
       {
         "id": "salz",
@@ -3505,8 +3505,8 @@
       }
     ],
     "schritte": [
-      "Amaranth in einem Sieb gründlich abspülen.",
-      "Mit Wasser und einer Prise Salz aufkochen und zugedeckt 15 Minuten leise köcheln lassen.",
+      "Amaranth in einem Sieb gründlich abspülen, bis das Wasser klar bleibt (wer mag, weicht ihn über Nacht ein – dann reichen 15 Minuten Kochzeit).",
+      "Mit Wasser und einer Prise Salz aufkochen und zugedeckt 20–25 Minuten leise köcheln lassen.",
       "Milch dazugeben und weitere 5 Minuten cremig rühren.",
       "Birne würfeln, unterheben und nach Wunsch mit Ahornsirup und Zimt abschmecken."
     ],
@@ -3642,7 +3642,7 @@
     "mahlzeit": "abend",
     "zutaten": [
       {
-        "id": "butternut",
+        "id": "hokkaido",
         "mengeG": 300
       },
       {
@@ -3676,7 +3676,7 @@
       }
     ],
     "schritte": [
-      "Kürbis und Kartoffeln schälen, würfeln und weich dämpfen oder kochen, gut ausdampfen lassen.",
+      "Hokkaido entkernen (die Schale kann dranbleiben), Kartoffeln schälen, beides würfeln und weich dämpfen oder kochen, gut ausdampfen lassen.",
       "Fein zerdrücken und mit Mehl, Eigelb, Salz und nach Wunsch Muskat zu einem weichen Teig verkneten.",
       "Rollen formen, in 2 cm lange Stücke schneiden und in siedendem Salzwasser garen, bis sie oben schwimmen.",
       "Butter mit Salbeiblättern leicht bräunen und die Gnocchi darin schwenken."
@@ -3703,7 +3703,7 @@
         "mengeG": 120
       },
       {
-        "id": "butternut",
+        "id": "hokkaido",
         "mengeG": 250
       },
       {
@@ -3730,7 +3730,7 @@
     ],
     "schritte": [
       "Mehl und Eier zu einem glatten Nudelteig kneten, 20 Minuten abgedeckt ruhen lassen.",
-      "Kürbis würfeln, weich garen, gut abtropfen lassen und fein zerdrücken. Mit Ricotta, Salz und nach Wunsch Muskat verrühren.",
+      "Hokkaido entkernen, würfeln (Schale kann dranbleiben), weich garen, gut abtropfen lassen und fein zerdrücken. Mit Ricotta, Salz und nach Wunsch Muskat verrühren.",
       "Teig dünn ausrollen, in 6-cm-Quadrate schneiden, je einen Teelöffel Füllung daraufsetzen, zu Dreiecken falten und die Enden um den Finger zusammendrücken.",
       "In Salzwasser 3–4 Minuten garen und in Salbeibutter schwenken. Die Füllung ist ohne Schinken und ohne gereiften Käse."
     ],
@@ -3964,7 +3964,7 @@
     "schritte": [
       "Hähnchenschenkel mit Karotte, Sellerie, Petersilienwurzel, Lorbeer und Salz im Wasser 45 Minuten leise köcheln lassen, dann abseihen. Gemüse klein schneiden und zurückgeben.",
       "Für die Nockerl weiche Butter mit Ei schaumig rühren, Grieß, eine Prise Salz und nach Wunsch Muskat unterrühren und 15 Minuten quellen lassen.",
-      "Mit zwei nassen Teelöffeln Nockerl formen und in der leicht siedenden Brühe zugedeckt 15 Minuten ziehen lassen.",
+      "Mit zwei nassen Teelöffeln Nockerl formen und in der knapp siedenden Brühe zugedeckt etwa 20 Minuten ziehen lassen – nicht sprudelnd kochen, sonst zerfallen sie.",
       "Mit Schnittlauch servieren. Brühe lässt sich gut portionsweise einfrieren."
     ],
     "tags": [
