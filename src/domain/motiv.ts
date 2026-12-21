@@ -1,5 +1,5 @@
 /**
- * Motiv eines Rezepts: die Frucht oder Zutat, die es am besten zeigt (Bild und Farben je Motiv in src/motive.css,
+ * Motiv eines Rezepts: die Zutat oder Gerichtart, die es am besten zeigt (Bild und Farben je Motiv in src/motive.css,
  * genutzt vom Design „Fruit“). Wird berechnet statt gespeichert, gilt also auch für eigene und importierte Rezepte.
  */
 import type { Rezept } from './types';
@@ -11,7 +11,7 @@ interface Motiv {
   titel: RegExp;
 }
 
-/** Obst und Gemüse: farbenfroh, deshalb bevorzugt. */
+/** Obst und Gemüse. */
 const BUNT: Motiv[] = [
   { id: 'karotte', zutaten: ['karotte'], titel: /karotte|möhre/ },
   { id: 'kuerbis', zutaten: ['hokkaido', 'butternut'], titel: /kürbis|butternut/ },
@@ -47,32 +47,48 @@ const BUNT: Motiv[] = [
   { id: 'zitrone', zutaten: ['zitrone', 'limette'], titel: /zitrone|limette/ },
 ];
 
-/** Alles andere, was einem Rezept den Namen geben kann. */
-const REST: Motiv[] = [
-  { id: 'huhn', zutaten: ['haehnchenbrust', 'haehnchenschenkel', 'putenbrust', 'entenbrust', 'gefluegelhack', 'gefluegelaufschnitt'], titel: /hähnchen|huhn|hühner|chicken|pute|ente/ },
-  { id: 'fleisch', zutaten: ['rindfleisch', 'rinderhack', 'schweinefleisch', 'kalbfleisch', 'lamm', 'wild', 'kasseler', 'bratwurst', 'bruehwurst'], titel: /rind|schwein|kalb|lamm|filet|bolognese/ },
-  { id: 'fisch', zutaten: ['lachs', 'weissfisch', 'forelle', 'karpfen', 'fischstaebchen', 'garnelen'], titel: /lachs|fisch|forelle|karpfen|garnele/ },
-  { id: 'ei', zutaten: ['ei'], titel: /\beier|rührei|spiegelei|omelett/ },
-  { id: 'schoko', zutaten: ['schokolade', 'kakao'], titel: /schoko|kakao|brownie/ },
-  { id: 'kokos', zutaten: ['kokosmilch', 'kokosraspeln', 'kokosmehl'], titel: /kokos/ },
-  { id: 'nuss', zutaten: ['mandel', 'cashew', 'pistazie', 'walnuss', 'haselnuss', 'pekannuss', 'maronen', 'erdnussmus'], titel: /mandel|cashew|pistazie|nuss|nüsse|maronen/ },
+/** Prägt ein Gericht genauso wie Obst und Gemüse. */
+const HERZHAFT: Motiv[] = [
+  { id: 'huhn', zutaten: ['haehnchenbrust', 'haehnchenschenkel', 'putenbrust', 'entenbrust', 'gefluegelhack', 'gefluegelaufschnitt'], titel: /hähnchen|huhn|hühner|chicken|pute|\bente/ },
+  { id: 'fleisch', zutaten: ['rindfleisch', 'rinderhack', 'schweinefleisch', 'kalbfleisch', 'lamm', 'wild', 'kasseler'], titel: /rind|schwein|kalb|lamm|filet|bolognese/ },
+  { id: 'wurst', zutaten: ['bratwurst', 'bruehwurst', 'mettwurst', 'vegane-wurst'], titel: /wurst|würst/ },
+  { id: 'fisch', zutaten: ['lachs', 'weissfisch', 'forelle', 'karpfen', 'fischstaebchen'], titel: /lachs|fisch|forelle|karpfen|barsch/ },
+  { id: 'garnele', zutaten: ['garnelen'], titel: /garnele|shrimp/ },
+  { id: 'ei', zutaten: ['ei'], titel: /\bei(er)?\b|\beier|rührei|spiegelei|omelett/ },
   { id: 'tofu', zutaten: ['tofu', 'seidentofu', 'tempeh'], titel: /tofu|tempeh/ },
   { id: 'huelse', zutaten: ['kichererbsen', 'linsen', 'linsen-rot', 'kidneybohnen', 'weisse-bohnen', 'schwarze-bohnen', 'baked-beans'], titel: /kichererbse|linsen|bohnen|hummus|falafel/ },
-  { id: 'nudel', zutaten: ['nudeln', 'nudeln-glutenfrei', 'nudeln-vollkorn', 'nudeln-huelsenfrucht', 'reisnudeln', 'eiernudeln', 'glasnudeln', 'ramen-nudeln', 'udon-nudeln'], titel: /nudel|pasta|spaghetti|tortellini|lasagne|ramen/ },
-  { id: 'reis', zutaten: ['reis', 'naturreis', 'milchreis', 'quinoa', 'hirse', 'couscous', 'bulgur'], titel: /reis|risotto|quinoa|hirse|couscous/ },
   { id: 'kaese', zutaten: ['mozzarella', 'ricotta', 'butterkaese', 'emmentaler', 'feta', 'parmesan', 'camembert', 'raclettekaese', 'burrata', 'veganer-kaese'], titel: /käse|mozzarella|ricotta|feta|raclette/ },
-  { id: 'zwiebel', zutaten: ['zwiebel', 'knoblauch', 'lauch'], titel: /zwiebel|knoblauch|lauch/ },
-  { id: 'getreide', zutaten: ['haferflocken', 'hirseflocken', 'weizenmehl', 'dinkelmehl', 'griess', 'weissbrot', 'roggenbrot', 'dinkel-sauerteigbrot', 'laugengebaeck', 'tortilla-weizen', 'blaetterteig'], titel: /hafer|porridge|brot|brötchen|kekse|kuchen|granola/ },
-  { id: 'milch', zutaten: ['milch', 'milch-laktosefrei', 'joghurt', 'joghurt-laktosefrei', 'joghurt-griechisch', 'skyr', 'quark', 'sahne', 'sojajoghurt'], titel: /milch|joghurt|skyr|quark|pudding/ },
+  { id: 'joghurt', zutaten: ['joghurt', 'joghurt-laktosefrei', 'joghurt-griechisch', 'skyr', 'quark', 'sojajoghurt'], titel: /joghurt|skyr|quark/ },
+  { id: 'nuss', zutaten: ['mandel', 'cashew', 'pistazie', 'walnuss', 'haselnuss', 'pekannuss', 'maronen', 'erdnussmus'], titel: /mandel|cashew|pistazie|nuss|nüsse|maronen/ },
+  { id: 'kokos', zutaten: ['kokosmilch', 'kokosraspeln', 'kokosmehl'], titel: /kokos/ },
+  { id: 'schoko', zutaten: ['schokolade', 'kakao'], titel: /schoko|kakao|brownie/ },
 ];
 
+/** Wonach ein Gericht benannt ist, wenn der Titel keine prägende Zutat nennt. Ohne `zutaten` reicht der Titel. */
+const GERICHT: Motiv[] = [
+  { id: 'pfannkuchen', zutaten: [], titel: /pfannkuchen|pancake|waffel|crêpe/ },
+  { id: 'kuchen', zutaten: [], titel: /kuchen|torte|tarte|muffin|cake/ },
+  { id: 'keks', zutaten: [], titel: /keks|plätzchen|kipferl|cookie|makrönchen|spitzbuben|butterringli|riegel|lebkuchen/ },
+  { id: 'burger', zutaten: [], titel: /burger/ },
+  { id: 'fladen', zutaten: [], titel: /taco|burrito|wrap|fladen|quesadilla|gyros/ },
+  { id: 'suppe', zutaten: [], titel: /suppe|eintopf|brühe/ },
+  { id: 'getraenk', zutaten: [], titel: /shake|smoothie|punsch|glühwein|glühmost|spritz|bellini|margarita|likör|limonade|\btee\b/ },
+  { id: 'nudel', zutaten: ['nudeln', 'nudeln-glutenfrei', 'nudeln-vollkorn', 'nudeln-huelsenfrucht', 'reisnudeln', 'eiernudeln', 'glasnudeln', 'ramen-nudeln', 'udon-nudeln'], titel: /nudel|pasta|spaghetti|tortellini|lasagne|ramen/ },
+  { id: 'reis', zutaten: ['reis', 'naturreis', 'milchreis', 'quinoa', 'hirse', 'couscous', 'bulgur'], titel: /reis|risotto|quinoa|hirse|couscous/ },
+  { id: 'brot', zutaten: ['weissbrot', 'roggenbrot', 'dinkel-sauerteigbrot', 'laugengebaeck', 'knaeckebrot'], titel: /brot|brötchen|toast|bruschetta|panini|sandwich/ },
+  { id: 'getreide', zutaten: ['haferflocken', 'hirseflocken', 'weizenmehl', 'dinkelmehl', 'griess', 'tortilla-weizen', 'blaetterteig'], titel: /hafer|porridge|granola|müsli|oats/ },
+  { id: 'milch', zutaten: ['milch', 'milch-laktosefrei', 'sahne', 'haferdrink', 'mandeldrink', 'sojadrink'], titel: /milch|sahne|pudding|panna cotta/ },
+  { id: 'zwiebel', zutaten: ['zwiebel', 'knoblauch', 'lauch'], titel: /zwiebel|knoblauch|lauch/ },
+];
+
+const PRAEGEND = [...BUNT, ...HERZHAFT];
 const OHNE_GEWICHT = new Set(['wasser', 'gemuesebruehe', 'fleischbruehe']);
-/** Ab diesem Anteil am Gewicht prägt Obst oder Gemüse das Gericht, auch wenn es nicht im Titel steht. */
+/** Ab diesem Anteil am Gewicht prägt eine Zutat das Gericht, auch wenn es nicht im Titel steht. */
 const MIN_ANTEIL = 0.12;
 
 /** Passt nichts, steht ein Kräuterzweig für das Rezept. */
 export const MOTIV_SONST = 'kraeuter';
-export const MOTIV_IDS = [...BUNT, ...REST].map((m) => m.id).concat(MOTIV_SONST);
+export const MOTIV_IDS = [...PRAEGEND, ...GERICHT].map((m) => m.id).concat(MOTIV_SONST);
 
 export function motivFuer(r: Pick<Rezept, 'titel' | 'zutaten'>): string {
   const titel = r.titel.toLowerCase();
@@ -83,7 +99,7 @@ export function motivFuer(r: Pick<Rezept, 'titel' | 'zutaten'>): string {
   /** Was im Titel zuerst genannt wird und wirklich drin ist (auch als optionale Zutat). */
   const ausTitel = (liste: Motiv[]) =>
     liste
-      .filter((m) => m.zutaten.some((id) => drin.has(id)))
+      .filter((m) => m.zutaten.length === 0 || m.zutaten.some((id) => drin.has(id)))
       .map((m) => ({ id: m.id, stelle: titel.search(m.titel) }))
       .filter((m) => m.stelle >= 0)
       .sort((a, b) => a.stelle - b.stelle)[0]?.id;
@@ -94,5 +110,5 @@ export function motivFuer(r: Pick<Rezept, 'titel' | 'zutaten'>): string {
       .filter((m) => m.g > 0 && m.g >= min)
       .sort((a, b) => b.g - a.g)[0]?.id;
 
-  return ausTitel(BUNT) ?? ausMenge(BUNT, gesamt * MIN_ANTEIL) ?? ausTitel(REST) ?? ausMenge(REST, 0) ?? MOTIV_SONST;
+  return ausTitel(PRAEGEND) ?? ausTitel(GERICHT) ?? ausMenge(PRAEGEND, gesamt * MIN_ANTEIL) ?? ausMenge(GERICHT, 0) ?? MOTIV_SONST;
 }
