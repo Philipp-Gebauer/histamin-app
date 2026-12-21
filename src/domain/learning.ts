@@ -1,6 +1,7 @@
 import { GRUNDVORRAT_IMMER } from './pantry';
 import { standardStufe } from './rating';
-import type { Ausnahmen, Feedback, Modus, Zutat } from './types';
+import { NUR_HISTAMIN } from './modus';
+import type { Ausnahmen, Feedback, Kriterien, Zutat } from './types';
 
 export interface RezeptStatistik {
   anzahl: number;
@@ -83,12 +84,12 @@ export function gutVertragen(
   stat: Map<string, ZutatErkenntnis>,
   zutatById: Map<string, Zutat>,
   ausnahmen: Ausnahmen,
-  modus: Modus = 'noah',
+  kriterien: Kriterien = NUR_HISTAMIN,
 ): ZutatErkenntnis[] {
   return [...stat.values()]
     .filter((e) => {
       const z = zutatById.get(e.zutatId);
-      return z && standardStufe(z, modus) >= 1 && e.gut >= 3 && e.schlecht === 0 && ausnahmen[e.zutatId] !== 'vertraegt';
+      return z && standardStufe(z, kriterien) >= 1 && e.gut >= 3 && e.schlecht === 0 && ausnahmen[e.zutatId] !== 'vertraegt';
     })
     .sort((a, b) => b.gut - a.gut);
 }

@@ -13,6 +13,7 @@ import { aufEinkaufsliste, db, planHinzufuegen, toggleFavorit } from '../../db/d
 import { naechsteTage, tagText } from '../../domain/wochenplan';
 import { zeigeMeldung } from '../../app/meldung';
 import { anpassungsTipps } from '../../domain/hannah';
+import { zeigtHistamin } from '../../domain/modus';
 import { gleicheAb, istVorhanden, passtZumProfil } from '../../domain/pantry';
 import { brauchtFrischeHinweis, FRISCHE_HINWEIS, zutatAmpel, zutatStufe } from '../../domain/rating';
 import type { Zutat } from '../../domain/types';
@@ -48,22 +49,22 @@ export function RecipeDetail({
 
   const p = portionen ?? rezept.portionen;
   const faktor = p / rezept.portionen;
-  const b = bewerteRezept(rezept, daten.ausnahmen, daten.modus);
+  const b = bewerteRezept(rezept, daten.ausnahmen, daten.kriterien);
   // Auf die gewählten Portionen gerechnet, sonst fehlt bei mehr Portionen zu wenig
   const abgleich = gleicheAb({ ...rezept, zutaten: rezept.zutaten.map((z) => ({ ...z, mengeG: z.mengeG * faktor })) }, daten.kontext);
   const passt = passtZumProfil(rezept, daten.kontext);
-  const hannah = daten.modus === 'hannah';
+  const histamin = zeigtHistamin(daten.kriterien);
   const tipps = anpassungsTipps(rezept);
-  const frische = !hannah && brauchtFrischeHinweis(zutatenAus(rezept.zutaten.map((z) => z.id)));
+  const frische = histamin && brauchtFrischeHinweis(zutatenAus(rezept.zutaten.map((z) => z.id)));
   const feedbacks = daten.feedbackNachZiel.get(`rezept:${rezept.id}`) ?? [];
   const fav = daten.favoriten.has(rezept.id);
   const eigenes = 'eigenes' in rezept;
   const ersatzFuer = new Map(abgleich.ersatz.map((e) => [e.fuer, e.durch]));
   const tkIds = new Set(daten.tiefkuehl.flatMap((t) => (t.zutatId ? [t.zutatId] : [])));
   const imTiefkuehler = rezept.zutaten.filter((z) => !daten.vorrat.has(z.id) && tkIds.has(z.id)).map((z) => z.id);
-  // Variante (histaminarm oder für Hannah) ↔ Original, nur wenn das jeweils andere gerade sichtbar ist
+  // Variante (histaminarm oder fructosearm) ↔ Original, nur wenn das jeweils andere gerade sichtbar ist
   const original = daten.alleRezepte.find((r) => r.id === rezept.varianteVon);
-  const varianten = daten.alleRezepte.filter((r) => r.varianteVon === rezept.id && (!hannah || r.hannah));
+  const varianten = daten.alleRezepte.filter((r) => r.varianteVon === rezept.id && (histamin || r.hannah));
   const abneigungen = rezept.zutaten.filter((z) => !z.optional && daten.kontext.abneigungen.has(z.id));
 
   async function fehlendeAufListe() {
@@ -122,7 +123,7 @@ export function RecipeDetail({
         {rezept.angepasst && (
           <div className="mt-2 rounded-lg bg-teal-50 p-2 text-sm text-teal-900">
             <p>
-              <b>Für Hannah angepasst:</b> {rezept.angepasst.map((a) => `${zutatName(a.zu)} statt ${zutatName(a.von)}`).join(', ')}. In den Schritten steht
+              <b>Für dich angepasst:</b> {rezept.angepasst.map((a) => `${zutatName(a.zu)} statt ${zutatName(a.von)}`).join(', ')}. In den Schritten steht
               noch der ursprüngliche Name.
             </p>
             {tipps.map((t) => (
@@ -134,12 +135,12 @@ export function RecipeDetail({
         )}
         {varianten.map((v) => (
           <a key={v.id} href={href('rezepte', v.id)} className="mt-2 block rounded-lg bg-emerald-50 p-2 text-sm text-emerald-900">
-            {v.hannah ? 'Für Hannah umgebaut' : 'Histaminarme Variante'}: <b>{v.titel}</b> ›
+            {v.hannah ? 'Fructosearme Variante' : 'Histaminarme Variante'}: <b>{v.titel}</b> ›
           </a>
         ))}
         {original && (
           <p className="mt-2 text-sm text-stone-600">
-            {rezept.hannah ? 'Für Hannah umgebaut aus' : 'Histaminarme Variante von'}{' '}
+            {rezept.hannah ? 'Fructosearme Variante von' : 'Histaminarme Variante von'}{' '}
             <a href={href('rezepte', original.id)} className="underline">
               {original.titel}
             </a>
@@ -180,7 +181,7 @@ export function RecipeDetail({
                 </a>
                 <span className="text-sm text-stone-500">{menge(z.mengeG * faktor)}</span>
                 {daten.profil.fodmapAn && <FodmapAmpel ampel={zutatAmpel(zutat, z.mengeG / rezept.portionen)} />}
-                <StufenBadge stufe={zutatStufe(zutat, daten.ausnahmen, daten.modus, z.mengeG / rezept.portionen)} klein persoenlich={z.id in daten.ausnahmen} />
+                <StufenBadge stufe={zutatStufe(zutat, daten.ausnahmen, daten.kriterien, z.mengeG / rezept.portionen)} klein persoenlich={z.id in daten.ausnahmen} />
               </li>
             );
           })}
@@ -310,7 +311,7 @@ function Varianten({ zutaten }: { zutaten: Zutat[] }) {
       (k) =>
         k.id !== z.id &&
         k.ersatzgruppe === z.ersatzgruppe &&
-        zutatStufe(k, daten.ausnahmen, daten.modus) <= 1 &&
+        zutatStufe(k, daten.ausnahmen, daten.kriterien) <= 1 &&
         !daten.kontext.abneigungen.has(k.id) &&
         (!daten.profil.fodmapAn || k.fodmap.ampel !== 'rot'),
     );

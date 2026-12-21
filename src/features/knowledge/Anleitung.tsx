@@ -19,8 +19,8 @@ export function Anleitung() {
     <div className="space-y-2">
       <Punkt titel="Was die App kann" offen>
         <p>
-          Die App zeigt mit Stufen von 0 bis 3, welche Zutaten, Rezepte und Gerichte meist gut verträglich sind: je nach Modus bei
-          Histaminintoleranz und Reizdarm (Noah) oder bei Fructose, Lactose und Gluten (Hannah). Sie schlägt vor, was du mit deinem Vorrat kochen kannst, führt die
+          Die App zeigt mit Stufen von 0 bis 3, welche Zutaten, Rezepte und Gerichte meist gut verträglich sind: je nachdem, was
+          du im Profil einschaltest, bei Histamin, FODMAP (Reizdarm), Fructose, Lactose oder Gluten. Sie schlägt vor, was du mit deinem Vorrat kochen kannst, führt die
           Einkaufsliste und lernt aus deinen Bewertungen. Alles bleibt auf deinem Handy, es gibt kein Konto.
         </p>
       </Punkt>
@@ -28,14 +28,15 @@ export function Anleitung() {
       <Punkt titel="1. Einrichten (Profil)">
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <b>Modus wählen:</b> <b>Noah</b> achtet auf Histamin und FODMAP (FODMAP lässt sich einzeln abschalten). <b>Hannah</b> achtet
-            auf Fructose, Sorbit, Lactose und wenig Gluten. <b>Nina</b> hat keine Einschränkungen und zeigt alle Rezepte. Wechseln geht
-            jederzeit, Vorrat, Favoriten und Bewertungen bleiben.
+            <b>Worauf soll die App achten?</b> Fünf Schalter lassen sich frei kombinieren: Histamin, FODMAP, Fructose und Sorbit,
+            Lactose, Gluten. Fertige Kombinationen: <b>Noah</b> (Histamin und FODMAP), <b>Hannah</b> (Fructose, Lactose, Gluten) und{' '}
+            <b>Nina</b> (keine Einschränkungen). Änderst du einen Schalter, wird daraus <b>Eigene</b>. Diese Auswahl merkt sich die App,
+            auch wenn du zwischendurch wechselst. Vorrat, Favoriten und Bewertungen bleiben dabei erhalten.
           </li>
           <li>
-            <b>Im Modus Hannah</b> baut die App Rezepte von selbst um: laktosefreie und glutenfreie Produkte, Traubenzucker oder
+            <b>Bei Fructose, Lactose und Gluten</b> baut die App Rezepte von selbst um: laktosefreie und glutenfreie Produkte, Traubenzucker oder
             Reissirup statt Zucker und Honig, wo es nötig ist. Oben im Rezept steht, was getauscht wurde. Wo Tauschen nicht reicht, gibt es
-            eigene Rezepte „für Hannah“; der Rest wird ausgeblendet. „Vertrage ich“ bei einer Zutat heißt: nicht mehr tauschen und nicht
+            eigene Rezepte (Markierung „fructosearm“); der Rest wird ausgeblendet. „Vertrage ich“ bei einer Zutat heißt: nicht mehr tauschen und nicht
             mitzählen.
           </li>
           <li>
@@ -45,8 +46,8 @@ export function Anleitung() {
             <b>Mag ich nicht:</b> Rezepte mit diesen Zutaten werden ausgeblendet.
           </li>
           <li>
-            <b>Im Modus Nina</b> kommen Rezepte dazu, die nicht histaminarm sind. Sie tragen die Markierung „Nina“, mit „Nur Nina“ im
-            Reiter Rezepte siehst du nur diese. Wer auf Histamin achten muss, wählt Noah. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
+            <b>Ohne „Histamin“</b> kommen Rezepte dazu, die nicht histaminarm sind. Bei Nina tragen sie die Markierung „Nina“, mit „Nur Nina“ im
+            Reiter Rezepte siehst du nur diese. Wer auf Histamin achten muss, lässt den Schalter an. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
           </li>
           <li>
             <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“, „Beerenzeit“ (Heidelbeere und Kohlrabi) oder „Fruit“ (jeder
@@ -118,8 +119,8 @@ export function Anleitung() {
           </li>
           <li>
             <b>Produkt:</b> „Barcode scannen“ – die Kamera erkennt den Code live. Die Zutatenliste kommt von Open Food Facts
-            (dafür wird nur die Barcode-Nummer gesendet). Alternativ die Zutatenliste von der Packung abtippen. Im
-            Modus Hannah erkennt die App auch Verstecktes wie Glukose-Fruktose-Sirup, Sorbit (E 420), Molke oder Gerstenmalz.
+            (dafür wird nur die Barcode-Nummer gesendet). Alternativ die Zutatenliste von der Packung abtippen. Je nach
+            Auswahl erkennt die App auch Verstecktes wie Glukose-Fruktose-Sirup, Sorbit (E 420), Molke oder Gerstenmalz.
           </li>
           <li>
             <b>Restaurant &amp; Fertiggerichte:</b> Gericht suchen (auch nach Zutaten wie „Parmesan“), mit Bestelltipps und
@@ -127,7 +128,7 @@ export function Anleitung() {
           </li>
           <li>
             <b>Karte fürs Restaurant:</b> Unter „Restaurant &amp; Fertiggerichte“ zeigt eine Karte groß, was du nicht verträgst, auf
-            Deutsch oder Englisch, auch ohne Internet. Sie richtet sich nach deinem Modus. Deine eigenen Angaben stehen automatisch dabei. Unpassendes blendest du mit
+            Deutsch oder Englisch, auch ohne Internet. Sie richtet sich nach deiner Auswahl im Profil. Deine eigenen Angaben stehen automatisch dabei. Unpassendes blendest du mit
             „Anpassen“ aus.
           </li>
         </ul>
@@ -220,7 +221,7 @@ export function Anleitung() {
           <li>
             <b>Rezeptdatei bekommen?</b> Auf dem Handy speichern (iPhone: Teilen › „In Dateien sichern“), dann Profil ›
             „Daten importieren“ und die Datei auswählen. Deine eigenen Angaben bleiben unverändert. Histaminarme
-            Rezepte erscheinen sofort, die übrigen im Modus Nina. Im Modus Hannah passt die App alle an, die sich eignen. Eine neuere Datei ersetzt die alte. Bitte nicht öffentlich weitergeben.
+            Rezepte erscheinen sofort, die übrigen, wenn „Histamin“ ausgeschaltet ist. Bei Fructose, Lactose und Gluten passt die App sie an. Eine neuere Datei ersetzt die alte. Bitte nicht öffentlich weitergeben.
           </li>
         </ul>
       </Punkt>

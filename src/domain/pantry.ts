@@ -1,5 +1,6 @@
+import { NUR_HISTAMIN, zaehltMengen } from './modus';
 import { bewerteRezeptZutaten, rezeptAmpel, zutatStufe } from './rating';
-import type { Ausnahmen, Modus, Rezept, Zutat } from './types';
+import type { Ausnahmen, Kriterien, Rezept, Zutat } from './types';
 import { empfehlungswert, type Kochverlauf } from './vielfalt';
 
 /** Regel 1: gilt immer als vorhanden. */
@@ -11,8 +12,8 @@ export interface VorratKontext {
   grundvorrat: Set<string>;
   ausnahmen: Ausnahmen;
   fodmapAn: boolean;
-  /** Fehlt = noah (Histamin). */
-  modus?: Modus;
+  /** Fehlt = nur Histamin. FODMAP steht in fodmapAn. */
+  kriterien?: Kriterien;
   abneigungen: Set<string>;
   /** Bekannte Mengen im Vorrat in Gramm. Fehlt eine Zutat hier, gilt ihre Menge als unbekannt (= reicht). */
   mengen?: Map<string, number>;
@@ -24,19 +25,19 @@ export function istVorhanden(id: string, k: Pick<VorratKontext, 'vorrat' | 'grun
 
 /**
  * Regel 2: Rezept passt zum Profil (Stufe < 2, keine Unverträglichkeit, keine Abneigung, FODMAP).
- * Nina-Rezepte und Modus Nina: die Standardstufe zählt nicht, alles Persönliche gilt weiter.
- * Modus Hannah: Es zählt die Summe einer Portion (hannah.ts).
+ * Ist nichts eingeschaltet, gilt nur Persönliches. Bei Nina-Rezepten zählt Histamin nicht.
  */
 export function passtZumProfil(rezept: Rezept, k: VorratKontext): boolean {
-  const nurPersoenlich = k.modus === 'hannah' || k.modus === 'nina' || rezept.nina;
   for (const z of rezept.zutaten) {
     const zutat = k.zutatById.get(z.id);
     if (!zutat) return false;
     if (z.optional) continue;
-    if (nurPersoenlich ? k.ausnahmen[z.id] === 'vertraegt_nicht' : zutatStufe(zutat, k.ausnahmen) >= 2) return false;
+    if (k.ausnahmen[z.id] === 'vertraegt_nicht') return false;
     if (k.abneigungen.has(z.id)) return false;
   }
-  if (k.modus === 'hannah') return bewerteRezeptZutaten(rezept, k.zutatById, k.ausnahmen, k.modus).stufe < 2;
+  const an = k.kriterien ?? NUR_HISTAMIN;
+  const zaehlt = rezept.nina ? { ...an, histamin: false } : an;
+  if ((zaehlt.histamin || zaehltMengen(zaehlt)) && bewerteRezeptZutaten(rezept, k.zutatById, k.ausnahmen, zaehlt).stufe >= 2) return false;
   if (k.fodmapAn && rezeptAmpel(rezept, k.zutatById) === 'rot') return false;
   return true;
 }
@@ -67,7 +68,7 @@ function findeErsatz(zutat: Zutat, k: VorratKontext): string | undefined {
   for (const kandidat of k.zutatById.values()) {
     if (kandidat.id === zutat.id || kandidat.ersatzgruppe !== zutat.ersatzgruppe) continue;
     if (!istVorhanden(kandidat.id, k)) continue;
-    if (zutatStufe(kandidat, k.ausnahmen, k.modus) >= 2 || k.abneigungen.has(kandidat.id)) continue;
+    if (zutatStufe(kandidat, k.ausnahmen, k.kriterien) >= 2 || k.abneigungen.has(kandidat.id)) continue;
     return kandidat.id;
   }
   return undefined;

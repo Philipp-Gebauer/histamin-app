@@ -9,11 +9,12 @@ import { bewerteZutaten, zutatStufe } from '../../domain/rating';
 import { erkenneCode, type Produktinfo } from '../../domain/produkt';
 import { erkenneZutat, zerlegeZutatenliste } from '../../domain/search';
 import { pruefeBegriff } from '../../domain/hannah';
+import { zaehltMengen } from '../../domain/modus';
 import type { HistaminStufe, Warnmarke, Zutat } from '../../domain/types';
 
 /** Prüft ein Produkt: per Barcode (Zutatenliste von Open Food Facts) oder abgetippte Zutatenliste. */
 export function ProduktCheck() {
-  const { ausnahmen, modus } = useNutzerdaten();
+  const { ausnahmen, kriterien } = useNutzerdaten();
   const [text, setText] = useState('');
   const [geprueft, setGeprueft] = useState('');
   const [scannen, setScannen] = useState(false);
@@ -63,12 +64,12 @@ export function ProduktCheck() {
   }
 
   const ergebnisse = zerlegeZutatenliste(geprueft).map((begriff) => {
-    // Im Modus Hannah zählen auch Stoffe, die keine Zutat der App sind (Sorbit, Molke, Gerstenmalz …)
-    return { begriff, zutat: erkenneZutat(zutatenSuche, begriff), versteckt: modus === 'hannah' ? pruefeBegriff(begriff) : undefined };
+    // Bei Fructose, Lactose und Gluten zählen auch Stoffe, die keine Zutat der App sind (Sorbit, Molke, Gerstenmalz …)
+    return { begriff, zutat: erkenneZutat(zutatenSuche, begriff), versteckt: pruefeBegriff(begriff, kriterien) };
   });
   const versteckt = ergebnisse.flatMap((e) => e.versteckt ?? []);
   const erkannt = ergebnisse.flatMap((e) => (e.zutat ? [e.zutat] : [])) as Zutat[];
-  const bekannt = bewerteZutaten(erkannt, ausnahmen, modus);
+  const bekannt = bewerteZutaten(erkannt, ausnahmen, kriterien);
   const gesamt = {
     stufe: Math.max(bekannt.stufe, ...versteckt.map((v) => v.stufe)) as HistaminStufe,
     warnmarken: [...new Set<Warnmarke>([...bekannt.warnmarken, ...versteckt.flatMap((v) => v.marken)])],
@@ -144,7 +145,7 @@ export function ProduktCheck() {
                     <span>
                       {e.begriff} <Warnmarken marken={e.versteckt.marken} />
                     </span>
-                    <StufenBadge stufe={Math.max(e.versteckt.stufe, e.zutat ? zutatStufe(e.zutat, ausnahmen, modus) : 0) as HistaminStufe} klein />
+                    <StufenBadge stufe={Math.max(e.versteckt.stufe, e.zutat ? zutatStufe(e.zutat, ausnahmen, kriterien) : 0) as HistaminStufe} klein />
                   </>
                 ) : e.zutat ? (
                   <>
@@ -154,7 +155,7 @@ export function ProduktCheck() {
                         <span className="text-stone-400"> → {e.zutat.name}</span>
                       )}
                     </a>
-                    <StufenBadge stufe={zutatStufe(e.zutat, ausnahmen, modus)} klein />
+                    <StufenBadge stufe={zutatStufe(e.zutat, ausnahmen, kriterien)} klein />
                   </>
                 ) : (
                   <>
@@ -167,7 +168,7 @@ export function ProduktCheck() {
           </ul>
           {unbekannt.length > 0 && (
             <p className="mt-2 text-xs text-stone-500">
-              Nicht erkannte Zutaten sind nicht bewertet. {modus === 'hannah' ? 'Die Mengen stehen nicht auf der Liste: Was weit vorn steht, ist am meisten drin.' : 'Bei Zusatzstoffen, Aromen und Hefeextrakt lieber vorsichtig sein.'}
+              Nicht erkannte Zutaten sind nicht bewertet. {zaehltMengen(kriterien) ? 'Die Mengen stehen nicht auf der Liste: Was weit vorn steht, ist am meisten drin.' : 'Bei Zusatzstoffen, Aromen und Hefeextrakt lieber vorsichtig sein.'}
             </p>
           )}
         </Abschnitt>

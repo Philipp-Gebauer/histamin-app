@@ -11,7 +11,7 @@ import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { gerichtById, NINA_REZEPTE, REZEPTE, zutatById, zutatName } from '../../data';
 import { allesLoeschen, db, importiere, istExport, setzeAusnahme, speichereProfil, speichereRezeptpaket } from '../../db/dexie';
 import { istRezeptpaket, lesePaket, type Rezeptpaket } from '../../domain/rezeptpaket';
-import { modusWahl } from '../../domain/modus';
+import { waehleModus } from '../../domain/modus';
 import { vorTagen } from '../../domain/sicherung';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
@@ -24,31 +24,17 @@ export function ProfileTab() {
       <Kopf titel="Profil" />
 
       <Abschnitt titel="Einstellungen">
-        <p className="mb-2 text-sm text-stone-600">Für wen ist die App auf diesem Handy?</p>
-        <ModusWahl wert={daten.modus} onWahl={(m) => void speichereProfil(modusWahl(m))} />
-        {daten.modus === 'hannah' && (
+        <p className="mb-2 text-sm text-stone-600">Worauf soll die App achten?</p>
+        <ModusWahl
+          wahl={{ modus: daten.modus, kriterien: daten.kriterien, eigene: profil.kriterien }}
+          onWahl={(w) => void speichereProfil(w)}
+        />
+        {(daten.kriterien.fructose || daten.kriterien.gluten) && (
           <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
-            Gedacht für Fructosemalabsorption und Laktoseintoleranz, nicht für die seltene angeborene Fructoseintoleranz (HFI) und nicht
-            streng genug für Zöliakie. Mehr dazu im Reiter <a href={href('wissen')} className="underline">Wissen</a>.
+            {daten.kriterien.fructose && 'Fructose: gedacht für Fructosemalabsorption, nicht für die seltene angeborene Fructoseintoleranz (HFI). '}
+            {daten.kriterien.gluten && 'Gluten: nicht streng genug für Zöliakie. '}
+            Mehr dazu im Reiter <a href={href('wissen')} className="underline">Wissen</a>.
           </p>
-        )}
-        {daten.modus === 'noah' && (
-        <Karte className="mt-2">
-          <label className="flex items-center justify-between gap-3">
-            <span>
-              <span className="font-medium">FODMAP berücksichtigen</span>
-              <span className="block text-xs text-stone-500">
-                Zusätzlich zu Histamin: Rezepte mit roter FODMAP-Ampel werden ausgeblendet (hilfreich bei Reizdarm).
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={profil.fodmapAn}
-              onChange={(e) => speichereProfil({ fodmapAn: e.target.checked })}
-              className="h-6 w-6 accent-teal-700"
-            />
-          </label>
-        </Karte>
         )}
         <Karte className="mt-2">
           <label className="flex items-center justify-between gap-3">
@@ -126,7 +112,7 @@ function Erkenntnisse() {
       .map(([id]) => id);
     return {
       ausloeser: moeglicheAusloeser(stat, daten.ausnahmen),
-      gut: gutVertragen(stat, zutatById, daten.ausnahmen, daten.modus),
+      gut: gutVertragen(stat, zutatById, daten.ausnahmen, daten.kriterien),
       lieblinge,
     };
   }, [daten]);
@@ -467,7 +453,7 @@ function AppFeedback() {
 }
 
 function Daten() {
-  const { modus, profil, privateRezepte } = useNutzerdaten();
+  const { kriterien, profil, privateRezepte } = useNutzerdaten();
   const [meldung, setMeldung] = useState('');
 
   async function rezepteImportieren(p: Rezeptpaket) {
@@ -478,26 +464,26 @@ function Daten() {
       return;
     }
     await speichereRezeptpaket(p.paket, rezepte);
-    // Histaminarme Rezepte aus der Datei sieht jeder, die übrigen nur im Nina-Modus
+    // Histaminarme Rezepte aus der Datei sieht jeder, die übrigen nur ohne „Histamin“
     const nurNina = rezepte.filter((r) => r.nina).length;
     const fuerAlle = rezepte.length - nurNina;
-    if (modus === 'hannah') {
-      setMeldung(`${rezepte.length} Rezepte übernommen. Was sich eignet, passt die App für Hannah an und zeigt es im Reiter Rezepte.${ausgelassen > 0 ? ` ${ausgelassen} ausgelassen.` : ''}`);
+    if (!kriterien.histamin && !profil.ninaAn) {
+      setMeldung(`${rezepte.length} Rezepte übernommen. Was sich eignet, zeigt die App (wo nötig angepasst) im Reiter Rezepte.${ausgelassen > 0 ? ` ${ausgelassen} ausgelassen.` : ''}`);
       return;
     }
-    let ninaAn = modus === 'nina';
+    let ninaAn = !!profil.ninaAn;
     if (
       !ninaAn &&
       nurNina > 0 &&
       window.confirm(
-        `${rezepte.length} Rezepte gespeichert. ${nurNina} davon sind nicht auf Histamin ausgerichtet und erscheinen nur im Modus Nina (ohne Einschränkungen). Jetzt auf Nina umstellen?`,
+        `${rezepte.length} Rezepte gespeichert. ${nurNina} davon sind nicht auf Histamin ausgerichtet und erscheinen nur, wenn „Histamin“ ausgeschaltet ist. Jetzt auf Nina (ohne Einschränkungen) umstellen?`,
       )
     ) {
-      await speichereProfil(modusWahl('nina'));
+      await speichereProfil(waehleModus('nina', kriterien));
       ninaAn = true;
     }
     setMeldung(
-      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : `. ${fuerAlle} histaminarme siehst du sofort im Reiter Rezepte${nurNina > 0 ? `, die übrigen ${nurNina}, wenn du oben den Modus Nina wählst` : ''}.`}` +
+      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : `. ${fuerAlle} histaminarme siehst du sofort im Reiter Rezepte${nurNina > 0 ? `, die übrigen ${nurNina}, wenn du oben „Histamin“ ausschaltest` : ''}.`}` +
         (ausgelassen > 0 ? ` ${ausgelassen} ausgelassen (schon in der App oder die App ist noch nicht aktuell).` : ''),
     );
   }

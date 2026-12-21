@@ -6,7 +6,8 @@ import { useNutzerdaten } from '../../app/nutzerdaten';
 import { DIESER_STAND } from '../../app/neuigkeiten';
 import { QUELLEN } from '../../data';
 import { Anleitung } from './Anleitung';
-import type { HistaminStufe } from '../../domain/types';
+import { zaehltMengen, zeigtHistamin } from '../../domain/modus';
+import type { HistaminStufe, Warnmarke } from '../../domain/types';
 
 const datum = (d: string) => datumKurz(new Date(d).getTime());
 
@@ -26,8 +27,10 @@ function Thema({ titel, children, offen }: { titel: string; children: ReactNode;
 }
 
 export function KnowledgeTab() {
-  const { modus } = useNutzerdaten();
-  const hannah = modus === 'hannah';
+  const { kriterien } = useNutzerdaten();
+  const mengen = zaehltMengen(kriterien);
+  const histamin = zeigtHistamin(kriterien);
+  const marken: Warnmarke[] = [...(histamin ? (['H', 'L', 'A', 'B'] as const) : []), ...(mengen ? (['F', 'S', 'M', 'G', 'K'] as const) : [])];
   return (
     <div>
       <Kopf titel="Anleitung & Wissen" />
@@ -36,7 +39,7 @@ export function KnowledgeTab() {
       </Abschnitt>
       <Abschnitt titel="Wissen">
         <div className="space-y-2">
-          <Thema titel="Fructose, Lactose und Gluten (Modus Hannah)" offen={hannah}>
+          <Thema titel="Fructose, Lactose und Gluten" offen={mengen}>
             <p>
               <b>Fructosemalabsorption:</b> Der Dünndarm nimmt Fruchtzucker nur begrenzt auf. Der Rest wird im Dickdarm vergoren, das
               macht Blähungen, Bauchschmerzen oder Durchfall. Wichtig ist die Menge pro Mahlzeit. Haushaltszucker besteht zur Hälfte
@@ -62,7 +65,7 @@ export function KnowledgeTab() {
             </p>
             <div className="space-y-1 rounded-lg bg-amber-50 p-2 text-amber-900">
               <p>
-                <b>Angeborene Fructoseintoleranz (HFI):</b> eine seltene, ernste Stoffwechselkrankheit. Dafür ist dieser Modus <b>nicht</b>{' '}
+                <b>Angeborene Fructoseintoleranz (HFI):</b> eine seltene, ernste Stoffwechselkrankheit. Dafür ist die App <b>nicht</b>{' '}
                 geeignet, die Mengen wären zu hoch.
               </p>
               <p>
@@ -75,7 +78,7 @@ export function KnowledgeTab() {
               </p>
             </div>
           </Thema>
-          <Thema titel="Was ist Histaminintoleranz?" offen={!hannah}>
+          <Thema titel="Was ist Histaminintoleranz?" offen={histamin}>
             <p>
               Histamin steckt in vielen Lebensmitteln, besonders in lange gereiften, fermentierten oder nicht mehr frischen.
               Normalerweise baut der Darm es mit dem Enzym DAO (Diaminoxidase) ab. Funktioniert das nur eingeschränkt,
@@ -95,13 +98,13 @@ export function KnowledgeTab() {
               ))}
             </ul>
             <p>
-              {hannah && 'Im Modus Hannah zählt die Menge pro Portion über alle Zutaten. Bei Histamin gilt: '}
+              {mengen && 'Bei Fructose, Lactose und Gluten zählt die Menge pro Portion über alle Zutaten. Bei Histamin gilt: '}
               Ein Rezept bekommt immer die Stufe seiner schlechtesten Zutat. Eine einzige Zutat mit Stufe 3 macht also das
               ganze Gericht zu „meiden“. Rezepte ab Stufe 2 blendet die App bei den passenden Rezepten aus.
             </p>
           </Thema>
           <Thema titel="Die Warnmarken">
-            <Warnmarken marken={hannah ? ['F', 'S', 'M', 'G', 'K'] : ['H', 'L', 'A', 'B']} lang />
+            <Warnmarken marken={marken.length > 0 ? marken : ['H', 'L', 'A', 'B']} lang />
           </Thema>
           <Thema titel="Bei Histamin: Frische ist das Wichtigste">
             <ul className="list-disc space-y-1 pl-5">
@@ -150,7 +153,7 @@ export function KnowledgeTab() {
               FODMAP sind bestimmte Zucker und Ballaststoffe, die bei Reizdarm Blähungen und Bauchschmerzen auslösen können.
               Die Ampel zeigt grün (meist gut verträglich), gelb (in größeren Mengen kritisch) und rot (eher meiden).
             </p>
-            <p>FODMAP ist ein Zusatz: Im Modus Noah im Profil einschalten, dann blendet die App Rezepte mit roter Ampel aus.</p>
+            <p>Im Profil einschalten, allein oder zusammen mit allem anderen, dann blendet die App Rezepte mit roter Ampel aus.</p>
           </Thema>
           <Thema titel="Wie die App von dir lernt">
             <p>

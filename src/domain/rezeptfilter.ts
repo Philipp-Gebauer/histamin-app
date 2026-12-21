@@ -1,6 +1,6 @@
 import { naehrwerteProPortion, type ZutatNaehrwerte } from './naehrwerte';
 import { bewerteRezeptZutaten } from './rating';
-import type { Ausnahmen, Modus, Rezept, Zutat } from './types';
+import type { Ausnahmen, Kriterien, Rezept, Zutat } from './types';
 
 /** Was die Filter über ein Rezept wissen müssen. Optionale Zutaten zählen nicht. */
 export interface RezeptInfo {
@@ -19,11 +19,11 @@ export function rezeptInfo(
   naehrwerte: Record<string, ZutatNaehrwerte>,
   ausnahmen: Ausnahmen,
   gekocht = false,
-  modus: Modus = 'noah',
+  kriterien?: Kriterien,
 ): RezeptInfo {
   const pflicht = rezept.zutaten.flatMap((z) => (z.optional ? [] : (zutatById.get(z.id) ?? [])));
   const { kcal, eiweiss } = naehrwerteProPortion(rezept, naehrwerte);
-  return { rezept, pflicht, stufe: bewerteRezeptZutaten(rezept, zutatById, ausnahmen, modus).stufe, kcal, eiweiss, gekocht };
+  return { rezept, pflicht, stufe: bewerteRezeptZutaten(rezept, zutatById, ausnahmen, kriterien).stufe, kcal, eiweiss, gekocht };
 }
 
 const FLEISCH_FISCH = new Set(['Fleisch', 'Fisch & Meeresfrüchte']);

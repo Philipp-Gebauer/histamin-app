@@ -17,19 +17,19 @@ const neu: Stand = {
 
 describe('wasIstNeu', () => {
   it('zählt neue Rezepte und nennt die Punkte aller übersprungenen Versionen', () => {
-    expect(wasIstNeu(alsBekannt(alt), neu, 'noah')).toEqual(['2 neue Rezepte', 'drei', 'zwei']);
+    expect(wasIstNeu(alsBekannt(alt), neu, { nina: false, fructose: false })).toEqual(['2 neue Rezepte', 'drei', 'zwei']);
   });
   it('erwähnt Nina-Rezepte nur im Nina-Modus', () => {
-    expect(wasIstNeu(alsBekannt(alt), neu, 'nina')).toContain('1 neues Rezept im Nina-Modus');
+    expect(wasIstNeu(alsBekannt(alt), neu, { nina: true, fructose: false })).toContain('1 neues Rezept im Nina-Modus');
   });
   it('zählt ein umgebautes Nina-Rezept nur für die als neu, die es noch nicht sehen konnten', () => {
     const vorher = { nr: 3, rezepte: ['a'], ninaRezepte: ['b'] };
     const nachher = { ...neu, rezepte: ['a', 'b'], ninaRezepte: [] };
-    expect(wasIstNeu(vorher, nachher, 'nina')).toEqual([]);
-    expect(wasIstNeu(vorher, nachher, 'noah')).toEqual(['1 neues Rezept']);
+    expect(wasIstNeu(vorher, nachher, { nina: true, fructose: false })).toEqual([]);
+    expect(wasIstNeu(vorher, nachher, { nina: false, fructose: false })).toEqual(['1 neues Rezept']);
   });
   it('meldet beim gleichen Stand nichts', () => {
-    expect(wasIstNeu(alsBekannt(neu), neu, 'nina')).toEqual([]);
+    expect(wasIstNeu(alsBekannt(neu), neu, { nina: true, fructose: false })).toEqual([]);
   });
 });
 

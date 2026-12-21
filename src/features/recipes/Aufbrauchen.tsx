@@ -57,7 +57,7 @@ export function Aufbrauchen({ start }: { start?: string }) {
                           {a.status === 'kochbar' ? 'jetzt kochbar' : `es fehlt: ${a.fehlend.map(zutatName).join(', ')}`} · {a.rezept.minuten} Min
                         </span>
                       </span>
-                      <StufenBadge stufe={bewerteRezept(a.rezept, daten.ausnahmen, daten.modus).stufe} klein />
+                      <StufenBadge stufe={bewerteRezept(a.rezept, daten.ausnahmen, daten.kriterien).stufe} klein />
                     </div>
                   </Karte>
                 </li>

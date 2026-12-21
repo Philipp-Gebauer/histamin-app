@@ -1,22 +1,45 @@
-import { MODI } from '../domain/modus';
-import type { Modus } from '../domain/types';
+import { KRITERIEN, MODI, NUR_HISTAMIN, schalteUm, waehleModus } from '../domain/modus';
+import type { Kriterien, Modus } from '../domain/types';
+import { Chip } from './ui';
 
-/** Noah, Hannah oder Nina: worauf die App achtet. */
-export function ModusWahl({ wert, onWahl }: { wert?: Modus; onWahl: (m: Modus) => void }) {
+interface Props {
+  /** Fehlt beim ersten Start, bis etwas gewählt ist. */
+  wahl?: { modus: Modus; kriterien: Kriterien; eigene?: Partial<Kriterien> };
+  onWahl: (w: ReturnType<typeof waehleModus>) => void;
+}
+
+/** Presets Noah, Hannah, Nina oder eine eigene Auswahl; darunter jeder Teil als einzelner Schalter. */
+export function ModusWahl({ wahl, onWahl }: Props) {
+  const k = wahl?.kriterien;
   return (
-    <div role="radiogroup" aria-label="Ernährungsmodus" className="space-y-2">
-      {MODI.map((m) => (
-        <label
-          key={m.id}
-          className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${wert === m.id ? 'border-teal-700 bg-teal-50' : 'border-stone-200 bg-flaeche'}`}
-        >
-          <input type="radio" name="modus" checked={wert === m.id} onChange={() => onWahl(m.id)} className="mt-0.5 h-5 w-5 shrink-0 accent-teal-700" />
-          <span>
-            <span className="font-medium">{m.name}</span> <span className="text-sm text-stone-600">· {m.kurz}</span>
-            <span className="block text-xs text-stone-500">{m.text}</span>
-          </span>
-        </label>
-      ))}
+    <div className="space-y-2">
+      <div role="group" aria-label="Auswahl" className="flex flex-wrap gap-2">
+        {MODI.map((m) => (
+          <Chip key={m.id} aktiv={wahl?.modus === m.id} onClick={() => onWahl(waehleModus(m.id, k ?? NUR_HISTAMIN, wahl?.eigene))}>
+            {m.name}
+          </Chip>
+        ))}
+      </div>
+      <p className="text-sm text-stone-600">
+        {MODI.find((m) => m.id === wahl?.modus)?.text ??
+          'Noah: Histamin und FODMAP. Hannah: Fructose, Lactose, Gluten. Nina: keine Einschränkungen. Oder stell dir unter „Eigene“ selbst etwas zusammen.'}
+      </p>
+      {k && (
+        <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
+          {KRITERIEN.map((x) => (
+            <li key={x.id}>
+              <label className="flex cursor-pointer items-center justify-between gap-3 px-3 py-2.5">
+                <span>
+                  <span className="font-medium">{x.name}</span>
+                  <span className="block text-xs text-stone-500">{x.text}</span>
+                </span>
+                <input type="checkbox" checked={k[x.id]} onChange={() => onWahl(schalteUm(x.id, k))} className="h-6 w-6 shrink-0 accent-teal-700" />
+              </label>
+            </li>
+          ))}
+        </ul>
+      )}
+      {k && wahl.modus !== 'eigen' && <p className="text-xs text-stone-500">Änderst du einen Schalter, wird daraus deine eigene Auswahl.</p>}
     </div>
   );
 }

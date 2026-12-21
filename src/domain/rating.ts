@@ -1,27 +1,35 @@
 import { hannahQuellen, hannahSicherheit, lastMarken, lastStufe, rezeptLast, zutatLast } from './hannah';
-import type { Ampel, Ausnahmen, HistaminStufe, Modus, Rezept, Sicherheit, Warnmarke, Zutat } from './types';
+import { NUR_HISTAMIN, zaehltMengen, zeigtHistamin } from './modus';
+import type { Ampel, Ausnahmen, HistaminStufe, Kriterien, Rezept, Sicherheit, Warnmarke, Zutat } from './types';
 
 const WARNMARKEN_REIHENFOLGE: Warnmarke[] = ['H', 'L', 'A', 'B', 'F', 'S', 'M', 'G', 'K'];
 const AMPEL_RANG: Record<Ampel, number> = { gruen: 0, gelb: 1, rot: 2 };
 const FRISCHE_KATEGORIEN = new Set(['Fleisch', 'Fisch & Meeresfrüchte']);
 
+const AMPEL_STUFE: Record<Ampel, HistaminStufe> = { gruen: 0, gelb: 1, rot: 2 };
+/** Achtet die App nur auf FODMAP, folgt die Stufe der Ampel. */
+const nurFodmap = (k: Kriterien) => k.fodmap && !k.histamin && !zaehltMengen(k);
+const hoechste = (...s: HistaminStufe[]) => Math.max(0, ...s) as HistaminStufe;
+
 /**
  * Stufe einer einzelnen Zutat, persönliche Ausnahmen berücksichtigt (Regel 4).
- * Im Modus Hannah für die angegebene Menge, sonst für eine übliche Portion.
+ * Bei Fructose, Lactose und Gluten für die angegebene Menge, sonst für eine übliche Portion.
  */
-export function zutatStufe(zutat: Zutat, ausnahmen: Ausnahmen = {}, modus: Modus = 'noah', mengeG?: number): HistaminStufe {
+export function zutatStufe(zutat: Zutat, ausnahmen: Ausnahmen = {}, k: Kriterien = NUR_HISTAMIN, mengeG?: number): HistaminStufe {
   const ausnahme = ausnahmen[zutat.id];
   if (ausnahme === 'vertraegt') return 0;
   if (ausnahme === 'vertraegt_nicht') return 3;
-  return standardStufe(zutat, modus, mengeG);
+  return standardStufe(zutat, k, mengeG);
 }
 
-export function standardStufe(zutat: Zutat, modus: Modus, mengeG?: number): HistaminStufe {
-  return modus === 'hannah' ? lastStufe(zutatLast(zutat, mengeG)) : zutat.histamin;
+/** Die schlechteste Stufe aus allem, was eingeschaltet ist. */
+export function standardStufe(zutat: Zutat, k: Kriterien, mengeG?: number): HistaminStufe {
+  if (nurFodmap(k)) return AMPEL_STUFE[zutatAmpel(zutat, mengeG)];
+  return hoechste(zeigtHistamin(k) ? zutat.histamin : 0, zaehltMengen(k) ? lastStufe(zutatLast(zutat, mengeG), k) : 0);
 }
 
-export function markenVon(zutat: Zutat, modus: Modus = 'noah'): Warnmarke[] {
-  return modus === 'hannah' ? lastMarken(zutatLast(zutat)) : zutat.warnmarken;
+export function markenVon(zutat: Zutat, k: Kriterien = NUR_HISTAMIN): Warnmarke[] {
+  return [...(zeigtHistamin(k) ? zutat.warnmarken : []), ...(zaehltMengen(k) ? lastMarken(zutatLast(zutat), k) : [])];
 }
 
 export interface Bewertung {
@@ -37,38 +45,45 @@ export interface Bewertung {
  * Regel 2: Warnmarken werden vereinigt.
  * Regel 6: Sicherheit = 'uneinheitlich', sobald eine Zutat unsicher ist; Quellen vereinigt.
  */
-export function bewerteZutaten(zutaten: Zutat[], ausnahmen: Ausnahmen = {}, modus: Modus = 'noah'): Bewertung {
-  let stufe: HistaminStufe = 0;
-  const marken = new Set<Warnmarke>();
-  const quellen = new Set<string>();
-  let sicherheit: Sicherheit = 'gut_belegt';
-
-  for (const z of zutaten) {
-    const s = zutatStufe(z, ausnahmen, modus);
-    if (s > stufe) stufe = s;
-    markenVon(z, modus).forEach((m) => marken.add(m));
-    z.quellen.forEach((q) => quellen.add(q));
-    if (z.sicherheit === 'uneinheitlich') sicherheit = 'uneinheitlich';
-  }
-
-  const warnmarken = WARNMARKEN_REIHENFOLGE.filter((m) => marken.has(m));
-  if (modus === 'hannah') return { stufe, warnmarken, sicherheit: hannahSicherheit(zutaten), quellen: hannahQuellen(warnmarken) };
-  return { stufe, warnmarken, sicherheit, quellen: [...quellen] };
+export function bewerteZutaten(zutaten: Zutat[], ausnahmen: Ausnahmen = {}, k: Kriterien = NUR_HISTAMIN): Bewertung {
+  return zusammen(zutaten, hoechste(...zutaten.map((z) => zutatStufe(z, ausnahmen, k))), new Set(zutaten.flatMap((z) => markenVon(z, k))), k);
 }
 
-/** Bewertung eines Rezepts aus den Pflichtzutaten. Im Modus Hannah zählt die Summe einer Portion statt der schlechtesten Zutat. */
+/** Sicherheit und Quellen passend zu dem, was eingeschaltet ist. */
+function zusammen(zutaten: Zutat[], stufe: HistaminStufe, marken: Set<Warnmarke>, k: Kriterien): Bewertung {
+  const warnmarken = WARNMARKEN_REIHENFOLGE.filter((m) => marken.has(m));
+  const mengen = zaehltMengen(k);
+  // Die Quellen an den Zutaten gelten für Histamin und FODMAP
+  const ausZutaten = zeigtHistamin(k) || k.fodmap;
+  const unsicher = (ausZutaten && zutaten.some((z) => z.sicherheit === 'uneinheitlich')) || (mengen && hannahSicherheit(zutaten) === 'uneinheitlich');
+  return {
+    stufe,
+    warnmarken,
+    sicherheit: unsicher ? 'uneinheitlich' : 'gut_belegt',
+    quellen: [...new Set([...(ausZutaten ? zutaten.flatMap((z) => z.quellen) : []), ...(mengen ? hannahQuellen(warnmarken) : [])])],
+  };
+}
+
+/** Bewertung eines Rezepts aus den Pflichtzutaten. Bei Fructose, Lactose und Gluten zählt die Summe einer Portion statt der schlechtesten Zutat. */
 export function bewerteRezeptZutaten(
   rezept: Pick<Rezept, 'zutaten' | 'portionen'>,
   zutatById: Map<string, Zutat>,
   ausnahmen: Ausnahmen = {},
-  modus: Modus = 'noah',
+  k: Kriterien = NUR_HISTAMIN,
 ): Bewertung {
-  const zutaten = rezept.zutaten.flatMap((z) => (z.optional ? [] : (zutatById.get(z.id) ?? [])));
-  if (modus !== 'hannah') return bewerteZutaten(zutaten, ausnahmen, modus);
+  const posten = rezept.zutaten.flatMap((z) => {
+    const zutat = zutatById.get(z.id);
+    return zutat && !z.optional ? [{ zutat, mengeG: z.mengeG / rezept.portionen }] : [];
+  });
+  const zutaten = posten.map((p) => p.zutat);
+  if (!zaehltMengen(k)) {
+    return { ...bewerteZutaten(zutaten, ausnahmen, k), stufe: hoechste(...posten.map((p) => zutatStufe(p.zutat, ausnahmen, k, p.mengeG))) };
+  }
   const last = rezeptLast(rezept, zutatById, ausnahmen);
-  const warnmarken = lastMarken(last);
-  const unvertraeglich = zutaten.some((z) => ausnahmen[z.id] === 'vertraegt_nicht');
-  return { stufe: unvertraeglich ? 3 : lastStufe(last), warnmarken, sicherheit: hannahSicherheit(zutaten), quellen: hannahQuellen(warnmarken) };
+  // Ohne Histamin zählt eine einzelne Zutat nur, wenn die Person sie nachweislich nicht verträgt
+  const einzeln = zutaten.map((z): HistaminStufe => (k.histamin ? zutatStufe(z, ausnahmen) : ausnahmen[z.id] === 'vertraegt_nicht' ? 3 : 0));
+  const marken = new Set([...(k.histamin ? zutaten.flatMap((z) => z.warnmarken) : []), ...lastMarken(last, k)]);
+  return zusammen(zutaten, hoechste(lastStufe(last, k), ...einzeln), marken, k);
 }
 
 /** Ampel einer Zutat bei einer bestimmten Menge (Gramm-Grenzen, falls gepflegt). */

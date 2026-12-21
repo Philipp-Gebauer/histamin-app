@@ -9,9 +9,10 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 
 ## Grundsatzentscheidungen
 
-- Drei Modi (`src/domain/modus.ts`, Wahl beim ersten Start und im Profil): **Noah** = Histamin, dazu FODMAP (einzeln abschaltbar);
-  **Hannah** = Fructose/Sorbit, Lactose, glutenarm (`src/domain/hannah.ts`); **Nina** = ohne Einschränkungen.
-- Bei Noah ist das Hauptkriterium **Histamin** (Stufen 0–3), **FODMAP** ist Zusatz.
+- Fünf einzeln schaltbare Kriterien (`src/domain/modus.ts`, Wahl beim ersten Start und im Profil): **Histamin**, **FODMAP**,
+  **Fructose/Sorbit**, **Lactose**, **Gluten** (die letzten drei in `src/domain/hannah.ts`). **Noah** (Histamin + FODMAP), **Hannah** (Fructose, Lactose,
+  Gluten) und **Nina** (nichts) sind nur Presets, dazu „Eigene“. Logik fragt immer die `Kriterien` ab, nie den Preset-Namen; jede Kombination muss funktionieren.
+- Hauptkriterium der App ist **Histamin** (Stufen 0–3).
 - Daten: eigene, kuratierte Liste aus Fachliteratur. KEINE Daten aus der
   Monash-App oder der SIGHI-Liste kopieren (urheberrechtlich geschützt).
   Nur die Methodik (Stufen 0–3, Warnmarken) ist übernommen.
@@ -144,7 +145,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
   gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
 - Nina-Rezepte (`src/data/nina-rezepte.json`, nur im Nina-Modus sichtbar) sind von den Histamin-, Mild- und Erbsen-Regeln ausgenommen.
 - Histaminarme Rezepte aus Ninas Sammlung liegen in `recipes.json`: unverändert Verträgliches mit `histaminarm: true`, Umbauten als eigenes Rezept mit `varianteVon: <id des Originals>` (Links auf der Rezeptseite). In privaten Rezeptdateien macht `histaminarm: true` ein Rezept ohne Nina-Modus sichtbar.
-- Modus Hannah: Stufen aus der Menge pro Portion (Summe über alle Zutaten, Grenzen in `teilstufen`). `passeAn` tauscht Zutaten beim Anzeigen (gleiche Rezept-ID, nie speichern). Nur wo das nicht reicht: eigenes Rezept in `src/data/hannah-rezepte.json` mit `varianteVon`, muss Stufe ≤ 1 haben. Nicht für HFI und Zöliakie geeignet, Hinweise dazu stehen lassen.
+- Fructose, Lactose, Gluten: Stufen aus der Menge pro Portion (Summe über alle Zutaten, Grenzen in `teilstufen`). `passeAn` tauscht Zutaten beim Anzeigen (gleiche Rezept-ID, nie speichern). Nur wo das nicht reicht: eigenes Rezept in `src/data/hannah-rezepte.json` mit `varianteVon`, muss Stufe ≤ 1 haben. Nicht für HFI und Zöliakie geeignet, Hinweise dazu stehen lassen.
 - Rezepte aus gekauften Büchern nie ins Repo: Sie liegen in `*.local.json` (Format `Rezeptpaket`, `src/domain/rezeptpaket.ts`) und werden per „Daten importieren“ übernommen.
 - Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
 

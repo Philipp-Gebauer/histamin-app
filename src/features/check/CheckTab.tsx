@@ -10,7 +10,7 @@ import { ProduktCheck } from './ProduktCheck';
 type Modus = 'suche' | 'produkt' | 'restaurant';
 
 export function CheckTab() {
-  const { ausnahmen, modus: sicht } = useNutzerdaten();
+  const { ausnahmen, kriterien: sicht } = useNutzerdaten();
   const [modus, setModus] = useState<Modus>('suche');
   const [text, setText] = useState('');
   const treffer = suche.suche(text, 25);
@@ -108,7 +108,7 @@ export function CheckTab() {
 }
 
 function GerichteListe() {
-  const { ausnahmen, modus: sicht } = useNutzerdaten();
+  const { ausnahmen, kriterien: sicht } = useNutzerdaten();
   const [text, setText] = useState('');
   const sucht = text.trim().length >= 2;
   const treffer = sucht ? gerichteSuche(text) : [];

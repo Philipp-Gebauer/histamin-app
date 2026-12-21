@@ -22,8 +22,8 @@ import { gruppiereNachZiel, persoenlicheBewertung, type KaufEintrag } from '../d
 import type { PrivatesRezept } from '../domain/rezeptpaket';
 import type { VorratKontext } from '../domain/pantry';
 import { passeAn } from '../domain/hannah';
-import { modusVon } from '../domain/modus';
-import type { Ausnahmen, EigenesRezept, Feedback, Modus, Rezept } from '../domain/types';
+import { alleAus, wahlVon, zaehltMengen } from '../domain/modus';
+import type { Ausnahmen, EigenesRezept, Feedback, Kriterien, Modus, Rezept } from '../domain/types';
 
 interface Rohdaten {
   geladen: boolean;
@@ -41,7 +41,7 @@ interface Rohdaten {
   reste: Rest[];
   tiefkuehl: TiefkuehlEintrag[];
   plan: PlanEintrag[];
-  /** Aus privaten Rezeptdateien, sichtbar im Nina-Modus. */
+  /** Aus privaten Rezeptdateien, sichtbar, wenn „Histamin“ aus ist. */
   privateRezepte: PrivatesRezept[];
   gekocht: GekochtEintrag[];
 }
@@ -58,9 +58,11 @@ export type PackungMitFrische = Packung & { schluessel: string; frische: Frische
 export interface Nutzerdaten extends Rohdaten {
   /** Der Speicher ist trotz mehrerer Versuche nicht erreichbar. */
   speicherFehler: boolean;
-  /** Für wen die App rechnet; profil.fodmapAn und profil.ninaAn sind schon darauf abgestimmt. */
+  /** Gewähltes Preset oder „eigen“, nur für die Anzeige der Auswahl. */
   modus: Modus;
-  /** Sichtbare Rezepte: Noah nur histaminarme, Nina alle, Hannah alle und passend umgebaut. */
+  /** Worauf die App achtet; profil.fodmapAn und profil.ninaAn (nichts eingeschaltet) sind schon darauf abgestimmt. */
+  kriterien: Kriterien;
+  /** Sichtbare Rezepte: mit Histamin nur histaminarme, sonst alle; bei Fructose, Lactose und Gluten passend umgebaut. */
   alleRezepte: Rezept[];
   /** Alle Rezepte, auch gerade ausgeblendete – damit Plan, Tagebuch und Reste ihre Titel behalten. */
   rezeptById: Map<string, Rezept>;
@@ -190,12 +192,16 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
     const privat = roh.privateRezepte.filter((r) => !fest.has(r.id));
     const nina = [...NINA_REZEPTE, ...privat.filter((r) => r.nina)];
     const basis = [...REZEPTE, ...privat.filter((r) => !r.nina)];
-    const modus = modusVon(roh.profil);
-    const profil: Profil = { ...roh.profil, modus, ninaAn: modus === 'nina', fodmapAn: modus === 'noah' && roh.profil.fodmapAn };
-    // Hannah: gleiche Rezepte, gleiche IDs, nur mit getauschten Zutaten – Plan und Bewertungen bleiben beim Wechsel erhalten
-    const fuerModus = <R extends Rezept>(l: R[]) => (modus === 'hannah' ? l.map((r) => ({ ...passeAn(r, zutatById, roh.ausnahmen), nina: undefined })) : l);
-    const gesamt = fuerModus([...basis, ...nina, ...HANNAH_REZEPTE, ...roh.eigeneRezepte]);
-    const alleRezepte = modus === 'hannah' ? gesamt : [...basis, ...(modus === 'nina' ? nina : []), ...roh.eigeneRezepte];
+    const { modus, kriterien } = wahlVon(roh.profil);
+    const ohneAlles = alleAus(kriterien);
+    const profil: Profil = { ...roh.profil, ninaAn: ohneAlles, fodmapAn: kriterien.fodmap };
+    // Umgebaut: gleiche Rezepte, gleiche IDs, nur mit getauschten Zutaten – Plan und Bewertungen bleiben beim Wechsel erhalten
+    const umbauen = <R extends Rezept>(l: R[]) => (zaehltMengen(kriterien) ? l.map((r) => passeAn(r, zutatById, roh.ausnahmen, kriterien)) : l);
+    // Die Markierung „Nina“ (nicht histaminarm) hilft nur, wenn es um Histamin geht oder gar nichts eingeschaltet ist
+    const alleNina = umbauen(kriterien.histamin || ohneAlles ? nina : nina.map((r) => ({ ...r, nina: undefined })));
+    const [alleBasis, fructosearm, eigene] = [umbauen(basis), umbauen(HANNAH_REZEPTE), umbauen(roh.eigeneRezepte)];
+    const gesamt = [...alleBasis, ...alleNina, ...fructosearm, ...eigene];
+    const alleRezepte = [...alleBasis, ...(kriterien.histamin ? [] : alleNina), ...(kriterien.fructose ? fructosearm : []), ...eigene];
     const rezeptById = new Map(gesamt.map((r) => [r.id, r]));
     const feedbackNachZiel = gruppiereNachZiel(roh.feedback);
     const persoenlich = new Map<string, number>();
@@ -246,6 +252,7 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
       ...roh,
       profil,
       modus,
+      kriterien,
       ersterEintrag: zeiten.length > 0 ? Math.min(...zeiten) : undefined,
       speicherFehler,
       packungen,
@@ -262,7 +269,7 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
         grundvorrat: new Set(roh.profil.grundvorrat),
         ausnahmen: roh.ausnahmen,
         fodmapAn: profil.fodmapAn,
-        modus,
+        kriterien,
         abneigungen: new Set(roh.profil.abneigungen),
         mengen: roh.vorratMengen,
       },

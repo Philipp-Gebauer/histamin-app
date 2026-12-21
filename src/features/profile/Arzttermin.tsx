@@ -4,7 +4,7 @@ import { teileText } from '../../app/teilen';
 import { VERTRAEGLICHKEIT_TEXT, datumKurz } from '../../components/texte';
 import { Abschnitt, Chip, Knopf, Kopf, Leer } from '../../components/ui';
 import { gerichtById, zutatById } from '../../data';
-import { arztbericht, BERICHT_TEXT, berichtAlsText } from '../../domain/arztbericht';
+import { arztbericht, berichtAlsText, berichtTexte } from '../../domain/arztbericht';
 
 const ZEITRAEUME = [
   { text: '4 Wochen', tage: 28 },
@@ -23,9 +23,9 @@ export function Arzttermin() {
     zutatenVon: daten.zutatenVon,
     titelVon: (f) => (f.ziel === 'rezept' ? daten.rezeptById.get(f.zielId)?.titel : gerichtById.get(f.zielId)?.name) ?? 'Gericht',
     tage,
-    modus: daten.modus,
+    kriterien: daten.kriterien,
   });
-  const texte = BERICHT_TEXT[daten.modus];
+  const texte = berichtTexte(daten.kriterien);
   const leer = b.anzahl === 0 && b.vertraegtNicht.length === 0;
 
   return (
@@ -46,7 +46,7 @@ export function Arzttermin() {
           {!leer && (
             <div className="flex flex-wrap gap-2">
               <Knopf onClick={() => window.print()}>Drucken oder als PDF</Knopf>
-              <Knopf art="sekundaer" onClick={() => teileText(berichtAlsText(b, daten.modus))}>
+              <Knopf art="sekundaer" onClick={() => teileText(berichtAlsText(b, daten.kriterien))}>
                 Als Text teilen
               </Knopf>
             </div>

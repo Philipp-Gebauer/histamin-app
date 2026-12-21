@@ -1,7 +1,8 @@
 /** Zusammenfassung des Essens-Tagebuchs für den Arzttermin. Zählt nur, deutet nichts. */
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from './learning';
+import { NUR_HISTAMIN, zeigtHistamin } from './modus';
 import { markenVon, standardStufe } from './rating';
-import type { Ausnahmen, Feedback, Modus, Vertraeglichkeit, Zutat } from './types';
+import type { Ausnahmen, Feedback, Kriterien, Vertraeglichkeit, Zutat } from './types';
 
 export interface BerichtMahlzeit {
   datum: number;
@@ -32,12 +33,12 @@ export function arztbericht(k: {
   zutatById: Map<string, Zutat>;
   zutatenVon: (f: Feedback) => string[];
   titelVon: (f: Feedback) => string;
-  modus?: Modus;
+  kriterien?: Kriterien;
   /** Zeitraum in Tagen; undefined = alles. */
   tage?: number;
   jetzt?: number;
 }): Arztbericht {
-  const modus = k.modus ?? 'noah';
+  const kriterien = k.kriterien ?? NUR_HISTAMIN;
   const bis = k.jetzt ?? Date.now();
   const ab = k.tage === undefined ? -Infinity : bis - k.tage * 86400000;
   const liste = k.feedback.filter((f) => f.vertraeglichkeit && f.datum >= ab && f.datum <= bis).sort((a, b) => b.datum - a.datum);
@@ -67,7 +68,7 @@ export function arztbericht(k: {
           .zutatenVon(f)
           .filter((id) => {
             const z = k.zutatById.get(id);
-            return !!z && (standardStufe(z, modus) >= 1 || markenVon(z, modus).length > 0);
+            return !!z && (standardStufe(z, kriterien) >= 1 || markenVon(z, kriterien).length > 0);
           })
           .map(name),
       })),
@@ -75,36 +76,37 @@ export function arztbericht(k: {
     ausloeser: moeglicheAusloeser(stat, {}).map((e) => ({ name: name(e.zutatId), schlecht: e.schlecht, gesamt: e.gesamt })),
     vertraegt: mit('vertraegt'),
     vertraegtNicht: mit('vertraegt_nicht'),
-    gutVertragen: gutVertragen(stat, k.zutatById, {}, modus).map((e) => ({ name: name(e.zutatId), gut: e.gut })),
+    gutVertragen: gutVertragen(stat, k.zutatById, {}, kriterien).map((e) => ({ name: name(e.zutatId), gut: e.gut })),
   };
 }
 
-const HISTAMIN = {
-  titel: 'Essens-Tagebuch zur Histaminverträglichkeit',
-  trotzdem: 'Trotz Histamin gut vertragen',
-  darin: '„Darin“ nennt Zutaten, die Histamin enthalten oder den Abbau stören können.',
-};
-export const BERICHT_TEXT: Record<Modus, typeof HISTAMIN> = {
-  noah: HISTAMIN,
-  nina: HISTAMIN,
-  hannah: {
-    titel: 'Essens-Tagebuch zu Fructose, Lactose und Gluten',
-    trotzdem: 'Trotz Fructose, Lactose oder Gluten gut vertragen',
-    darin: '„Darin“ nennt Zutaten mit Fructose, Sorbit, Lactose, Gluten oder Fruktanen.',
-  },
-};
+export function berichtTexte(k: Kriterien): { titel: string; trotzdem: string; darin: string } {
+  const teile = [
+    ...(zeigtHistamin(k) ? ['Histamin'] : []),
+    ...(k.fodmap ? ['FODMAP'] : []),
+    ...(k.fructose ? ['Fructose'] : []),
+    ...(k.lactose ? ['Lactose'] : []),
+    ...(k.gluten ? ['Gluten'] : []),
+  ];
+  const liste = (wort: string) => (teile.length > 1 ? `${teile.slice(0, -1).join(', ')} ${wort} ${teile[teile.length - 1]}` : teile[0]);
+  return {
+    titel: `Essens-Tagebuch zu ${liste('und')}`,
+    trotzdem: `Trotz ${liste('oder')} gut vertragen`,
+    darin: `„Darin“ nennt Zutaten, die bei ${liste('oder')} eine Rolle spielen können.`,
+  };
+}
 
 const tag = (ms: number) => new Date(ms).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 /** Als Text zum Verschicken oder Einfügen. */
-export function berichtAlsText(b: Arztbericht, modus: Modus = 'noah'): string {
+export function berichtAlsText(b: Arztbericht, kriterien: Kriterien = NUR_HISTAMIN): string {
   const block = (titel: string, zeilen: string[]) => (zeilen.length > 0 ? `\n${titel}\n${zeilen.map((z) => `- ${z}`).join('\n')}\n` : '');
   return (
     `Essens-Tagebuch ${tag(b.von)} bis ${tag(b.bis)}\n` +
     `${b.anzahl} bewertete Mahlzeiten: ${b.gut} gut vertragen, ${b.mittel} mit leichten Beschwerden, ${b.schlecht} mit Beschwerden\n` +
     block('Nach eigener Angabe unverträglich', b.vertraegtNicht) +
     block('Auffällig oft bei Beschwerden dabei', b.ausloeser.map((a) => `${a.name}: ${a.schlecht} von ${a.gesamt} Mahlzeiten`)) +
-    block(BERICHT_TEXT[modus].trotzdem, b.gutVertragen.map((g) => `${g.name}: ${g.gut}-mal`)) +
+    block(berichtTexte(kriterien).trotzdem, b.gutVertragen.map((g) => `${g.name}: ${g.gut}-mal`)) +
     block(
       'Mahlzeiten mit Beschwerden',
       b.beschwerden.map(

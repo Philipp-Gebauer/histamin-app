@@ -9,7 +9,7 @@ import { karteAlsText, kartenTexte, restaurantkarte, type Sprache } from '../../
 
 /** Groß zum Vorzeigen, funktioniert ohne Internet. */
 export function Restaurantkarte() {
-  const { ausnahmen, profil, modus } = useNutzerdaten();
+  const { ausnahmen, profil, kriterien } = useNutzerdaten();
   const [sprache, setSprache] = useState<Sprache>('de');
   const [anpassen, setAnpassen] = useState(false);
   const ohne = profil.karteOhne ?? [];
@@ -21,9 +21,9 @@ export function Restaurantkarte() {
     abneigungen: new Set(profil.abneigungen),
     fodmapAn: profil.fodmapAn,
     ohne,
-    modus,
+    kriterien,
   });
-  const t = kartenTexte(sprache, modus);
+  const t = kartenTexte(sprache, kriterien);
   const umschalten = (id: string) => void speichereProfil({ karteOhne: ohne.includes(id) ? ohne.filter((x) => x !== id) : [...ohne, id] });
 
   return (
@@ -92,7 +92,7 @@ export function Restaurantkarte() {
           <p>{t.danke}</p>
         </article>
         <div className="nicht-drucken mt-3 flex flex-wrap gap-2">
-          <Knopf art="sekundaer" onClick={() => teileText(karteAlsText(k, sprache, modus))}>
+          <Knopf art="sekundaer" onClick={() => teileText(karteAlsText(k, sprache, kriterien))}>
             Als Text teilen
           </Knopf>
           <Knopf art="leise" onClick={() => window.print()}>
@@ -100,7 +100,7 @@ export function Restaurantkarte() {
           </Knopf>
         </div>
         <p className="nicht-drucken mt-2 text-xs text-stone-500">
-          {modus === 'nina' && k.ausserdem.length === 0 && 'Im Modus Nina ist die Karte leer, bis du etwas markierst. '}
+          {profil.ninaAn && k.ausserdem.length === 0 && 'Ohne Einschränkungen im Profil ist die Karte leer, bis du etwas markierst. '}
           Was du unter Check als „Vertrage ich“ oder „Vertrage ich nicht“ markierst, steht automatisch auf der Karte.
         </p>
       </Abschnitt>

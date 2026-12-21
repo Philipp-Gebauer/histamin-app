@@ -2,13 +2,16 @@
 export type HistaminStufe = 0 | 1 | 2 | 3;
 
 /** H histaminreich/verderblich · L Liberator · A andere biogene Amine · B DAO-Hemmer */
-/** Im Modus Hannah: F Fructose · S Sorbit/Mannit · M Milchzucker · G Gluten · K Fruktane/Galactane */
+/** Bei Fructose, Lactose und Gluten: F Fructose · S Sorbit/Mannit · M Milchzucker · G Gluten · K Fruktane/Galactane */
 export type Warnmarke = 'H' | 'L' | 'A' | 'B' | 'F' | 'S' | 'M' | 'G' | 'K';
 
-/** Für wen die App gerade rechnet: noah = Histamin (+ FODMAP), hannah = Fructose/Lactose/Gluten, nina = ohne Einschränkungen. */
-export type Modus = 'noah' | 'hannah' | 'nina';
+/** Gewähltes Preset oder eigene Auswahl. Gerechnet wird immer mit den Kriterien (modus.ts). */
+export type Modus = 'noah' | 'hannah' | 'nina' | 'eigen';
+export type Kriterium = 'histamin' | 'fodmap' | 'fructose' | 'lactose' | 'gluten';
+/** Was gerade eingeschaltet ist. */
+export type Kriterien = Record<Kriterium, boolean>;
 
-/** Werte je 100 g für den Modus Hannah (zuckerwerte.json, aus BLS 4.0). Fehlendes ist 0. */
+/** Werte je 100 g für Fructose, Lactose und Gluten (zuckerwerte.json, aus BLS 4.0). Fehlendes ist 0. */
 export interface Zuckerwerte {
   fru?: number;
   glu?: number;
@@ -67,15 +70,15 @@ export interface Rezept {
   zutaten: { id: string; mengeG: number; optional?: boolean }[];
   schritte: string[];
   tags: string[];
-  /** Nur im Nina-Modus sichtbar: nicht auf Histamin ausgerichtet. */
+  /** Nur sichtbar, wenn „Histamin“ aus ist: nicht auf Histamin ausgerichtet. */
   nina?: true;
   /** Aus Ninas Sammlung, aber histaminarm: für alle sichtbar, erscheint auch unter „Nur Nina“. */
   histaminarm?: true;
   /** ID des Rezepts, von dem dies eine histaminarme Variante ist. */
   varianteVon?: string;
-  /** Eigenes Rezept für den Modus Hannah, nur dort sichtbar. */
+  /** Eigenes fructosearmes Rezept, nur bei eingeschalteter Fructose sichtbar. */
   hannah?: true;
-  /** Im Modus Hannah getauschte Zutaten (wird berechnet, nie gespeichert). */
+  /** Automatisch getauschte Zutaten (wird berechnet, nie gespeichert). */
   angepasst?: { von: string; zu: string }[];
   /** Woher die Idee stammt, z. B. „ZEITmagazin“. */
   vorlage?: string;

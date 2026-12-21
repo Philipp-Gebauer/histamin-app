@@ -11,10 +11,9 @@ import { Starthinweise } from './components/Starthinweise';
 import { ModusWahl } from './components/ModusWahl';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
-import { modusWahl } from './domain/modus';
+import { waehleModus, wahlVon } from './domain/modus';
 import { motivFuer } from './domain/motiv';
 import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
-import type { Modus } from './domain/types';
 import { CheckTab } from './features/check/CheckTab';
 import { GerichtDetail } from './features/check/GerichtDetail';
 import { KategorieListe } from './features/check/KategorieListe';
@@ -89,8 +88,9 @@ function reiterFuer(route: string[]): Reiter {
 
 /** Einmal nach jedem Update: was diese Version Neues bringt. */
 function NeuInDieserVersion({ onZu }: { onZu: () => void }) {
-  const { modus } = useNutzerdaten();
-  const punkte = wasIstNeu(zuletztGesehen() ?? { ...alsBekannt(DIESER_STAND), nr: 0 }, DIESER_STAND, modus);
+  const { profil, kriterien } = useNutzerdaten();
+  const sicht = { nina: !!profil.ninaAn, fructose: kriterien.fructose };
+  const punkte = wasIstNeu(zuletztGesehen() ?? { ...alsBekannt(DIESER_STAND), nr: 0 }, DIESER_STAND, sicht);
   const leer = punkte.length === 0;
   useEffect(() => {
     if (!leer) return;
@@ -121,10 +121,11 @@ function NeuInDieserVersion({ onZu }: { onZu: () => void }) {
 }
 
 function UpdateHinweis() {
-  const { modus } = useNutzerdaten();
+  const { profil, kriterien } = useNutzerdaten();
+  const sicht = { nina: !!profil.ninaAn, fructose: kriterien.fructose };
   const update = useUpdate();
   if (!update) return null;
-  const punkte = update.stand ? wasIstNeu(alsBekannt(DIESER_STAND), update.stand, modus) : [];
+  const punkte = update.stand ? wasIstNeu(alsBekannt(DIESER_STAND), update.stand, sicht) : [];
   return (
     <button type="button" onClick={jetztAktualisieren} className="mx-3 mb-2 rounded-lg bg-teal-800 px-3 py-2 text-left text-sm text-white shadow-lg">
       <span className="font-medium">{punkte.length > 0 ? 'Update verfügbar:' : 'Neue Version verfügbar'}</span>
@@ -142,7 +143,7 @@ function UpdateHinweis() {
 }
 
 function Hinweis() {
-  const [modus, setModus] = useState<Modus>();
+  const [wahl, setWahl] = useState<ReturnType<typeof waehleModus>>();
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
       <div className="max-h-full w-full max-w-md space-y-3 overflow-y-auto rounded-2xl bg-flaeche p-5 shadow-xl">
@@ -159,15 +160,15 @@ function Hinweis() {
           Eine kurze Anleitung findest du jederzeit im Reiter <b>Wissen</b>.
         </p>
         <h3 className="pt-1 font-semibold">Worauf soll die App achten?</h3>
-        <ModusWahl wert={modus} onWahl={setModus} />
+        <ModusWahl wahl={wahl && wahlVon(wahl)} onWahl={setWahl} />
         <Knopf
-          disabled={!modus}
+          disabled={!wahl}
           onClick={() => {
             merkeStand(); // Neu installiert: nichts als „neu“ melden
-            if (modus) void speichereProfil({ hinweisGelesen: true, ...modusWahl(modus) });
+            if (wahl) void speichereProfil({ hinweisGelesen: true, ...wahl });
           }}
         >
-          {modus ? 'Los geht’s' : 'Bitte oben wählen'}
+          {wahl ? 'Los geht’s' : 'Bitte oben wählen'}
         </Knopf>
       </div>
     </div>

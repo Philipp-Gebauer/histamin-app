@@ -4,7 +4,7 @@ import hannahJson from '../src/data/hannah-rezepte.json';
 import zuckerJson from '../src/data/zuckerwerte.json';
 import { HANNAH_REZEPTE, NINA_REZEPTE, REZEPTE, zutatById, zutatenSuche } from '../src/data';
 import { anpassungsTipps, bestelltippsFuer, lastStufe, lastVon, passeAn, pruefeBegriff, rezeptLast, teilstufen, zutatLast } from '../src/domain/hannah';
-import { modusVon, modusWahl } from '../src/domain/modus';
+import { PRESETS } from '../src/domain/modus';
 import { bewerteRezeptZutaten, zutatStufe } from '../src/domain/rating';
 import { restaurantkarte } from '../src/domain/restaurantkarte';
 import { erkenneZutat } from '../src/domain/search';
@@ -39,10 +39,10 @@ describe('Last und Stufen', () => {
     for (const id of ['apfel', 'birne', 'milch', 'weissbrot', 'nudeln']) expect(stufe(id), id).toBe(3);
   });
   it('rechnet je Modus anders und achtet auf persönliche Ausnahmen', () => {
-    expect(zutatStufe(z('parmesan'), {}, 'hannah')).toBe(0);
-    expect(zutatStufe(z('parmesan'), {}, 'noah')).toBe(z('parmesan').histamin);
-    expect(zutatStufe(z('apfel'), { apfel: 'vertraegt' }, 'hannah')).toBe(0);
-    expect(zutatStufe(z('reis'), { reis: 'vertraegt_nicht' }, 'hannah')).toBe(3);
+    expect(zutatStufe(z('parmesan'), {}, PRESETS.hannah)).toBe(0);
+    expect(zutatStufe(z('parmesan'), {}, PRESETS.noah)).toBe(z('parmesan').histamin);
+    expect(zutatStufe(z('apfel'), { apfel: 'vertraegt' }, PRESETS.hannah)).toBe(0);
+    expect(zutatStufe(z('reis'), { reis: 'vertraegt_nicht' }, PRESETS.hannah)).toBe(3);
   });
 });
 
@@ -98,7 +98,7 @@ describe('Daten für Hannah', () => {
       expect(r.schritte.length, r.id).toBeGreaterThan(1);
       expect(r.zutaten.every((x) => zutatById.has(x.id) && x.mengeG > 0 && x.id !== 'erbsen'), r.id).toBe(true);
       const alles = { zutaten: r.zutaten.map((x) => ({ ...x, optional: false })), portionen: r.portionen };
-      expect(bewerteRezeptZutaten(alles, zutatById, {}, 'hannah').stufe, r.id).toBeLessThanOrEqual(1);
+      expect(bewerteRezeptZutaten(alles, zutatById, {}, PRESETS.hannah).stufe, r.id).toBeLessThanOrEqual(1);
       expect(passeAn(r, zutatById).angepasst, r.id).toBeUndefined();
     }
   });
@@ -121,20 +121,8 @@ describe('Produkte und Restaurant', () => {
     expect(bestelltippsFuer([], true)).toEqual([]);
   });
   it('zeigt auf der Karte Lactose statt Histamin', () => {
-    const k = restaurantkarte({ sprache: 'de', ausnahmen: {}, abneigungen: new Set(), fodmapAn: false, zutatById, englisch: {}, ohne: [], modus: 'hannah' });
+    const k = restaurantkarte({ sprache: 'de', ausnahmen: {}, abneigungen: new Set(), fodmapAn: false, zutatById, englisch: {}, ohne: [], kriterien: PRESETS.hannah });
     expect(JSON.stringify(k)).toContain('Weizen');
     expect(JSON.stringify(k)).not.toContain('Thunfisch');
-  });
-});
-
-describe('Modus', () => {
-  it('erkennt alte Einstellungen', () => {
-    expect(modusVon({})).toBe('noah');
-    expect(modusVon({ ninaAn: true })).toBe('nina');
-    expect(modusVon({ modus: 'hannah', ninaAn: true })).toBe('hannah');
-  });
-  it('schaltet FODMAP nur bei Noah ein', () => {
-    expect(modusWahl('noah')).toMatchObject({ fodmapAn: true, ninaAn: false });
-    expect(modusWahl('hannah')).not.toHaveProperty('fodmapAn');
   });
 });

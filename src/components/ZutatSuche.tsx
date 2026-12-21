@@ -14,7 +14,7 @@ interface Props {
 
 /** Suchfeld, das eine Zutat aus der Liste auswählt (Tippfehler und Synonyme erlaubt). */
 export function ZutatSuche({ onWahl, platzhalter = 'Zutat suchen …', ausnahmen = {}, ausblenden }: Props) {
-  const { modus } = useNutzerdaten();
+  const { kriterien } = useNutzerdaten();
   const [text, setText] = useState('');
   const treffer = zutatenSuche
     .suche(text, 12)
@@ -52,7 +52,7 @@ export function ZutatSuche({ onWahl, platzhalter = 'Zutat suchen …', ausnahmen
                   {z.name}
                   <span className="ml-2 text-xs text-stone-400">{z.kategorie}</span>
                 </span>
-                <StufenBadge stufe={zutatStufe(z, ausnahmen, modus)} klein />
+                <StufenBadge stufe={zutatStufe(z, ausnahmen, kriterien)} klein />
               </button>
             </li>
           ))}

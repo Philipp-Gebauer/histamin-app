@@ -1,10 +1,10 @@
 /**
- * Modus „Hannah“: Fructose, Sorbit, Lactose und Gluten statt Histamin.
+ * Fructose, Sorbit, Lactose und Gluten (Preset „Hannah“, jeder Teil einzeln schaltbar).
  * Anders als beim Histamin zählt die Menge: Aus den Werten je 100 g wird die Last einer Portion,
  * und bei Rezepten wird über alle Zutaten summiert. Die Grenzen sind eigene, vorsichtige Richtwerte
  * für Fructosemalabsorption – NICHT für die angeborene hereditäre Fructoseintoleranz.
  */
-import type { Ausnahmen, HistaminStufe, Rezept, Sicherheit, Warnmarke, Zutat } from './types';
+import type { Ausnahmen, HistaminStufe, Kriterien, Rezept, Sicherheit, Warnmarke, Zutat } from './types';
 
 /** Inhalt einer Mahlzeit in Gramm. */
 export interface Last {
@@ -51,7 +51,6 @@ export interface Teilstufen {
   fructose: HistaminStufe;
   lactose: HistaminStufe;
   gluten: HistaminStufe;
-  sonstiges: HistaminStufe;
 }
 
 export function teilstufen(l: Last): Teilstufen {
@@ -66,16 +65,28 @@ export function teilstufen(l: Last): Teilstufen {
     lactose: stufeBis(l.lactose, [0.5, 2, 5]),
     // Glutenarm: ein Löffel Mehl zum Binden ist noch drin, Brot, Nudeln und Teig nicht
     gluten: l.gluten < 0.5 ? 0 : l.gluten <= 5 ? 1 : 3,
-    // Begleitstoffe, die viele zusätzlich spüren: nur ein Hinweis, nie ein Ausschluss
-    sonstiges: l.fruktane >= 5 || l.mannit >= 0.5 ? 1 : 0,
   };
 }
 
-export function lastStufe(l: Last): HistaminStufe {
-  return Math.max(...Object.values(teilstufen(l))) as HistaminStufe;
+type Mengenkriterien = Pick<Kriterien, 'fructose' | 'lactose' | 'gluten'>;
+const ALLE: Mengenkriterien = { fructose: true, lactose: true, gluten: true };
+
+/** Welche Marke zu welchem Schalter gehört. Fruktane spüren viele bei Fructose, und oft stecken sie hinter „Gluten“. */
+function markeZaehlt(m: Warnmarke, k: Mengenkriterien): boolean {
+  if (m === 'F' || m === 'S') return k.fructose;
+  if (m === 'M') return k.lactose;
+  if (m === 'G') return k.gluten;
+  return m === 'K' && (k.fructose || k.gluten);
 }
 
-export function lastMarken(l: Last): Warnmarke[] {
+export function lastStufe(l: Last, k: Mengenkriterien = ALLE): HistaminStufe {
+  const t = teilstufen(l);
+  // Mannit und Fruktane sind nur ein Hinweis (Stufe 1), nie ein Ausschluss
+  const hinweis = (k.fructose && l.mannit >= 0.5) || ((k.fructose || k.gluten) && l.fruktane >= 5);
+  return Math.max(k.fructose ? t.fructose : 0, k.lactose ? t.lactose : 0, k.gluten ? t.gluten : 0, hinweis ? 1 : 0) as HistaminStufe;
+}
+
+export function lastMarken(l: Last, k: Mengenkriterien = ALLE): Warnmarke[] {
   const t = teilstufen(l);
   const marken: [Warnmarke, boolean][] = [
     ['F', l.fructose > 2 || l.ueberschuss > 0.3],
@@ -84,7 +95,7 @@ export function lastMarken(l: Last): Warnmarke[] {
     ['G', t.gluten > 0 || l.spuren],
     ['K', l.fruktane >= 5],
   ];
-  return marken.filter(([, an]) => an).map(([m]) => m);
+  return marken.filter(([m, an]) => an && markeZaehlt(m, k)).map(([m]) => m);
 }
 
 const QUELLEN_JE_MARKE: Partial<Record<Warnmarke, string[]>> = {
@@ -184,13 +195,13 @@ function tausche(zutaten: Zutaten, tabelle: Record<string, string>, ausnahmen: A
 }
 
 /** Tauscht Milchprodukte, Getreide und Süßes gegen Verträgliches. Was schon passt, bleibt unverändert. */
-export function passeAn<R extends Rezept>(rezept: R, zutatById: Map<string, Zutat>, ausnahmen: Ausnahmen = {}): R {
+export function passeAn<R extends Rezept>(rezept: R, zutatById: Map<string, Zutat>, ausnahmen: Ausnahmen = {}, k: Mengenkriterien = ALLE): R {
   let zutaten = rezept.zutaten;
   // Auch optionale Zutaten sollen passen, deshalb hier mitgezählt
   const stand = () => teilstufen(rezeptLast({ portionen: rezept.portionen, zutaten: zutaten.map((z) => ({ ...z, optional: false })) }, zutatById, ausnahmen));
-  if (stand().lactose >= 1) zutaten = tausche(zutaten, LAKTOSEFREI, ausnahmen);
-  if (stand().gluten >= 1) zutaten = tausche(zutaten, GLUTENFREI, ausnahmen);
-  for (const tabelle of SUESSE) if (stand().fructose >= 2) zutaten = tausche(zutaten, tabelle, ausnahmen);
+  if (k.lactose && stand().lactose >= 1) zutaten = tausche(zutaten, LAKTOSEFREI, ausnahmen);
+  if (k.gluten && stand().gluten >= 1) zutaten = tausche(zutaten, GLUTENFREI, ausnahmen);
+  for (const tabelle of SUESSE) if (k.fructose && stand().fructose >= 2) zutaten = tausche(zutaten, tabelle, ausnahmen);
   const alle = Object.assign({}, LAKTOSEFREI, GLUTENFREI, ...SUESSE) as Record<string, string>;
   const angepasst = rezept.zutaten.filter((z) => !zutaten.some((n) => n.id === z.id)).map((z) => ({ von: z.id, zu: alle[z.id] }));
   return angepasst.length > 0 ? { ...rezept, zutaten, angepasst } : rezept;
@@ -220,10 +231,10 @@ const STICHWORTE: { muster: RegExp; stufe: HistaminStufe; marke: Warnmarke }[] =
 ];
 
 /** Verstecktes auf Zutatenlisten, das keine eigene Zutat der App ist. */
-export function pruefeBegriff(begriff: string): { stufe: HistaminStufe; marken: Warnmarke[] } | undefined {
+export function pruefeBegriff(begriff: string, k: Mengenkriterien = ALLE): { stufe: HistaminStufe; marken: Warnmarke[] } | undefined {
   if (/glutenfrei|la[ck]tosefrei/i.test(begriff)) return undefined;
   const text = begriff.replace(/buchweizen/gi, '');
-  const treffer = STICHWORTE.filter((s) => s.muster.test(text));
+  const treffer = STICHWORTE.filter((s) => markeZaehlt(s.marke, k) && s.muster.test(text));
   if (treffer.length === 0) return undefined;
   return { stufe: Math.max(...treffer.map((t) => t.stufe)) as HistaminStufe, marken: treffer.map((t) => t.marke) };
 }

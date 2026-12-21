@@ -14,9 +14,9 @@ import zuckerwerteJson from './zuckerwerte.json';
 const ZUCKERWERTE = zuckerwerteJson as Record<string, Zuckerwerte>;
 export const ZUTATEN: Zutat[] = (foodsJson as Zutat[]).map((z) => ({ ...z, werte: ZUCKERWERTE[z.id] }));
 export const REZEPTE = recipesJson as Rezept[];
-/** Rezepte ohne Histamin-Fokus, nur im Nina-Modus sichtbar. */
+/** Rezepte ohne Histamin-Fokus, nur sichtbar, wenn „Histamin“ aus ist. */
 export const NINA_REZEPTE: Rezept[] = (ninaJson as Rezept[]).map((r) => ({ ...r, nina: true }));
-/** Eigens für den Modus Hannah umgebaute Rezepte, nur dort sichtbar. */
+/** Eigens fructosearm umgebaute Rezepte, nur bei eingeschalteter Fructose sichtbar. */
 export const HANNAH_REZEPTE: Rezept[] = (hannahJson as Rezept[]).map((r) => ({ ...r, hannah: true }));
 export const NAEHRWERTE: Record<string, ZutatNaehrwerte> = naehrwerteJson;
 export const GERICHTE = dishesJson as Gericht[];
