@@ -10,6 +10,8 @@ export interface PlanEintrag {
   datum: string;
   portionen: number;
   gekocht?: boolean;
+  /** Von der App vorgeschlagen und noch nicht übernommen. */
+  vorschlag?: true;
 }
 
 export function datumSchluessel(d: Date): string {

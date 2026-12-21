@@ -8,6 +8,10 @@ import {
   importiere,
   istExport,
   packungenHinzufuegen,
+  planHinzufuegen,
+  planVorschlagSpeichern,
+  planVorschlagUebernehmen,
+  planVorschlagVerwerfen,
   setzeMenge,
   speichereProfil,
   toggleFavorit,
@@ -112,5 +116,27 @@ describe('nachfrageBeantworten', () => {
     await nachfrageBeantworten({ gekochtId: id, rezeptId: 'c', am: 1 }, null);
     expect(await db.feedback.count()).toBe(0);
     expect((await db.gekocht.get(id))?.nachgefragt).toBe(true);
+  });
+});
+
+describe('Wochenvorschlag im Plan', () => {
+  it('verwerfen und tauschen lassen von Hand Geplantes und Gekochtes stehen', async () => {
+    await planHinzufuegen('hand', '2026-12-21', 2);
+    await planVorschlagSpeichern([
+      { rezeptId: 'v1', datum: '2026-12-22', portionen: 2, vorschlag: true },
+      { rezeptId: 'v2', datum: '2026-12-23', portionen: 2, vorschlag: true },
+    ]);
+    const v1 = (await db.plan.where('rezeptId').equals('v1').first())!;
+    await db.plan.update(v1.id!, { gekocht: true });
+    await planVorschlagVerwerfen();
+    expect((await db.plan.toArray()).map((p) => p.rezeptId)).toEqual(['hand', 'v1']);
+  });
+  it('übernehmen macht aus dem Vorschlag normale Einträge', async () => {
+    await planVorschlagSpeichern([{ rezeptId: 'v1', datum: '2026-12-22', portionen: 2, vorschlag: true }]);
+    await planVorschlagUebernehmen();
+    await planVorschlagVerwerfen();
+    const p = await db.plan.toArray();
+    expect(p).toHaveLength(1);
+    expect(p[0].vorschlag).toBeUndefined();
   });
 });

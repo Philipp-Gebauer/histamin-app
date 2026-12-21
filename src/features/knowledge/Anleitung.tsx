@@ -89,6 +89,11 @@ export function Anleitung() {
             Einkaufsliste.
           </li>
           <li>
+            <b>Woche vorschlagen:</b> Im Wochenplan füllt ein Tipp alle Tage ohne Mittag- oder Abendessen. Die App nimmt zuerst, was bald
+            abläuft, und achtet auf Abwechslung. Was du selbst geplant hast, bleibt unverändert. Mit ↻ tauschst du einen Tag, dann
+            „Übernehmen“ – oder „Verwerfen“, dann ist alles wie vorher.
+          </li>
+          <li>
             <b>⏳ Aufbrauchen:</b> Zutaten wählen, die weg müssen – die App zeigt Rezepte, die möglichst viele davon
             verbrauchen. Auch im Vorrat bei jeder Zutat über „Rezepte damit“.
           </li>

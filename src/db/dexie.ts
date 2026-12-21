@@ -28,6 +28,8 @@ export interface Profil {
   sicherungSpaeterBis?: number;
   /** Nicht nach der Verträglichkeit gekochter Rezepte fragen. */
   nachfrageAus?: boolean;
+  /** Personen für den Wochenvorschlag. */
+  planPersonen?: number;
 }
 
 /** Die Felder selbst beschreiben die Packung, die zuerst abläuft; ältere App-Stände kennen nur diese eine. */
@@ -285,6 +287,28 @@ export async function auftauen(id: number): Promise<void> {
 
 export async function planHinzufuegen(rezeptId: string, datum: string, portionen: number): Promise<void> {
   await db.plan.add({ rezeptId, datum, portionen });
+}
+
+export async function planVorschlagSpeichern(eintraege: PlanEintrag[]): Promise<void> {
+  await db.plan.bulkAdd(eintraege);
+}
+
+const offenerVorschlag = (p: PlanEintrag) => !!p.vorschlag && !p.gekocht;
+
+/** Entfernt nur Vorgeschlagenes; von Hand Geplantes und Gekochtes bleibt. */
+export async function planVorschlagVerwerfen(): Promise<void> {
+  await db.plan.filter(offenerVorschlag).delete();
+}
+
+export async function planVorschlagUebernehmen(): Promise<void> {
+  await db.plan.filter((p) => !!p.vorschlag).modify((p) => {
+    delete p.vorschlag;
+  });
+}
+
+/** Einen vorgeschlagenen Tag gegen ein anderes Rezept tauschen. */
+export async function planTauschen(id: number, rezeptId: string): Promise<void> {
+  await db.plan.update(id, { rezeptId });
 }
 
 /** Nach „Gekocht!“: merken (für Abwechslung bei den Vorschlägen) und den frühesten offenen Planeintrag bis heute abhaken. */
