@@ -252,6 +252,10 @@ function Tagebuch() {
 
   return (
     <Abschnitt titel="Essens-Tagebuch">
+      <Karte href={href('arzt')} className="mb-2 text-sm">
+        <span className="font-medium">Übersicht für den Arzttermin ›</span>
+        <span className="block text-xs text-stone-500">Beschwerden und Unverträgliches auf einer Seite, zum Drucken oder Teilen.</span>
+      </Karte>
       {daten.feedback.length === 0 ? (
         <Leer>Noch keine Bewertungen.</Leer>
       ) : (

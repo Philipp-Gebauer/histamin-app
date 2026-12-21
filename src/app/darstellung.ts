@@ -27,10 +27,12 @@ try {
   /* privater Modus oder unlesbarer Wert */
 }
 
+let druckt = false;
+
 function anwenden() {
-  const dunkel = aktuell.farbschema === 'dunkel' || (aktuell.farbschema === 'system' && systemDunkel.matches);
+  const dunkel = !druckt && (aktuell.farbschema === 'dunkel' || (aktuell.farbschema === 'system' && systemDunkel.matches));
   const html = document.documentElement;
-  html.dataset.design = aktuell.design;
+  html.dataset.design = druckt ? 'klassisch' : aktuell.design;
   html.dataset.dunkel = String(dunkel);
   html.dataset.reiter = reiter;
   if (motiv) html.dataset.motiv = motiv;
@@ -45,6 +47,13 @@ function anwenden() {
 }
 
 systemDunkel.addEventListener('change', anwenden);
+// Auf Papier immer hell und schlicht
+for (const [ereignis, wert] of [['beforeprint', true], ['afterprint', false]] as const) {
+  window.addEventListener(ereignis, () => {
+    druckt = wert;
+    anwenden();
+  });
+}
 
 /** Aktiver Reiter und, auf Rezeptseiten und im Kochmodus, das Motiv des Rezepts (für das Design „Fruit“). */
 export function setzeSeite(neu: Reiter, neuesMotiv?: string): void {

@@ -185,6 +185,10 @@ export function Anleitung() {
           beim nächsten Öffnen nach, ein Tipp genügt. „Nicht gegessen“ überspringt die Mahlzeit. Abschalten: Profil › „Nach dem
           Essen fragen“.
         </p>
+        <p>
+          <b>Für den Arzttermin:</b> Profil › Essens-Tagebuch › „Übersicht für den Arzttermin“ fasst Beschwerden, mögliche Auslöser und
+          Unverträgliches zusammen. Zeitraum wählen, dann drucken, als PDF sichern oder als Text teilen.
+        </p>
       </Punkt>
 
       <Punkt titel="7. Feedback, Wünsche, Daten">

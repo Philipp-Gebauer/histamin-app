@@ -690,3 +690,42 @@ body {
   content: '';
   pointer-events: none;
 }
+
+/* ---------- Drucken (Übersicht für den Arzttermin): nur der Inhalt, ohne Kopf, Menü und Hinweise ---------- */
+.nur-druck {
+  display: none;
+}
+@media print {
+  @page {
+    margin: 15mm;
+  }
+  html,
+  body,
+  #root,
+  #root > div,
+  #root main {
+    display: block !important;
+    height: auto !important;
+    max-width: none !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+  #root > div > :not(main),
+  .kopf,
+  .nicht-drucken {
+    display: none !important;
+  }
+  .nur-druck {
+    display: block;
+  }
+  article {
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  li {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+}

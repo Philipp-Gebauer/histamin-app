@@ -18,3 +18,21 @@ export async function teileListe(art: TeilArt, ids: string[]): Promise<void> {
     zeigeMeldung('Link kopiert – jetzt in eine Nachricht einfügen');
   }
 }
+
+/** Text über das Teilen-Menü, sonst in die Zwischenablage. */
+export async function teileText(text: string): Promise<void> {
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return; // abgebrochen
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    zeigeMeldung('Text kopiert');
+  } catch {
+    zeigeMeldung('Teilen ist auf diesem Gerät nicht möglich');
+  }
+}

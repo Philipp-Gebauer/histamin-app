@@ -19,6 +19,7 @@ import { ZutatDetail } from './features/check/ZutatDetail';
 import { KnowledgeTab } from './features/knowledge/KnowledgeTab';
 import { Geteilt } from './features/pantry/Geteilt';
 import { PantryTab } from './features/pantry/PantryTab';
+import { Arzttermin } from './features/profile/Arzttermin';
 import { ProfileTab } from './features/profile/ProfileTab';
 import { RecipeDetail } from './features/recipes/RecipeDetail';
 import { RecipeForm } from './features/recipes/RecipeForm';
@@ -52,6 +53,8 @@ function Seite({ route }: { route: string[] }) {
       return <Geteilt art={b} liste={c} />;
     case 'profil':
       return <ProfileTab />;
+    case 'arzt':
+      return <Arzttermin />;
     case 'wissen':
       return <KnowledgeTab />;
     default:
@@ -68,6 +71,7 @@ function reiterFuer(route: string[]): Reiter {
     case 'teilen':
       return 'vorrat';
     case 'profil':
+    case 'arzt':
       return 'profil';
     case 'wissen':
       return 'wissen';
