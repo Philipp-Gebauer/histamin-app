@@ -133,7 +133,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       </div>
       {filterOffen && <FilterAuswahl aktiv={filter} treffer={treffer} sortierung={sortierung} onSortierung={setSortierung} onAendern={setFilter} onZu={filterZu} />}
 
-      {treffer > 0 && <p className="nur-zeitlinie px-4 pt-2 text-xs text-stone-500">Linie = Kochzeit, ganze Breite ab 2 Stunden</p>}
+      {treffer > 0 && <p className="px-4 pt-2 text-xs text-stone-500">Linie = Kochzeit, volle Länge ab 2 Stunden</p>}
       {vorratLeer && (
         <Abschnitt>
           <Karte className="border-teal-200 bg-teal-50">

@@ -3,7 +3,7 @@ import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten, type BaldWeg as BaldWegEintrag } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { FRISCHE_FARBE, tagMonat } from '../../components/texte';
-import { Abschnitt, Knopf, Leer } from '../../components/ui';
+import { Abschnitt, FrischeLegende, Knopf, Leer, Zeitlinie } from '../../components/ui';
 import { zutatName } from '../../data';
 import { db, einfrieren, entfernePackung, resteEinfrieren } from '../../db/dexie';
 import { einfrierbar, frischeText } from '../../domain/frische';
@@ -31,6 +31,7 @@ function Eintrag({ b }: { b: BaldWegEintrag }) {
                 ? 'heute essen oder einfrieren'
                 : 'bis morgen essen oder einfrieren'}
           </p>
+          <Zeitlinie anteil={b.frische.tage / 14} art={b.frische.stufe} />
         </div>
         <div className="flex flex-wrap gap-2">
           <Knopf art="sekundaer" onClick={() => void db.reste.delete(id).then(() => zeigeMeldung('Reste ausgetragen'))}>
@@ -60,6 +61,7 @@ function Eintrag({ b }: { b: BaldWegEintrag }) {
           {frischeText(b.frische)}, bis {tagMonat(b.frische.bis)}
         </p>
         {b.weitere > 0 && <p className="text-xs text-stone-500">Dazu im Vorrat: {b.weitere === 1 ? 'eine Packung, die länger hält' : `${b.weitere} Packungen, die länger halten`}</p>}
+        <Zeitlinie anteil={b.frische.tage / 14} art={b.frische.stufe} />
       </div>
       {aendern && <PackungAendern id={id} p={p} onZu={() => setAendern(false)} />}
       <div className="flex flex-wrap gap-2">
@@ -99,12 +101,17 @@ export function BaldWeg() {
               Rezepte, die möglichst viel davon verbrauchen
             </a>
           )}
-          <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
+          <ul className="vorrat-liste divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {baldWeg.map((b) => (
               <Eintrag key={b.art === 'rest' ? `r${b.rest.id}` : b.zutatId + b.packung.schluessel} b={b} />
             ))}
           </ul>
         </>
+      )}
+      {baldWeg.length > 0 && (
+        <div className="mt-3">
+          <FrischeLegende />
+        </div>
       )}
       <p className="mt-3 text-xs text-stone-500">
         Die Haltbarkeit sind vorsichtige Richtwerte ab dem Eintragen. Steht auf der Packung ein anderes Datum, tippe auf

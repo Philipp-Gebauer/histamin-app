@@ -356,7 +356,7 @@ function Darstellung() {
       <p className="mt-2 text-xs text-stone-500">„Wie das Handy“ wechselt automatisch mit der Einstellung des Handys.</p>
       {design === 'zeitlinie' && (
         <p className="mt-1 text-xs text-stone-500">
-          Zeitlinie ist ein Versuch: Die Linie unter einem Rezept zeigt die Kochzeit, die unter dem Vorrat, wie lange er noch hält.
+          Farben aus der Küche: Kohlrabi als Grund, Heidelbeere für Schrift und Knöpfe. Am Ende jeder Linie sitzt eine Frucht.
         </p>
       )}
     </Abschnitt>

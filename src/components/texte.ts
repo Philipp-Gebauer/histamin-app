@@ -26,9 +26,9 @@ export function datumKurz(ms: number): string {
 
 export const FRISCHE_FARBE: Record<'ok' | 'bald' | 'heute' | 'abgelaufen', string> = {
   ok: 'text-stone-500',
-  bald: 'text-amber-800',
-  heute: 'text-red-700 font-medium',
-  abgelaufen: 'text-red-700 font-medium',
+  bald: 'frische-bald',
+  heute: 'frische-heute font-medium',
+  abgelaufen: 'frische-abgelaufen font-medium',
 };
 
 /** „24.12.“, bei mehr als einem halben Jahr Abstand mit Jahr */

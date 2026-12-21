@@ -27,7 +27,7 @@ export function BottomNav({ aktiv, einkaufOffen, baldWeg = 0 }: { aktiv: Reiter;
           </span>
           {r.label}
           {r.id === 'vorrat' && baldWeg > 0 && (
-            <span className="absolute right-3 top-1 rounded-full bg-amber-500 px-1.5 text-[10px] font-bold text-black" aria-label={`${baldWeg} bald verbrauchen`}>
+            <span className="absolute right-3 top-1 rounded-full bg-[var(--frische-bald)] px-1.5 text-[10px] font-bold text-black" aria-label={`${baldWeg} bald verbrauchen`}>
               {baldWeg}
             </span>
           )}

@@ -7,7 +7,7 @@ import { CodeScanner } from '../../components/CodeScanner';
 import { EinkaufScannen } from './EinkaufScannen';
 import { TeilenDialog } from '../../components/TeilenDialog';
 import { ZutatSuche } from '../../components/ZutatSuche';
-import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer } from '../../components/ui';
+import { Abschnitt, Chip, FrischeLegende, Karte, Knopf, Kopf, Leer } from '../../components/ui';
 import { KATEGORIEN, zutatById, zutatName } from '../../data';
 import { aufEinkaufsliste, db, einkaufAbschliessen, setzeEinkaufMenge, zumVorrat } from '../../db/dexie';
 import { nachGaengen } from '../../domain/gaenge';
@@ -51,7 +51,7 @@ export function PantryTab({ ansicht }: { ansicht: VorratAnsicht }) {
         {reiter.map((r) => (
           <a key={r.id} href={href(...r.ziel)} className="shrink-0">
             <Chip aktiv={ansicht === r.id}>
-              <span className={r.id === 'bald' && daten.baldWeg.length > 0 && ansicht !== 'bald' ? 'text-amber-800' : ''}>{r.text}</span>
+              <span className={r.id === 'bald' && daten.baldWeg.length > 0 && ansicht !== 'bald' ? 'frische-bald' : ''}>{r.text}</span>
             </Chip>
           </a>
         ))}
@@ -230,7 +230,7 @@ function Vorrat() {
           <Leer>Noch nichts eingetragen.</Leer>
         ) : (
           <div className="space-y-3">
-            <p className="nur-zeitlinie text-xs text-stone-500">Linie = so lange hält es noch, ganze Breite ab 2 Wochen</p>
+            <FrischeLegende />
             {KATEGORIEN.map((k) => {
               const ids = [...daten.vorrat].filter((id) => zutatById.get(id)?.kategorie === k);
               if (ids.length === 0) return null;

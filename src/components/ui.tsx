@@ -196,9 +196,32 @@ export function Chip({ children, aktiv, onClick }: { children: ReactNode; aktiv?
   );
 }
 
-/** Zeit als Linie, nur im Design „Zeitlinie“ sichtbar (sonst per CSS ausgeblendet). Die Zahl steht immer auch als Text daneben. */
+/** Zeit als Linie: Länge = Kochzeit oder Resthaltbarkeit (dann färbt `art`). Die Zahl steht immer auch als Text daneben. */
 export function Zeitlinie({ anteil, art = 'zeit' }: { anteil: number; art?: string }) {
   return <span className="zeitlinie" data-art={art} style={{ '--anteil': Math.min(1, Math.max(0.02, anteil)) } as CSSProperties} aria-hidden />;
+}
+
+/** Farberklärung der Haltbarkeitslinien. */
+export function FrischeLegende() {
+  const farben = [
+    ['ok', 'hält noch'],
+    ['bald', 'bald'],
+    ['heute', 'heute'],
+    ['abgelaufen', 'abgelaufen'],
+  ];
+  return (
+    <div className="text-xs text-stone-500">
+      <p>Linie = wie lange es noch hält, volle Länge ab 2 Wochen</p>
+      <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+        {farben.map(([art, text]) => (
+          <span key={art} className="inline-flex items-center gap-1">
+            <span className="frische-punkt" data-art={art} aria-hidden />
+            {text}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
 }
 
 export function Leer({ children }: { children: ReactNode }) {

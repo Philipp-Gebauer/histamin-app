@@ -42,8 +42,8 @@ export function Anleitung() {
             muss, lässt ihn aus. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
           </li>
           <li>
-            <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“ oder zum Ausprobieren „Zeitlinie“ (die Linie zeigt Kochzeit
-            bzw. Haltbarkeit), hell, dunkel oder wie das Handy.
+            <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“ oder zum Ausprobieren „Zeitlinie“ (Farben von Obst und
+            Gemüse), hell, dunkel oder wie das Handy.
           </li>
         </ul>
       </Punkt>
@@ -120,6 +120,11 @@ export function Anleitung() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             <b>Vorrat:</b> Zutaten über die Suche hinzufügen. Unter jeder Zutat steht, wie lange sie noch hält.
+          </li>
+          <li>
+            <b>Linie unter der Zutat:</b> Je kürzer, desto weniger Zeit bleibt. Die Farbe ändert sich von allein: Grün = hält noch,
+            Apricot = bald verbrauchen, Himbeerrot = heute, dunkles Beerenrot = abgelaufen. Die Histaminstufe (Zahl 0–3) hat eigene
+            Farben und ändert sich durch Lagern nicht. Bei Rezepten zeigt die Linie die Kochzeit.
           </li>
           <li>
             <b>+</b> heißt immer „neu gekauft“: Menge und Datum eingeben, die neue Packung kommt dazu. So behalten z. B. 5 alte

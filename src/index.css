@@ -111,125 +111,188 @@ body {
   border-color: var(--color-stone-200);
 }
 
-/* ---------- Design „Zeitlinie“ (data-design="zeitlinie") ----------
-   Histamin entsteht mit der Zeit, darum trägt die Zeit das Design: Die Linie unter einem Rezept ist so lang wie die
-   Kochzeit, die Linie unter einem Vorrat so lang, wie er noch hält. Farben von Verträglichem (Kohlrabi, Heidelbeere,
-   Mais, Karotte); Tomatenrot steht nur für „meiden“ und „abgelaufen“. */
-.zeitlinie,
-.nur-zeitlinie {
-  display: none;
+/* ---------- Zeitlinie: in allen Designs ----------
+   Histamin entsteht mit der Zeit. Die Länge der Linie zeigt die Kochzeit (Rezepte, neutrale Farbe) bzw. wie lange ein
+   Vorrat noch hält. Die Haltbarkeit hat eigene, zum Rosa verschobene Töne (Basilikum, Aprikose, Himbeere, Brombeere),
+   damit sie sich von Gelb/Orange/Rot der Histaminstufen absetzt. */
+:root {
+  --zeit: var(--color-stone-400);
+  --frische-ok: #4c9a6a;
+  --frische-bald: #ec8a66;
+  --frische-heute: #d13a66;
+  --frische-abgelaufen: #8e2450;
+  --frische-bald-text: #a1431f;
+  --frische-heute-text: #b8234f;
+  --frische-abgelaufen-text: #8e2450;
 }
+:root[data-dunkel='true'] {
+  --frische-ok: #74c294;
+  --frische-bald: #f7a884;
+  --frische-heute: #ff7a9d;
+  --frische-abgelaufen: #cf6aa0;
+  --frische-bald-text: #f9b799;
+  --frische-heute-text: #ff93b0;
+  --frische-abgelaufen-text: #e08ab6;
+}
+.zeitlinie {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin-top: 0.5rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--zeit) 24%, transparent);
+}
+.zeitlinie::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% * var(--anteil));
+  border-radius: inherit;
+  background: var(--zeit);
+  content: '';
+}
+.vorrat-zeile .zeitlinie {
+  margin: 0 0.5rem 0.5rem 0;
+}
+[data-art='ok'] {
+  --zeit: var(--frische-ok);
+}
+[data-art='bald'] {
+  --zeit: var(--frische-bald);
+}
+[data-art='heute'] {
+  --zeit: var(--frische-heute);
+}
+[data-art='abgelaufen'] {
+  --zeit: var(--frische-abgelaufen);
+}
+/* Kaum oder keine Zeit mehr: Die Bahn selbst ist kräftig getönt, sonst bliebe nur ein winziger Strich */
+.zeitlinie:is([data-art='heute'], [data-art='abgelaufen']) {
+  background: color-mix(in srgb, var(--zeit) 45%, transparent);
+}
+.frische-bald {
+  color: var(--frische-bald-text);
+}
+.frische-heute {
+  color: var(--frische-heute-text);
+}
+.frische-abgelaufen {
+  color: var(--frische-abgelaufen-text);
+}
+.frische-punkt {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 99px;
+  background: var(--zeit);
+}
+
+/* ---------- Design „Zeitlinie“ (data-design="zeitlinie") ----------
+   Hell wie aufgeschnittener Kohlrabi, Schrift und Knöpfe in Heidelbeere, runde Formen. Am Ende jeder Linie sitzt eine
+   Frucht: Je weniger Zeit bleibt, desto näher rückt sie an den Anfang. */
 :root[data-design='zeitlinie'] {
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.25rem;
-  --radius-2xl: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.125rem;
+  --radius-2xl: 1.5rem;
   --stufe-1: #f6d84a;
   --stufe-2: #f08a24;
   --stufe-3: #c4261d;
-  --linie: var(--color-stone-900);
-  --schrift-gross: 'Avenir Next Condensed', 'sans-serif-condensed', 'Bahnschrift SemiCondensed', 'Arial Narrow', system-ui, sans-serif;
-  --color-amber-500: #f08a24;
+  --schrift-gross: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', system-ui, sans-serif;
 }
 :root[data-design='zeitlinie']:not([data-dunkel='true']) {
-  --color-flaeche: #eef6e1;
-  --color-stone-50: #d9e9c4;
-  --color-stone-100: #cbdeb3;
-  --color-stone-200: #b4ca9b;
-  --color-stone-300: #8ea382;
-  --color-stone-400: #615d8c;
-  --color-stone-500: #4b477c;
-  --color-stone-600: #3d3970;
-  --color-stone-700: #312d63;
-  --color-stone-800: #262255;
-  --color-stone-900: #1e1a4b;
-  --color-teal-50: #d5d6ec;
-  --color-teal-200: #a9a5d6;
-  --color-teal-700: #3a2e9c;
-  --color-teal-800: #2c2280;
-  --color-amber-50: #fbe6b6;
-  --color-amber-800: #7a3b00;
-  --color-red-600: #a81c14;
-  --color-red-700: #a81c14;
+  --zeit: #7468c9;
+  --color-flaeche: #ffffff;
+  --color-stone-50: #f3f8ea;
+  --color-stone-100: #e8f1db;
+  --color-stone-200: #d8e6c7;
+  --color-stone-300: #b8caa8;
+  --color-stone-400: #77739c;
+  --color-stone-500: #5a5685;
+  --color-stone-600: #484374;
+  --color-stone-700: #3a3566;
+  --color-stone-800: #312c5c;
+  --color-stone-900: #2a2554;
+  --color-teal-50: #e8e6f8;
+  --color-teal-200: #c3bdea;
+  --color-teal-700: #4b3fa8;
+  --color-teal-800: #3b3190;
 }
 :root[data-design='zeitlinie'][data-dunkel='true'] {
-  --color-flaeche: #25214f;
-  --color-stone-50: #17143a;
-  --color-stone-100: #2c285c;
-  --color-stone-200: #3b3672;
-  --color-stone-300: #5a549a;
+  --zeit: #a79df0;
+  --color-flaeche: #27234f;
+  --color-stone-50: #1b183b;
+  --color-stone-100: #2f2b5a;
+  --color-stone-200: #3b376a;
+  --color-stone-300: #57528d;
   --color-stone-400: #9a97c4;
   --color-stone-500: #b5b4d8;
   --color-stone-600: #cbcbe6;
   --color-stone-700: #dcdff0;
-  --color-stone-800: #e6eedb;
-  --color-stone-900: #e8f3d6;
-  --color-teal-50: #2f2a6b;
-  --color-teal-700: #5a4bcb;
-  --color-teal-800: #4a3cb4;
+  --color-stone-800: #e9efe0;
+  --color-stone-900: #f0f6e6;
+  --color-teal-50: #353069;
+  --color-teal-700: #5f51c9;
+  --color-teal-800: #4e41b0;
+}
+:root[data-design='zeitlinie'] body {
+  color: var(--color-stone-900);
 }
 :root[data-design='zeitlinie'][data-dunkel='true'] :is(.text-teal-700, .text-teal-800) {
   color: #c5bdff;
 }
 
 :root[data-design='zeitlinie'] .kopf {
-  align-items: flex-start;
   border-bottom: 0;
-  padding: 0.75rem 1rem 0.5rem;
-  background: var(--color-stone-50);
-  backdrop-filter: none;
+  padding: 0.875rem 1rem 0.5rem;
 }
 :root[data-design='zeitlinie'] .kopf h1 {
   overflow-wrap: anywhere;
   white-space: normal;
   font-family: var(--schrift-gross);
-  font-size: 2.125rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 :root[data-design='zeitlinie'] .abschnitt-titel {
   font-family: var(--schrift-gross);
-  font-size: 1.375rem;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: 0;
   text-transform: none;
   color: var(--color-stone-900);
 }
-:root[data-design='zeitlinie'] .nur-zeitlinie {
-  display: block;
+
+/* Die Frucht am Ende der Linie, mit Blatt (ein bloßer Punkt sähe aus wie ein Schieberegler) */
+:root[data-design='zeitlinie'] .zeitlinie::after {
+  position: absolute;
+  bottom: -5px;
+  left: calc((100% - 1rem) * var(--anteil));
+  width: 1rem;
+  height: 1.25rem;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath d='M8 8V4' stroke='%23568a4e' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M8 5C8 2 10.500 .5 14 1c0 3-2.500 4.600-6 4Z' fill='%2369a85c'/%3E%3Cellipse cx='5.800' cy='10.800' rx='1.600' ry='1.100' fill='%23fff' opacity='.55' transform='rotate(-35 5.800 10.800)'/%3E%3C/svg%3E") 0 0 / 100% 100%,
+    radial-gradient(circle at 50% 13px, var(--zeit) 6.5px, transparent 7px);
+  content: '';
+  pointer-events: none;
 }
 
-/* Linie: Länge = Zeit */
 :root[data-design='zeitlinie'] .zeitlinie {
-  display: block;
-  width: calc(100% * var(--anteil));
-  height: 5px;
-  margin-top: 0.5rem;
-  background: var(--linie);
+  margin-top: 1rem;
 }
-:root[data-design='zeitlinie'] .zeitlinie[data-art='bald'] {
-  background: var(--stufe-2);
-}
-:root[data-design='zeitlinie'] .zeitlinie:is([data-art='heute'], [data-art='abgelaufen']) {
-  background: var(--stufe-3);
-}
-
-/* Rezepte als Zeilen statt Karten: große Stufe links, Titel groß, Linie darunter */
+/* Rezepte als offene Zeilen: Stufe als rundes Feld links, die Linie trennt die Einträge */
 :root[data-design='zeitlinie'] .rezept-zeile {
   position: relative;
-  margin: 0;
   border: 0;
   border-radius: 0;
   background: none;
   box-shadow: none;
-  padding: 0.75rem 0 0 3.25rem;
+  padding: 0.75rem 0 0.5rem 3.25rem;
 }
 :root[data-design='zeitlinie'] .rezept-zeile .zeile-titel {
   font-family: var(--schrift-gross);
-  font-size: 1.3125rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
 :root[data-design='zeitlinie'] .rezept-zeile .stufe {
   position: absolute;
@@ -239,26 +302,23 @@ body {
   height: 2.5rem;
   justify-content: center;
   font-family: var(--schrift-gross);
-  font-size: 1.625rem;
-  font-weight: 800;
+  font-size: 1.125rem;
+  font-weight: 700;
 }
 :root[data-design='zeitlinie'] .rezept-zeile .zeitlinie {
-  margin-left: -3.25rem;
-  /* beginnt am linken Rand, unter der Stufe */
-  width: calc((100% + 3.25rem) * var(--anteil));
+  margin: 1.125rem 0 0 -3.25rem;
 }
 
 /* Stufe: leer = nichts im Weg, dann Mais, Karotte, Tomate */
 :root[data-design='zeitlinie'] .stufe {
-  border-radius: 0.25rem;
   --tw-ring-color: transparent;
   box-shadow: none;
-  color: #1e1a4b;
+  color: #2a2554;
 }
 :root[data-design='zeitlinie'] .stufe[data-stufe='0'] {
-  background: transparent;
+  background: var(--color-flaeche);
   color: var(--color-stone-900);
-  box-shadow: inset 0 0 0 2px var(--color-stone-900);
+  box-shadow: inset 0 0 0 1.5px var(--color-stone-400);
 }
 :root[data-design='zeitlinie'] .stufe[data-stufe='1'] {
   background: var(--stufe-1);
@@ -271,50 +331,53 @@ body {
   color: #fff;
 }
 
-:root[data-design='zeitlinie'] .vorrat-liste {
-  border: 0;
-  background: none;
+:root[data-design='zeitlinie'] :is(.vorrat-liste, .karte:not(.rezept-zeile)) {
+  border-color: transparent;
+  box-shadow: 0 1px 2px rgb(42 37 84 / 0.05), 0 6px 18px rgb(42 37 84 / 0.05);
 }
 :root[data-design='zeitlinie'] .vorrat-zeile {
-  padding-inline: 0;
-  border: 0;
+  padding-block: 0.375rem;
 }
 :root[data-design='zeitlinie'] .vorrat-zeile .zeile-titel {
   font-family: var(--schrift-gross);
-  font-size: 1.1875rem;
-  font-weight: 700;
+  font-size: 1rem;
+  font-weight: 600;
 }
 :root[data-design='zeitlinie'] .vorrat-zeile .zeitlinie {
-  margin-block: 0 0.25rem;
+  margin-block: 0.625rem 0.625rem;
 }
 :root[data-design='zeitlinie'] .chip {
   min-height: 36px;
-  border-radius: 0.25rem;
+  padding-inline: 14px;
 }
-:root[data-design='zeitlinie'] .text-amber-500 {
-  color: var(--color-stone-900);
+:root[data-design='zeitlinie'] .chip:not(.bg-teal-700) {
+  --tw-ring-color: var(--color-stone-200);
 }
 
-/* Leiste unten: Wörter statt Bildchen, der aktive Reiter ist gefüllt */
+/* Leiste unten: Wörter statt Bildchen, der aktive Reiter liegt auf einem runden Feld */
 :root[data-design='zeitlinie'] .nav {
-  border-top: 2px solid var(--color-stone-900);
-  background: var(--color-stone-50);
+  padding-inline: 0.25rem;
 }
 :root[data-design='zeitlinie'] .nav-icon {
   display: none;
 }
 :root[data-design='zeitlinie'] .nav a {
-  min-height: 3.25rem;
+  min-height: 2.75rem;
+  margin: 0.375rem 0.125rem;
   justify-content: center;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--color-stone-900);
+  border-radius: 99px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-stone-500);
 }
 :root[data-design='zeitlinie'] .nav a[aria-current] {
-  background: var(--color-stone-900);
-  color: var(--color-stone-50);
+  background: var(--color-teal-50);
+  color: var(--color-teal-800);
 }
-:root[data-design='zeitlinie'] .nav a > span[aria-label],
+:root[data-design='zeitlinie'][data-dunkel='true'] .nav a[aria-current] {
+  color: #d6d0ff;
+}
 :root[data-design='zeitlinie'] .nav a > span.absolute {
-  right: 0.25rem;
+  right: 0.125rem;
+  top: -0.125rem;
 }

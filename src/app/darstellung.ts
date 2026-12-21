@@ -9,7 +9,7 @@ export type Farbschema = 'system' | 'hell' | 'dunkel';
 const LEISTE: Record<Design, [string, string]> = {
   klassisch: ['#0f766e', '#141312'],
   frisch: ['#0f6b62', '#101614'],
-  zeitlinie: ['#d9e9c4', '#17143a'],
+  zeitlinie: ['#f3f8ea', '#1b183b'],
 };
 
 const SCHLUESSEL = 'histamin-darstellung';

@@ -1,5 +1,13 @@
 [
   {
+    "nr": 10,
+    "datum": "2026-12-21",
+    "punkte": [
+      "Linien in allen Designs: Bei Rezepten zeigen sie die Kochzeit, im Vorrat, wie lange etwas noch hält (Grün, Apricot, Himbeerrot)",
+      "Design „Zeitlinie“ ist heller, runder und freundlicher"
+    ]
+  },
+  {
     "nr": 9,
     "datum": "2026-12-21",
     "punkte": ["Vorrat einfacher: „+“ = neu gekauft (mit eigenem Datum), „−“ = verbraucht, Zahl oder Datum antippen = korrigieren"]
