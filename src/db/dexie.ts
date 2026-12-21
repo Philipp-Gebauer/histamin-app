@@ -3,6 +3,7 @@ import type { KaufEintrag } from '../domain/learning';
 import { nachVerbrauch } from '../domain/mengen';
 import { TAG_MS } from '../domain/frische';
 import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
+import type { PrivatesRezept } from '../domain/rezeptpaket';
 import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
 
 export interface Profil {
@@ -85,6 +86,7 @@ export class HistaminDB extends Dexie {
   reste!: EntityTable<Rest, 'id'>;
   tiefkuehl!: EntityTable<TiefkuehlEintrag, 'id'>;
   plan!: EntityTable<PlanEintrag, 'id'>;
+  privateRezepte!: EntityTable<PrivatesRezept, 'id'>;
 
   constructor(name = 'histamin-app') {
     super(name);
@@ -106,6 +108,7 @@ export class HistaminDB extends Dexie {
       tiefkuehl: '++id, eingefrorenAm',
       plan: '++id, datum, rezeptId',
     });
+    this.version(4).stores({ privateRezepte: 'id, paket' });
   }
 }
 
@@ -274,6 +277,14 @@ export async function toggleFavorit(rezeptId: string): Promise<void> {
   else await db.favoriten.put({ rezeptId });
 }
 
+/** Speichert eine private Rezeptdatei; ein früherer Stand derselben Datei wird ersetzt. */
+export async function speichereRezeptpaket(paket: string, rezepte: PrivatesRezept[]): Promise<void> {
+  await db.transaction('rw', db.privateRezepte, async () => {
+    await db.privateRezepte.where('paket').equals(paket).delete();
+    await db.privateRezepte.bulkPut(rezepte);
+  });
+}
+
 export interface ExportDaten {
   app: 'histamin-app';
   version: 1;
@@ -291,6 +302,7 @@ export interface ExportDaten {
   reste?: Rest[];
   tiefkuehl?: TiefkuehlEintrag[];
   plan?: PlanEintrag[];
+  privateRezepte?: PrivatesRezept[];
 }
 
 export async function exportiere(): Promise<ExportDaten> {
@@ -310,6 +322,7 @@ export async function exportiere(): Promise<ExportDaten> {
     reste: await db.reste.toArray(),
     tiefkuehl: await db.tiefkuehl.toArray(),
     plan: await db.plan.toArray(),
+    privateRezepte: await db.privateRezepte.toArray(),
   };
 }
 
@@ -344,6 +357,7 @@ export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
     await db.ausnahmen.bulkPut(d.ausnahmen ?? []);
     await db.favoriten.bulkPut((d.favoriten ?? []).map((rezeptId) => ({ rezeptId })));
     await db.eigeneRezepte.bulkPut(d.eigeneRezepte ?? []);
+    await db.privateRezepte.bulkPut(d.privateRezepte ?? []);
     await db.vorrat.bulkPut(d.vorrat ?? []);
     await db.einkauf.bulkPut(d.einkauf ?? []);
     // Reste, Tiefkühler und Plan: auf dem neuen Gerät übernehmen, wenn dort noch leer

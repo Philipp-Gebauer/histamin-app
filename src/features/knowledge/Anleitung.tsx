@@ -165,6 +165,11 @@ export function Anleitung() {
             Profil › <b>Daten exportieren / importieren</b>: zum Sichern oder für ein neues Handy. Achtung: Wer das App-Symbol
             löscht, löscht auch alle Einträge.
           </li>
+          <li>
+            <b>Rezeptdatei bekommen?</b> Auf dem Handy speichern (iPhone: Teilen › „In Dateien sichern“), dann Profil ›
+            „Daten importieren“ und die Datei auswählen. Deine eigenen Angaben bleiben unverändert, die Rezepte erscheinen
+            im Nina-Modus. Bitte nicht öffentlich weitergeben.
+          </li>
         </ul>
       </Punkt>
 

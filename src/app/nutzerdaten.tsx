@@ -14,6 +14,7 @@ import {
 import { frische, haltbarkeitTage, RESTE_TAGE, type Frische } from '../domain/frische';
 import type { PlanEintrag } from '../domain/wochenplan';
 import { gruppiereNachZiel, persoenlicheBewertung, type KaufEintrag } from '../domain/learning';
+import type { PrivatesRezept } from '../domain/rezeptpaket';
 import type { VorratKontext } from '../domain/pantry';
 import type { Ausnahmen, EigenesRezept, Feedback, Rezept } from '../domain/types';
 
@@ -33,6 +34,8 @@ interface Rohdaten {
   reste: Rest[];
   tiefkuehl: TiefkuehlEintrag[];
   plan: PlanEintrag[];
+  /** Aus privaten Rezeptdateien, sichtbar im Nina-Modus. */
+  privateRezepte: PrivatesRezept[];
 }
 
 /** Eintrag für „Bald weg“: eine Zutat im Vorrat oder gekochte Reste. */
@@ -69,10 +72,11 @@ const LEER: Rohdaten = {
   reste: [],
   tiefkuehl: [],
   plan: [],
+  privateRezepte: [],
 };
 
 async function ladeAlles(): Promise<Rohdaten> {
-  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche, reste, tiefkuehl, plan] =
+  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche, reste, tiefkuehl, plan, privateRezepte] =
     await Promise.all([
       db.profil.get('ich'),
       db.vorrat.toArray(),
@@ -86,6 +90,7 @@ async function ladeAlles(): Promise<Rohdaten> {
       db.reste.toArray(),
       db.tiefkuehl.orderBy('eingefrorenAm').toArray(),
       db.plan.orderBy('datum').toArray(),
+      db.privateRezepte.toArray(),
     ]);
   return {
     geladen: true,
@@ -103,6 +108,7 @@ async function ladeAlles(): Promise<Rohdaten> {
     reste,
     tiefkuehl,
     plan,
+    privateRezepte,
   };
 }
 
@@ -117,8 +123,10 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const wert = useMemo<Nutzerdaten>(() => {
-    const alleRezepte = [...REZEPTE, ...(roh.profil.ninaAn ? NINA_REZEPTE : []), ...roh.eigeneRezepte];
-    const rezeptById = new Map([...REZEPTE, ...NINA_REZEPTE, ...roh.eigeneRezepte].map((r) => [r.id, r]));
+    // Kommt ein privates Rezept später fest in die App, gilt das eingebaute
+    const nina = [...NINA_REZEPTE, ...roh.privateRezepte.filter((r) => !NINA_REZEPTE.some((n) => n.id === r.id))];
+    const alleRezepte = [...REZEPTE, ...(roh.profil.ninaAn ? nina : []), ...roh.eigeneRezepte];
+    const rezeptById = new Map([...REZEPTE, ...nina, ...roh.eigeneRezepte].map((r) => [r.id, r]));
     const feedbackNachZiel = gruppiereNachZiel(roh.feedback);
     const persoenlich = new Map<string, number>();
     for (const r of alleRezepte) {

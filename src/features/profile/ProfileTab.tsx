@@ -6,8 +6,9 @@ import { href } from '../../app/router';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
-import { gerichtById, NINA_REZEPTE, zutatById, zutatName } from '../../data';
-import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil } from '../../db/dexie';
+import { gerichtById, NINA_REZEPTE, REZEPTE, zutatById, zutatName } from '../../data';
+import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil, speichereRezeptpaket } from '../../db/dexie';
+import { istRezeptpaket, lesePaket, type Rezeptpaket } from '../../domain/rezeptpaket';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
 export function ProfileTab() {
@@ -436,6 +437,7 @@ function AppFeedback() {
 }
 
 function Daten() {
+  const { profil, privateRezepte } = useNutzerdaten();
   const [meldung, setMeldung] = useState('');
 
   async function exportieren() {
@@ -449,12 +451,35 @@ function Daten() {
     URL.revokeObjectURL(url);
   }
 
+  async function rezepteImportieren(p: Rezeptpaket) {
+    const eingebaut = new Set([...REZEPTE, ...NINA_REZEPTE].map((r) => r.id));
+    const { rezepte, ausgelassen } = lesePaket(p, (id) => zutatById.has(id), (id) => eingebaut.has(id));
+    if (rezepte.length === 0) {
+      setMeldung('Aus dieser Datei konnte kein Rezept übernommen werden. Aktualisiere zuerst die App und versuche es noch einmal.');
+      return;
+    }
+    await speichereRezeptpaket(p.paket, rezepte);
+    let ninaAn = !!profil.ninaAn;
+    if (!ninaAn && window.confirm(`${rezepte.length} Rezepte gespeichert. Sie erscheinen nur im Nina-Modus und sind nicht auf Histamin ausgerichtet. Nina-Modus jetzt einschalten?`)) {
+      await speichereProfil({ ninaAn: true });
+      ninaAn = true;
+    }
+    setMeldung(
+      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : '. Sichtbar werden sie, wenn du oben den Nina-Modus einschaltest.'}` +
+        (ausgelassen > 0 ? ` ${ausgelassen} ausgelassen (schon in der App oder die App ist noch nicht aktuell).` : ''),
+    );
+  }
+
   async function importieren(datei: File | undefined) {
     if (!datei) return;
     try {
       const inhalt: unknown = JSON.parse(await datei.text());
+      if (istRezeptpaket(inhalt)) {
+        await rezepteImportieren(inhalt);
+        return;
+      }
       if (!istExport(inhalt)) {
-        setMeldung('Diese Datei ist kein Export der Histamin-App.');
+        setMeldung('Diese Datei gehört nicht zur Histamin-App.');
         return;
       }
       if (!window.confirm('Daten aus der Datei übernehmen? Profil und Einstellungen werden ersetzt, Bewertungen ergänzt.'))
@@ -473,7 +498,7 @@ function Daten() {
       <p className="mb-2 text-xs text-stone-500">
         Alle Angaben bleiben auf diesem Gerät. Der Export enthält Bewertungen, Wünsche, eigene Rezepte und den Vorrat – schick
         ihn an die Person, die die App betreut, damit neue passende Rezepte in die App kommen. Mit „Daten importieren“
-        holst du alles auf ein neues Handy.
+        holst du alles auf ein neues Handy oder übernimmst eine Rezeptdatei, die dir jemand geschickt hat.
       </p>
       <div className="flex flex-wrap gap-2">
         <Knopf art="sekundaer" onClick={exportieren}>
@@ -483,7 +508,7 @@ function Daten() {
           Daten importieren
           <input
             type="file"
-            accept="application/json,.json"
+            accept="application/json,.json,text/plain,application/octet-stream"
             className="sr-only"
             onChange={(e) => {
               void importieren(e.target.files?.[0]);
@@ -501,7 +526,27 @@ function Daten() {
           Alles löschen
         </Knopf>
       </div>
-      {meldung && <p className="mt-2 text-sm text-teal-800">{meldung}</p>}
+      {meldung && (
+        <p className="mt-2 text-sm text-teal-800" role="status">
+          {meldung}
+        </p>
+      )}
+      {privateRezepte.length > 0 && (
+        <p className="mt-2 text-xs text-stone-500">
+          {privateRezepte.length} private Rezepte aus einer Datei.{' '}
+          <button
+            type="button"
+            className="min-h-10 text-red-700 underline"
+            onClick={async () => {
+              if (!window.confirm(`${privateRezepte.length} private Rezepte von diesem Gerät entfernen? Mit der Datei kannst du sie wieder importieren.`)) return;
+              await db.privateRezepte.clear();
+              setMeldung('Private Rezepte entfernt.');
+            }}
+          >
+            Entfernen
+          </button>
+        </p>
+      )}
     </Abschnitt>
   );
 }

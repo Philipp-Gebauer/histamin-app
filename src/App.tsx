@@ -234,7 +234,8 @@ function Rahmen() {
   }, [pfad]);
   return (
     <div className="mx-auto flex h-full max-w-lg flex-col bg-stone-50">
-      <main ref={main} className="flex-1 overflow-y-auto pt-[env(safe-area-inset-top)]">
+      {/* relative: hält unsichtbare Dateifelder (sr-only) im Scrollbereich, sonst rutscht die Seite beim Antippen ins Leere */}
+      <main ref={main} className="relative flex-1 overflow-y-auto pt-[env(safe-area-inset-top)]">
         <Seite route={route} />
         <p className="px-4 pb-6 pt-2 text-center text-xs text-stone-400">
           Ersetzt keine ärztliche Beratung. Verträglichkeit ist individuell.

@@ -140,6 +140,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Tortellini: Warnung, gekaufte Füllungen enthalten oft Rohschinken oder
   gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
 - Nina-Rezepte (`src/data/nina-rezepte.json`, nur im Nina-Modus sichtbar) sind von den Histamin-, Mild- und Erbsen-Regeln ausgenommen.
+- Rezepte aus gekauften Büchern nie ins Repo: Sie liegen in `*.local.json` (Format `Rezeptpaket`, `src/domain/rezeptpaket.ts`) und werden per „Daten importieren“ übernommen.
 - Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
 
 ## Fahrplan
