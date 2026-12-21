@@ -7,6 +7,14 @@ import { QUELLEN } from '../../data';
 import { Anleitung } from './Anleitung';
 import type { HistaminStufe } from '../../domain/types';
 
+const datum = (d: string) => datumKurz(new Date(d).getTime());
+
+/** Mehrere Updates am selben Tag stehen zusammen. */
+const UPDATES = [...new Set(DIESER_STAND.eintraege.map((e) => e.datum))].map((d) => ({
+  datum: d,
+  punkte: DIESER_STAND.eintraege.filter((e) => e.datum === d).flatMap((e) => e.punkte),
+}));
+
 function Thema({ titel, children, offen }: { titel: string; children: ReactNode; offen?: boolean }) {
   return (
     <details open={offen} className="rounded-xl border border-stone-200 bg-flaeche p-3">
@@ -119,17 +127,18 @@ export function KnowledgeTab() {
       </Abschnitt>
 
       <Abschnitt titel="Was ist neu?">
-        <div className="space-y-2">
-          {DIESER_STAND.eintraege.map((e, i) => (
-            <Thema key={e.nr} titel={`Update vom ${datumKurz(new Date(e.datum).getTime())}`} offen={i === 0}>
-              <ul className="list-disc space-y-1 pl-5">
-                {e.punkte.map((p) => (
+        <Thema titel={`Update-Verlauf (zuletzt ${datum(UPDATES[0].datum)})`}>
+          {UPDATES.map((u) => (
+            <div key={u.datum}>
+              <p className="text-xs font-semibold text-stone-500">{datum(u.datum)}</p>
+              <ul className="list-disc pl-5 text-xs leading-snug">
+                {u.punkte.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
               </ul>
-            </Thema>
+            </div>
           ))}
-        </div>
+        </Thema>
       </Abschnitt>
 
       <Abschnitt titel="Quellen">
