@@ -16,9 +16,13 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
   const daten = useNutzerdaten();
   // Wurde eine Zutat ersetzt (z. B. Hirse statt Reis), wird der Ersatz abgezogen.
   const ersatz = new Map(gleicheAb(rezept, daten.kontext).ersatz.map((e) => [e.fuer, e.durch]));
-  const posten = verbrauchFuer(rezept, portionen, daten.kontext.grundvorrat)
-    .map((v) => ({ ...v, id: ersatz.get(v.id) ?? v.id }))
-    .filter((v) => daten.vorrat.has(v.id));
+  // Zwei Zutaten können denselben Ersatz haben: dann zusammenzählen.
+  const summe = new Map<string, number>();
+  for (const v of verbrauchFuer(rezept, portionen, daten.kontext.grundvorrat)) {
+    const id = ersatz.get(v.id) ?? v.id;
+    if (daten.vorrat.has(id)) summe.set(id, (summe.get(id) ?? 0) + v.g);
+  }
+  const posten = [...summe].map(([id, g]) => ({ id, g }));
   const [abwahl, setAbwahl] = useState<Set<string>>(new Set());
   const [aufgebraucht, setAufgebraucht] = useState<Set<string>>(new Set());
   const [reste, setReste] = useState(0);

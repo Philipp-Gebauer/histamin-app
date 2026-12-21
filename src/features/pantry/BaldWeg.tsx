@@ -12,7 +12,7 @@ import { mengeText } from '../../domain/mengen';
 function datumAbfragen(id: string) {
   const antwort = window.prompt(`Bis wann hält ${zutatName(id)}? (z. B. 12.12.)`);
   if (!antwort) return;
-  const m = antwort.trim().match(/^(\d{1,2})\.(\d{1,2})\.?(\d{2,4})?$/);
+  const m = antwort.trim().match(/^(\d{1,2})\.(\d{1,2})\.?(\d{4}|\d{2})?$/);
   if (!m) {
     zeigeMeldung('Bitte als Datum eingeben, z. B. 12.12.');
     return;
@@ -20,6 +20,10 @@ function datumAbfragen(id: string) {
   const heute = new Date();
   const jahr = m[3] ? Number(m[3].length === 2 ? `20${m[3]}` : m[3]) : heute.getFullYear();
   const d = new Date(jahr, Number(m[2]) - 1, Number(m[1]), 12);
+  if (d.getDate() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1) {
+    zeigeMeldung('Dieses Datum gibt es nicht. Bitte noch einmal eingeben.');
+    return;
+  }
   // Ohne Jahr und schon vorbei (z. B. im Dezember „05.01.“): nächstes Jahr
   if (!m[3] && d.getTime() < heute.getTime() - 86400000) d.setFullYear(jahr + 1);
   void setzeHaltbarBis(id, d.getTime());

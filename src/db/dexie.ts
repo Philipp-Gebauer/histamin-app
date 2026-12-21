@@ -3,7 +3,7 @@ import type { KaufEintrag } from '../domain/learning';
 import { nachVerbrauch } from '../domain/mengen';
 import { TAG_MS } from '../domain/frische';
 import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
-import type { PrivatesRezept } from '../domain/rezeptpaket';
+import { istRezept, type PrivatesRezept } from '../domain/rezeptpaket';
 import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
 
 export interface Profil {
@@ -114,6 +114,18 @@ export class HistaminDB extends Dexie {
 
 export const db = new HistaminDB();
 
+/** Prüft die Verbindung zum Speicher und baut sie neu auf (das iPhone trennt sie manchmal, wenn die App im Hintergrund lag). */
+export async function verbindungSichern(): Promise<boolean> {
+  try {
+    await db.profil.get('ich');
+    return false;
+  } catch {
+    db.close();
+    await db.open();
+    return true;
+  }
+}
+
 export const STANDARD_PROFIL: Profil = { id: 'ich', fodmapAn: false, grundvorrat: [], abneigungen: [] };
 
 export async function speichereProfil(teil: Partial<Omit<Profil, 'id'>>): Promise<void> {
@@ -140,7 +152,8 @@ export async function zumVorrat(ids: string[], mengen: Record<string, number | u
 export async function setzeMenge(zutatId: string, mengeG: number | undefined): Promise<void> {
   const da = await db.vorrat.get(zutatId);
   if (!da) return;
-  const eintrag: VorratEintrag = { zutatId, hinzugefuegtAm: da.hinzugefuegtAm };
+  const eintrag: VorratEintrag = { ...da };
+  delete eintrag.mengeG;
   if (mengeG !== undefined && mengeG > 0) eintrag.mengeG = Math.round(mengeG);
   await db.vorrat.put(eintrag);
 }
@@ -356,8 +369,9 @@ export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
     await db.profil.put({ ...STANDARD_PROFIL, ...d.profil, id: 'ich' });
     await db.ausnahmen.bulkPut(d.ausnahmen ?? []);
     await db.favoriten.bulkPut((d.favoriten ?? []).map((rezeptId) => ({ rezeptId })));
-    await db.eigeneRezepte.bulkPut(d.eigeneRezepte ?? []);
-    await db.privateRezepte.bulkPut(d.privateRezepte ?? []);
+    const eigene = (d.eigeneRezepte ?? []).filter(istRezept);
+    await db.eigeneRezepte.bulkPut(eigene);
+    await db.privateRezepte.bulkPut((d.privateRezepte ?? []).filter(istRezept));
     await db.vorrat.bulkPut(d.vorrat ?? []);
     await db.einkauf.bulkPut(d.einkauf ?? []);
     // Reste, Tiefkühler und Plan: auf dem neuen Gerät übernehmen, wenn dort noch leer
@@ -383,7 +397,7 @@ export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
     }
     return {
       feedback: neueFb.length,
-      eigeneRezepte: d.eigeneRezepte?.length ?? 0,
+      eigeneRezepte: eigene.length,
       wuensche: neueW.length,
       vorrat: d.vorrat?.length ?? 0,
     };

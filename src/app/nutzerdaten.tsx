@@ -4,6 +4,7 @@ import { NINA_REZEPTE, REZEPTE, gerichtById, zutatById } from '../data';
 import {
   db,
   STANDARD_PROFIL,
+  verbindungSichern,
   type EinkaufEintrag,
   type Profil,
   type Rest,
@@ -42,6 +43,8 @@ interface Rohdaten {
 export type BaldWeg = { frische: Frische } & ({ art: 'zutat'; zutatId: string } | { art: 'rest'; rest: Rest });
 
 export interface Nutzerdaten extends Rohdaten {
+  /** Der Speicher ist trotz mehrerer Versuche nicht erreichbar. */
+  speicherFehler: boolean;
   /** Sichtbare Rezepte (Nina-Rezepte nur im Nina-Modus). */
   alleRezepte: Rezept[];
   /** Alle Rezepte, auch gerade ausgeblendete – damit Plan, Tagebuch und Reste ihre Titel behalten. */
@@ -116,10 +119,42 @@ const Ctx = createContext<Nutzerdaten | null>(null);
 
 export function NutzerdatenProvider({ children }: { children: ReactNode }) {
   const [roh, setRoh] = useState<Rohdaten>(LEER);
+  const [speicherFehler, setSpeicherFehler] = useState(false);
 
   useEffect(() => {
-    const sub = liveQuery(ladeAlles).subscribe({ next: setRoh, error: (e) => console.error(e) });
-    return () => sub.unsubscribe();
+    let sub: { unsubscribe: () => void } | undefined;
+    let timer: number | undefined;
+    let versuche = 0;
+    let aus = false;
+    const verbinde = () => {
+      sub?.unsubscribe();
+      sub = liveQuery(ladeAlles).subscribe({
+        next: (d) => {
+          versuche = 0;
+          setSpeicherFehler(false);
+          setRoh(d);
+        },
+        // Nach einem Fehler liefert die Abfrage nichts mehr: neu verbinden, mit wachsendem Abstand
+        error: (e) => {
+          console.error(e);
+          if (++versuche >= 3) setSpeicherFehler(true);
+          timer = window.setTimeout(() => void verbindungSichern().catch(() => undefined).then(() => !aus && verbinde()), Math.min(versuche, 10) * 500);
+        },
+      });
+    };
+    verbinde();
+    const sichtbar = () => {
+      if (document.visibilityState === 'visible') void verbindungSichern().then((neu) => neu && !aus && verbinde()).catch(() => undefined);
+    };
+    document.addEventListener('visibilitychange', sichtbar);
+    // Bitte an den Browser, die Daten bei Platzmangel nicht zu löschen
+    void navigator.storage?.persist?.().catch(() => undefined);
+    return () => {
+      aus = true;
+      window.clearTimeout(timer);
+      sub?.unsubscribe();
+      document.removeEventListener('visibilitychange', sichtbar);
+    };
   }, []);
 
   const wert = useMemo<Nutzerdaten>(() => {
@@ -148,6 +183,7 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
       .sort((a, b) => a.frische.tage - b.frische.tage);
     return {
       ...roh,
+      speicherFehler,
       frischeVon,
       baldWeg,
       alleRezepte,
@@ -165,7 +201,7 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
         mengen: roh.vorratMengen,
       },
     };
-  }, [roh]);
+  }, [roh, speicherFehler]);
 
   return <Ctx.Provider value={wert}>{children}</Ctx.Provider>;
 }

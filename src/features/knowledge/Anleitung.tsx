@@ -78,7 +78,7 @@ export function Anleitung() {
           </li>
           <li>
             <b>Wochenplan</b> (Schalter oben im Reiter Rezepte): Rezepte auf Tage legen – im Rezept „In den Wochenplan“
-            oder direkt im Plan. Darunter steht, was für die Woche fehlt, mit Mengen; ein Tipp setzt alles auf die
+            oder direkt im Plan per Suche. Darunter steht, was für die Woche fehlt, mit Mengen; ein Tipp setzt alles auf die
             Einkaufsliste.
           </li>
           <li>

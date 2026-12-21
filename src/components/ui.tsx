@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import { zurueck } from '../app/router';
 import type { Ampel, HistaminStufe, Sicherheit, Warnmarke } from '../domain/types';
 import { STUFEN_TEXT, WARNMARKEN_TEXT } from './texte';
@@ -147,11 +147,22 @@ export function Knopf({
   className = '',
 }: {
   children: ReactNode;
-  onClick?: () => void;
+  /** Gibt die Funktion ein Promise zurück, sind weitere Tipps bis zum Ende gesperrt (kein doppeltes Speichern). */
+  onClick?: () => unknown;
   art?: 'primaer' | 'sekundaer' | 'gefahr' | 'leise';
   disabled?: boolean;
   className?: string;
 }) {
+  const laeuft = useRef(false);
+  async function klick() {
+    if (laeuft.current) return;
+    laeuft.current = true;
+    try {
+      await onClick?.();
+    } finally {
+      laeuft.current = false;
+    }
+  }
   const stile = {
     primaer: 'bg-teal-700 text-white active:bg-teal-800',
     sekundaer: 'bg-flaeche text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50',
@@ -161,7 +172,7 @@ export function Knopf({
   return (
     <button
       type="button"
-      onClick={onClick}
+      onClick={klick}
       disabled={disabled}
       className={`rounded-lg px-3 py-2 text-sm font-medium disabled:opacity-40 ${stile[art]} ${className}`}
     >

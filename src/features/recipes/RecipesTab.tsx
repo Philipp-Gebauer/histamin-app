@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { bewerteRezept, MAHLZEIT_TEXT, TAG_TEXT } from '../../app/bewertung';
 import { useGemerkt } from '../../app/gemerkt';
 import { useNutzerdaten } from '../../app/nutzerdaten';
@@ -185,12 +185,32 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
   );
 }
 
+const SCHUB = 25;
+
+/** Zeigt lange Listen in Schüben: Der nächste kommt, sobald man in die Nähe des Endes scrollt. */
+function useSchub(gesamt: number) {
+  const [anzahl, setAnzahl] = useState(SCHUB);
+  const ende = useRef<HTMLButtonElement>(null);
+  const mehr = useCallback(() => setAnzahl((n) => n + SCHUB), []);
+  useEffect(() => {
+    const el = ende.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const beobachter = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && mehr(), { rootMargin: '600px' });
+    beobachter.observe(el);
+    return () => beobachter.disconnect();
+    // Nach jedem Schub neu beobachten: Ist das Ende immer noch in Sicht, kommt gleich der nächste
+  }, [anzahl, gesamt, mehr]);
+  return { anzahl, ende, mehr };
+}
+
 function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehlendZeigen?: boolean }) {
   const daten = useNutzerdaten();
   const tkIds = new Set(daten.tiefkuehl.flatMap((t) => (t.zutatId ? [t.zutatId] : [])));
+  const { anzahl, ende, mehr } = useSchub(abgleiche.length);
   return (
+    <>
     <ul className="space-y-2">
-      {abgleiche.map((a) => {
+      {abgleiche.slice(0, anzahl).map((a) => {
         const r = a.rezept;
         const b = bewerteRezept(r, daten.ausnahmen);
         const stat = statistik(daten.feedbackNachZiel.get(`rezept:${r.id}`) ?? []);
@@ -227,5 +247,11 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
         );
       })}
     </ul>
+    {abgleiche.length > anzahl && (
+      <button ref={ende} type="button" onClick={mehr} className="mt-2 min-h-10 w-full text-sm text-teal-700">
+        Mehr anzeigen
+      </button>
+    )}
+    </>
   );
 }

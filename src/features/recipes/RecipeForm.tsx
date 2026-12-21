@@ -1,7 +1,8 @@
-import { useState } from 'react';
 import { MAHLZEIT_TEXT } from '../../app/bewertung';
+import { useGemerkt } from '../../app/gemerkt';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { navigiere } from '../../app/router';
+import { ZahlFeld } from '../../components/ZahlFeld';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
 import { zutatById, zutatName } from '../../data';
@@ -13,12 +14,12 @@ type ZutatZeile = Rezept['zutaten'][number];
 
 export function RecipeForm() {
   const { ausnahmen } = useNutzerdaten();
-  const [titel, setTitel] = useState('');
-  const [mahlzeit, setMahlzeit] = useState<Mahlzeit>('mittag');
-  const [minuten, setMinuten] = useState(30);
-  const [portionen, setPortionen] = useState(2);
-  const [zutaten, setZutaten] = useState<ZutatZeile[]>([]);
-  const [schritte, setSchritte] = useState('');
+  const [titel, setTitel] = useGemerkt('neu-titel', '');
+  const [mahlzeit, setMahlzeit] = useGemerkt<Mahlzeit>('neu-mahlzeit', 'mittag');
+  const [minuten, setMinuten] = useGemerkt('neu-minuten', 30);
+  const [portionen, setPortionen] = useGemerkt('neu-portionen', 2);
+  const [zutaten, setZutaten] = useGemerkt<ZutatZeile[]>('neu-zutaten', []);
+  const [schritte, setSchritte] = useGemerkt('neu-schritte', '');
 
   const stufe = bewerteZutaten(
     zutaten.filter((z) => !z.optional).flatMap((z) => zutatById.get(z.id) ?? []),
@@ -48,6 +49,13 @@ export function RecipeForm() {
       eigenes: true,
       erstelltAm: Date.now(),
     });
+    // Entwurf leeren, sonst stünde er beim nächsten Rezept wieder da
+    setTitel('');
+    setMahlzeit('mittag');
+    setMinuten(30);
+    setPortionen(2);
+    setZutaten([]);
+    setSchritte('');
     navigiere('rezept', id);
   }
 
@@ -79,11 +87,11 @@ export function RecipeForm() {
             </label>
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Minuten</span>
-              <input type="number" min={1} value={minuten} onChange={(e) => setMinuten(Math.max(1, Number(e.target.value)))} className={feld} />
+              <ZahlFeld wert={minuten} onWert={(n) => setMinuten(Math.max(1, Math.round(n)))} className={feld} />
             </label>
             <label className="block">
               <span className="mb-1 block text-sm font-medium">Portionen</span>
-              <input type="number" min={1} value={portionen} onChange={(e) => setPortionen(Math.max(1, Number(e.target.value)))} className={feld} />
+              <ZahlFeld wert={portionen} onWert={(n) => setPortionen(Math.max(1, Math.round(n)))} className={feld} />
             </label>
           </div>
         </div>
@@ -113,13 +121,11 @@ export function RecipeForm() {
                       optional
                     </label>
                   </span>
-                  <input
-                    type="number"
-                    min={1}
-                    value={z.mengeG}
-                    onChange={(e) => aendere(i, { mengeG: Math.max(1, Number(e.target.value)) })}
+                  <ZahlFeld
+                    wert={z.mengeG}
+                    onWert={(mengeG) => aendere(i, { mengeG })}
                     className="w-20 rounded border border-stone-300 px-2 py-1 text-right"
-                    aria-label={`Menge ${zutatName(z.id)} in Gramm`}
+                    label={`Menge ${zutatName(z.id)} in Gramm`}
                   />
                   <span className="text-sm text-stone-500">g</span>
                   <StufenBadge stufe={zutatStufe(zutat, ausnahmen)} klein />

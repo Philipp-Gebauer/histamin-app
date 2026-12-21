@@ -443,12 +443,23 @@ function Daten() {
   async function exportieren() {
     const daten = await exportiere();
     const blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
+    const name = `histamin-app-export-${new Date().toISOString().slice(0, 10)}.json`;
+    // Handy: Teilen-Menü (Dateien, WhatsApp, Mail). Auf dem iPhone geht das Herunterladen in der installierten App oft nicht.
+    const datei = new File([blob], name, { type: 'application/json' });
+    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [datei] })) {
+      try {
+        await navigator.share({ files: [datei] });
+        return;
+      } catch (e) {
+        if (e instanceof DOMException && e.name === 'AbortError') return; // abgebrochen
+      }
+    }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `histamin-app-export-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = name;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   }
 
   async function rezepteImportieren(p: Rezeptpaket) {

@@ -15,9 +15,21 @@ interface Timer {
 /** Aktuelle Zeit (außerhalb der Komponente, damit der React-Compiler sie nicht als Render-Aufruf wertet). */
 const uhrzeit = () => Date.now();
 
+let ton: AudioContext | undefined;
+/** Beim Antippen des Timers vorbereiten: Das iPhone erlaubt Ton nur nach einer Berührung. */
+function tonVorbereiten() {
+  try {
+    ton ??= new AudioContext();
+    void ton.resume().catch(() => undefined);
+  } catch {
+    /* kein Ton möglich */
+  }
+}
+
 function piepen() {
   try {
-    const ctx = new AudioContext();
+    tonVorbereiten();
+    const ctx = ton!;
     [0, 0.4, 0.8].forEach((t) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
@@ -46,15 +58,20 @@ export function Kochmodus({ id, portionen }: { id: string; portionen?: string })
   // Bildschirm anlassen, solange der Kochmodus offen ist
   useEffect(() => {
     let sperre: WakeLockSentinel | undefined;
+    let aus = false;
     const holen = () =>
       navigator.wakeLock
         ?.request('screen')
-        .then((s) => (sperre = s))
+        .then((s) => {
+          if (aus) void s.release();
+          else sperre = s;
+        })
         .catch(() => undefined);
     void holen();
     const sichtbar = () => document.visibilityState === 'visible' && void holen();
     document.addEventListener('visibilitychange', sichtbar);
     return () => {
+      aus = true;
       document.removeEventListener('visibilitychange', sichtbar);
       void sperre?.release();
     };
@@ -84,11 +101,12 @@ export function Kochmodus({ id, portionen }: { id: string; portionen?: string })
 
   const p = Number(portionen) || rezept.portionen;
   const faktor = p / rezept.portionen;
-  const text = rezept.schritte[schritt];
+  const text = rezept.schritte[schritt] ?? '';
   const minuten = minutenAusSchritt(text);
   const letzter = schritt === rezept.schritte.length - 1;
 
   function timerStarten(min: number) {
+    tonVorbereiten();
     const start = uhrzeit();
     setJetzt(start);
     setTimer({ ende: start + min * 60000, minuten: min, schritt });
@@ -152,7 +170,7 @@ export function Kochmodus({ id, portionen }: { id: string; portionen?: string })
           ← Zurück
         </button>
         {letzter ? (
-          <a href={href('rezept', rezept.id, 'gekocht')} className="flex min-h-16 items-center justify-center rounded-xl bg-teal-700 text-lg font-semibold text-white">
+          <a href={href('rezept', rezept.id, 'gekocht', String(p))} className="flex min-h-16 items-center justify-center rounded-xl bg-teal-700 text-lg font-semibold text-white">
             Fertig – Gekocht!
           </a>
         ) : (

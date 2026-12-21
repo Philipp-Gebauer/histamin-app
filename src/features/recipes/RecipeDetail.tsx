@@ -16,10 +16,19 @@ import { gleicheAb, istVorhanden, passtZumProfil } from '../../domain/pantry';
 import { brauchtFrischeHinweis, FRISCHE_HINWEIS, zutatAmpel, zutatStufe } from '../../domain/rating';
 import type { Zutat } from '../../domain/types';
 
-export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekochtStart?: boolean }) {
+export function RecipeDetail({
+  id,
+  gekochtStart = false,
+  portionenStart,
+}: {
+  id: string;
+  gekochtStart?: boolean;
+  /** Portionen aus dem Kochmodus, damit danach die richtige Menge abgezogen wird. */
+  portionenStart?: string;
+}) {
   const daten = useNutzerdaten();
   const rezept = daten.rezeptById.get(id);
-  const [portionen, setPortionen] = useState<number>();
+  const [portionen, setPortionen] = useState<number | undefined>(Number(portionenStart) > 0 ? Number(portionenStart) : undefined);
   const [bewerten, setBewerten] = useState(false);
   const [gekocht, setGekocht] = useState(gekochtStart);
   const [planen, setPlanen] = useState(false);
@@ -39,7 +48,8 @@ export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekocht
   const p = portionen ?? rezept.portionen;
   const faktor = p / rezept.portionen;
   const b = bewerteRezept(rezept, daten.ausnahmen);
-  const abgleich = gleicheAb(rezept, daten.kontext);
+  // Auf die gewählten Portionen gerechnet, sonst fehlt bei mehr Portionen zu wenig
+  const abgleich = gleicheAb({ ...rezept, zutaten: rezept.zutaten.map((z) => ({ ...z, mengeG: z.mengeG * faktor })) }, daten.kontext);
   const passt = passtZumProfil(rezept, daten.kontext);
   const frische = brauchtFrischeHinweis(zutatenAus(rezept.zutaten.map((z) => z.id)));
   const feedbacks = daten.feedbackNachZiel.get(`rezept:${rezept.id}`) ?? [];

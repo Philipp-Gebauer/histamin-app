@@ -170,8 +170,7 @@ export function CodeScanner({
   async function ausFoto(datei: File | undefined) {
     if (!datei) return;
     setStatus('Foto wird gelesen …');
-    const { leseFoto } = await import('../app/scanner');
-    const text = await leseFoto(datei).catch(() => undefined);
+    const text = await import('../app/scanner').then(({ leseFoto }) => leseFoto(datei)).catch(() => undefined);
     if (text) meldeCode.current(text);
     else setStatus('Auf dem Foto wurde kein Code erkannt. Barcode groß, gerade und scharf fotografieren.');
   }

@@ -1,15 +1,14 @@
 import { useSyncExternalStore } from 'react';
 import { zutatById, zutatenSuche } from '../data';
 import { fundEintragen, lesePosten, nochEins, type Posten } from '../domain/einkauf';
-import { offAuswerten, offUrl } from '../domain/produkt';
 import { erkenneZutat } from '../domain/search';
+import { ladeProdukt } from './openFoodFacts';
 
 /**
  * Der gescannte, noch nicht übernommene Einkauf. Liegt außerhalb der Ansicht und in localStorage,
  * damit er einen Reiterwechsel und einen Neustart übersteht (das iPhone beendet Web-Apps im Hintergrund gern).
  */
 const SCHLUESSEL = 'histamin-einkauf-entwurf';
-const ZEITLIMIT_MS = 10_000;
 
 function lade(): Posten[] {
   try {
@@ -49,13 +48,8 @@ const aendere = (schluessel: string, f: (p: Posten) => Posten) =>
 export const aktualisierePosten = (schluessel: string, teil: Partial<Posten>) => aendere(schluessel, (p) => ({ ...p, ...teil }));
 
 async function nachschlagen(schluessel: string, code: string): Promise<void> {
-  const abbruch = new AbortController();
-  const timer = setTimeout(() => abbruch.abort(), ZEITLIMIT_MS);
   try {
-    const antwort = await fetch(offUrl(code), { signal: abbruch.signal });
-    // 404 = Produkt nicht vorhanden; alles andere (Überlastung, Störung) ist nur vorübergehend
-    if (!antwort.ok && antwort.status !== 404) throw new Error(String(antwort.status));
-    const info = antwort.ok ? offAuswerten(await antwort.json()) : undefined;
+    const info = await ladeProdukt(code);
     if (!info) return aktualisierePosten(schluessel, { status: 'unbekannt' });
     const zutat = (info.gattung && erkenneZutat(zutatenSuche, info.gattung)) || erkenneZutat(zutatenSuche, info.name);
     aendere(schluessel, (p) =>
@@ -67,8 +61,6 @@ async function nachschlagen(schluessel: string, code: string): Promise<void> {
     );
   } catch {
     aktualisierePosten(schluessel, { status: 'offline' });
-  } finally {
-    clearTimeout(timer);
   }
 }
 

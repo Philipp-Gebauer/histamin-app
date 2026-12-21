@@ -26,7 +26,8 @@ export function istRezeptpaket(x: unknown): x is Rezeptpaket {
 
 const MAHLZEITEN = ['fruehstueck', 'mittag', 'abend', 'snack'];
 
-function istRezept(x: unknown): x is Rezept {
+/** Vollständig genug, dass es angezeigt und gekocht werden kann. */
+export function istRezept(x: unknown): x is Rezept {
   if (!x || typeof x !== 'object') return false;
   const r = x as Partial<Rezept>;
   const texte = (l: unknown) => Array.isArray(l) && l.every((t) => typeof t === 'string');
@@ -37,6 +38,7 @@ function istRezept(x: unknown): x is Rezept {
     Number(r.minuten) > 0 &&
     MAHLZEITEN.includes(r.mahlzeit as string) &&
     texte(r.schritte) &&
+    r.schritte!.length > 0 &&
     texte(r.tags) &&
     Array.isArray(r.zutaten) &&
     r.zutaten.every((z) => z && typeof z.id === 'string' && z.mengeG > 0)

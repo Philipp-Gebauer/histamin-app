@@ -5,11 +5,20 @@ function abonniere(cb: () => void) {
   return () => window.removeEventListener('hashchange', cb);
 }
 
+/** Kaputte Links (z. B. ein einzelnes „%“) dürfen die App nicht abstürzen lassen. */
+function entschluesseln(teil: string): string {
+  try {
+    return decodeURIComponent(teil);
+  } catch {
+    return teil;
+  }
+}
+
 /** Hash-Routing (#/rezept/abc): funktioniert offline und auf GitHub Pages ohne Server-Konfiguration. */
 export function useRoute(): string[] {
   const hash = useSyncExternalStore(abonniere, () => window.location.hash);
-  const pfad = decodeURIComponent(hash.replace(/^#\/?/, ''));
-  return pfad ? pfad.split('/') : [];
+  const pfad = hash.replace(/^#\/?/, '');
+  return pfad ? pfad.split('/').map(entschluesseln) : [];
 }
 
 export function href(...teile: string[]): string {

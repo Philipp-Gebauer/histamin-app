@@ -8,6 +8,7 @@ import { FRISCHE_FARBE } from './components/texte';
 import { zutatName } from './data';
 import { jetztAktualisieren, useUpdate } from './app/update';
 import { BottomNav, type Reiter } from './components/BottomNav';
+import { Fehlerschutz } from './components/Fehlerschutz';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
 import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
@@ -26,10 +27,10 @@ import { Aufbrauchen } from './features/recipes/Aufbrauchen';
 import { Kochmodus } from './features/recipes/Kochmodus';
 
 function Seite({ route }: { route: string[] }) {
-  const [a, b, c] = route;
+  const [a, b, c, d] = route;
   switch (a) {
     case 'rezept':
-      return <RecipeDetail key={`${b}-${c ?? ''}`} id={b} gekochtStart={c === 'gekocht'} />;
+      return <RecipeDetail key={`${b}-${c ?? ''}`} id={b} gekochtStart={c === 'gekocht'} portionenStart={d} />;
     case 'wochenplan':
       return <RecipesTab ansicht="wochenplan" />;
     case 'aufbrauchen':
@@ -236,7 +237,14 @@ function Rahmen() {
     <div className="mx-auto flex h-full max-w-lg flex-col bg-stone-50">
       {/* relative: hält unsichtbare Dateifelder (sr-only) im Scrollbereich, sonst rutscht die Seite beim Antippen ins Leere */}
       <main ref={main} className="relative flex-1 overflow-y-auto pt-[env(safe-area-inset-top)]">
-        <Seite route={route} />
+        {daten.speicherFehler && (
+          <div className="m-4 space-y-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-700/20" role="alert">
+            <p>Der Speicher auf diesem Gerät ist gerade nicht erreichbar. Schließe die App ganz und öffne sie neu.</p>
+            <Knopf onClick={() => window.location.reload()}>Neu laden</Knopf>
+          </div>
+        )}
+        {/* Erst nach dem Laden der eigenen Daten: Seiten übernehmen daraus Startwerte */}
+        <Fehlerschutz key={pfad}>{(daten.geladen || daten.speicherFehler) && <Seite route={route} />}</Fehlerschutz>
         <p className="px-4 pb-6 pt-2 text-center text-xs text-stone-400">
           Ersetzt keine ärztliche Beratung. Verträglichkeit ist individuell.
         </p>

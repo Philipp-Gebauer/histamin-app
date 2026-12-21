@@ -1,5 +1,15 @@
 [
   {
+    "nr": 6,
+    "datum": "2026-12-21",
+    "punkte": [
+      "Schneller und stabiler: Rezepte und Wochenplan öffnen sich zügig, bei Fehlern bleibt die App benutzbar",
+      "Wochenplan: Rezepte suchst du jetzt per Eingabe statt in einer langen Liste",
+      "Fehler behoben: Der Kochmodus zieht jetzt die gewählte Portionszahl vom Vorrat ab",
+      "Fehler behoben: Unter Check › Produkt reagiert „Suchen“ neben der Barcode-Nummer wieder"
+    ]
+  },
+  {
     "nr": 5,
     "datum": "2026-12-21",
     "punkte": ["Neues Filter-Symbol bei den Rezepten: z. B. höchstens 30 Minuten, vegan, viel Eiweiß oder nicht scharf"]

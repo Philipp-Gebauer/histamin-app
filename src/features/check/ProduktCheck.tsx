@@ -1,11 +1,12 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useNutzerdaten } from '../../app/nutzerdaten';
+import { ladeProdukt } from '../../app/openFoodFacts';
 import { href, navigiere } from '../../app/router';
 import { CodeScanner } from '../../components/CodeScanner';
 import { Abschnitt, Knopf, Leer, StufenBadge, Warnmarken } from '../../components/ui';
 import { zutatenSuche } from '../../data';
 import { bewerteZutaten, zutatStufe } from '../../domain/rating';
-import { erkenneCode, offAuswerten, offUrl, type Produktinfo } from '../../domain/produkt';
+import { erkenneCode, type Produktinfo } from '../../domain/produkt';
 import { erkenneZutat, zerlegeZutatenliste } from '../../domain/search';
 import type { Zutat } from '../../domain/types';
 
@@ -19,7 +20,11 @@ export function ProduktCheck() {
   const [produkt, setProdukt] = useState<Produktinfo & { code: string }>();
   const [hinweis, setHinweis] = useState('');
 
+  // Nur die letzte Suche zählt: Eine langsame ältere Antwort darf die neue nicht überschreiben
+  const suche = useRef(0);
+
   async function nachschlagen(code: string) {
+    const nr = ++suche.current;
     setProdukt(undefined);
     setGeprueft('');
     if (!navigator.onLine) {
@@ -28,8 +33,8 @@ export function ProduktCheck() {
     }
     setHinweis(`Suche Produkt ${code} …`);
     try {
-      const antwort = await fetch(offUrl(code));
-      const info = offAuswerten(antwort.ok ? await antwort.json() : undefined);
+      const info = await ladeProdukt(code);
+      if (nr !== suche.current) return;
       if (!info) {
         setHinweis(`Produkt ${code} ist bei Open Food Facts nicht eingetragen. Tippe die Zutatenliste ab.`);
         return;
@@ -43,6 +48,7 @@ export function ProduktCheck() {
         setHinweis('Für dieses Produkt ist keine Zutatenliste eingetragen. Tippe sie von der Verpackung ab.');
       }
     } catch {
+      if (nr !== suche.current) return;
       setHinweis('Open Food Facts ist gerade nicht erreichbar. Tippe die Zutatenliste ab.');
     }
   }
@@ -82,7 +88,7 @@ export function ProduktCheck() {
             aria-label="Barcode-Nummer"
             className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
           />
-          <Knopf art="sekundaer" disabled={nummer.trim().length < 8}>
+          <Knopf art="sekundaer" onClick={() => gescannt(nummer)} disabled={nummer.trim().length < 8}>
             Suchen
           </Knopf>
         </form>

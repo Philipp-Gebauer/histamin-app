@@ -7,8 +7,12 @@ import {
   exportiere,
   importiere,
   istExport,
+  setzeHaltbarBis,
+  setzeMenge,
   speichereProfil,
   toggleFavorit,
+  verbindungSichern,
+  zumVorrat,
 } from '../src/db/dexie';
 
 beforeEach(async () => {
@@ -59,5 +63,31 @@ describe('Import', () => {
     expect((await importiere(exp)).feedback).toBe(0);
     expect(await db.feedback.count()).toBe(1);
     expect(await db.wuensche.count()).toBe(1);
+  });
+});
+
+describe('Stabilität', () => {
+  it('behält das eigene Haltbarkeitsdatum beim Ändern der Menge', async () => {
+    await zumVorrat(['milch'], { milch: 500 });
+    await setzeHaltbarBis('milch', 1234);
+    await setzeMenge('milch', 300);
+    expect(await db.vorrat.get('milch')).toMatchObject({ mengeG: 300, haltbarBis: 1234 });
+    await setzeMenge('milch', undefined);
+    expect(await db.vorrat.get('milch')).not.toHaveProperty('mengeG');
+  });
+
+  it('stellt eine getrennte Verbindung wieder her', async () => {
+    await zumVorrat(['reis']);
+    db.close();
+    expect(await verbindungSichern()).toBe(true);
+    expect(await verbindungSichern()).toBe(false);
+    expect(await db.vorrat.get('reis')).toBeDefined();
+  });
+
+  it('übernimmt beim Import keine kaputten eigenen Rezepte', async () => {
+    const e = await exportiere();
+    const r = await importiere({ ...e, eigeneRezepte: [{ id: 'x', titel: 'halb' }, null] as never });
+    expect(r.eigeneRezepte).toBe(0);
+    expect(await db.eigeneRezepte.count()).toBe(0);
   });
 });
