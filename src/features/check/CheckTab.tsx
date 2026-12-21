@@ -125,6 +125,14 @@ function GerichteListe() {
         />
         <p className="mt-1 text-xs text-stone-500">Sucht im Namen und in den typischen Zutaten der Gerichte.</p>
       </Abschnitt>
+      {!sucht && (
+        <div className="px-4">
+          <Karte href={href('karte')} className="border-teal-200 bg-teal-50/50 text-sm">
+            <span className="font-medium">Karte fürs Restaurant ›</span>
+            <span className="block text-xs text-stone-600">Zum Vorzeigen, was du nicht verträgst – auf Deutsch und Englisch.</span>
+          </Karte>
+        </div>
+      )}
       {sucht ? (
         <Abschnitt titel="Ergebnisse">
           {treffer.length === 0 ? (

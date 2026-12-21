@@ -117,6 +117,11 @@ export function Anleitung() {
             <b>Restaurant &amp; Fertiggerichte:</b> Gericht suchen (auch nach Zutaten wie „Parmesan“), mit Bestelltipps und
             Alternativen.
           </li>
+          <li>
+            <b>Karte fürs Restaurant:</b> Unter „Restaurant &amp; Fertiggerichte“ zeigt eine Karte groß, was du nicht verträgst, auf
+            Deutsch oder Englisch, auch ohne Internet. Deine eigenen Angaben stehen automatisch dabei. Unpassendes blendest du mit
+            „Anpassen“ aus.
+          </li>
         </ul>
       </Punkt>
 

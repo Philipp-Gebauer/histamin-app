@@ -169,8 +169,10 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Bei jedem Update mit sichtbarer Änderung oben in `src/data/neuigkeiten.json` einen Eintrag mit der nächsten `nr`
   ergänzen (kurz, für die Familie verständlich). Neue Rezepte NICHT eintragen, die App zählt sie selbst.
 - Zutaten heißen so, wie man sie im Alltag nennt („Ei“ statt „Hühnerei“); weitere Suchwörter und Oberbegriffe stehen in `src/data/suchbegriffe.json`.
+- Hinweise beim Öffnen laufen alle über `src/components/Starthinweise.tsx`: höchstens einer je Öffnen.
+- Vorschläge im Wochenplan (`src/domain/planvorschlag.ts`) sind normale Planeinträge mit `vorschlag: true`; von Hand Geplantes nie ändern.
 - Design „Fruit“: Bild und Farben eines Rezepts kommen aus seiner wichtigsten Zutat (`src/domain/motiv.ts`, Werte in `src/motive.css`); neue prägende Zutaten dort einem Motiv zuordnen.
-- Jede neue Zutat braucht Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
+- Jede neue Zutat braucht einen englischen Namen in `src/data/englisch.json` (Restaurantkarte) und Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
 
 ## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)
 

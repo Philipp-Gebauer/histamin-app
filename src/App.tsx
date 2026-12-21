@@ -15,6 +15,7 @@ import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
 import { CheckTab } from './features/check/CheckTab';
 import { GerichtDetail } from './features/check/GerichtDetail';
 import { KategorieListe } from './features/check/KategorieListe';
+import { Restaurantkarte } from './features/check/Restaurantkarte';
 import { ZutatDetail } from './features/check/ZutatDetail';
 import { KnowledgeTab } from './features/knowledge/KnowledgeTab';
 import { Geteilt } from './features/pantry/Geteilt';
@@ -53,6 +54,8 @@ function Seite({ route }: { route: string[] }) {
       return <Geteilt art={b} liste={c} />;
     case 'profil':
       return <ProfileTab />;
+    case 'karte':
+      return <Restaurantkarte />;
     case 'arzt':
       return <Arzttermin />;
     case 'wissen':
@@ -65,6 +68,7 @@ function Seite({ route }: { route: string[] }) {
 function reiterFuer(route: string[]): Reiter {
   switch (route[0]) {
     case 'check':
+    case 'karte':
       return 'check';
     case 'vorrat':
     case 'einkauf':

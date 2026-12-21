@@ -60,7 +60,7 @@ export function Arzttermin() {
         ) : (
           <article className="space-y-4 rounded-xl border border-stone-200 bg-flaeche p-4 text-sm leading-relaxed">
             <header>
-              <h2 className="text-base font-semibold">Essens-Tagebuch bei Verdacht auf Histaminunverträglichkeit</h2>
+              <h2 className="text-base font-semibold">Essens-Tagebuch zur Histaminverträglichkeit</h2>
               <p className="text-stone-600">
                 {datumKurz(b.von)} bis {datumKurz(b.bis)}
               </p>

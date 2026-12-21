@@ -30,6 +30,8 @@ export interface Profil {
   nachfrageAus?: boolean;
   /** Personen für den Wochenvorschlag. */
   planPersonen?: number;
+  /** Gruppen, die nicht auf der Restaurantkarte stehen sollen. */
+  karteOhne?: string[];
 }
 
 /** Die Felder selbst beschreiben die Packung, die zuerst abläuft; ältere App-Stände kennen nur diese eine. */
