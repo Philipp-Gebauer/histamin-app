@@ -4,12 +4,15 @@ import { useNutzerdaten, type Nutzerdaten } from '../app/nutzerdaten';
 import { navigiere } from '../app/router';
 import { sichereDaten } from '../app/sicherung';
 import { zutatName } from '../data';
-import { speichereProfil } from '../db/dexie';
+import { nachfrageBeantworten, speichereProfil } from '../db/dexie';
+import { offeneNachfragen, wannText } from '../domain/nachfrage';
+import type { Vertraeglichkeit } from '../domain/types';
 import { sicherungFaellig, SPAETER_TAGE, vorTagen } from '../domain/sicherung';
 import { FRISCHE_FARBE } from './texte';
 import { Knopf } from './ui';
+import { VertraeglichkeitWahl } from './VertraeglichkeitWahl';
 
-type Art = 'frische' | 'sicherung';
+type Art = 'nachfrage' | 'frische' | 'sicherung';
 
 const HINWEIS_SCHLUESSEL = 'histamin-frische-hinweis';
 
@@ -23,8 +26,11 @@ function frischeHeuteGezeigt(): boolean {
 
 const dringende = (d: Nutzerdaten) => d.baldWeg.filter((b) => b.frische.tage <= 1);
 
+const nachfragen = (d: Nutzerdaten) => (d.profil.nachfrageAus ? [] : offeneNachfragen(d.gekocht, d.feedback).filter((n) => d.rezeptById.has(n.rezeptId)));
+
 /** Höchstens ein Hinweis je Öffnen, das Wichtigste zuerst. Der nächste kommt beim nächsten Mal. */
 function waehle(d: Nutzerdaten): Art | null {
+  if (nachfragen(d).length > 0) return 'nachfrage';
   if (dringende(d).length > 0 && !frischeHeuteGezeigt()) return 'frische';
   if (sicherungFaellig({ ...d.profil, spaeterBis: d.profil.sicherungSpaeterBis, ersterEintrag: d.ersterEintrag })) return 'sicherung';
   return null;
@@ -46,6 +52,7 @@ export function Starthinweise() {
     return () => document.removeEventListener('visibilitychange', sichtbar);
   }, []);
   const zu = () => setArt(null);
+  if (art === 'nachfrage') return <NachfrageHinweis onZu={zu} />;
   if (art === 'frische') return <FrischeHinweis onZu={zu} />;
   if (art === 'sicherung') return <SicherungHinweis onZu={zu} />;
   return null;
@@ -59,6 +66,38 @@ function Fenster({ titel, children }: { titel: string; children: ReactNode }) {
         {children}
       </div>
     </div>
+  );
+}
+
+/** Ein Tipp genügt; bei mehreren Mahlzeiten nacheinander. */
+function NachfrageHinweis({ onZu }: { onZu: () => void }) {
+  const daten = useNutzerdaten();
+  const offen = nachfragen(daten);
+  const n = offen[0];
+  if (!n) return null;
+
+  async function antworte(wert: Vertraeglichkeit | null) {
+    await nachfrageBeantworten(n, wert);
+    if (wert) zeigeMeldung('Danke, ist gespeichert');
+    if (offen.length <= 1) onZu();
+  }
+
+  return (
+    <Fenster titel="Wie ging es dir danach?">
+      <p className="text-sm text-stone-700">
+        Gekocht {wannText(n.am)}: <b>{daten.rezeptById.get(n.rezeptId)?.titel}</b>
+      </p>
+      {/* key: Doppeltipps landen nicht bei der nächsten Mahlzeit */}
+      <VertraeglichkeitWahl key={n.gekochtId} onWahl={(v) => void antworte(v)} />
+      <div className="flex flex-wrap gap-2">
+        <Knopf art="leise" onClick={() => antworte(null)}>
+          Nicht gegessen
+        </Knopf>
+        <Knopf art="leise" onClick={onZu}>
+          Später
+        </Knopf>
+      </div>
+    </Fenster>
   );
 }
 

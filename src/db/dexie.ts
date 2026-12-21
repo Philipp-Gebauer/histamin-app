@@ -5,7 +5,8 @@ import { haltbarkeitTage, TAG_MS } from '../domain/frische';
 import { neuDazu, ordnePackungen, packungSchluessel, setzeGesamt, verbrauche, type Packung } from '../domain/packungen';
 import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
 import { istRezept, type PrivatesRezept } from '../domain/rezeptpaket';
-import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
+import type { Nachfrage } from '../domain/nachfrage';
+import type { Ausnahme, EigenesRezept, Feedback, Vertraeglichkeit } from '../domain/types';
 
 export interface Profil {
   id: 'ich';
@@ -25,6 +26,8 @@ export interface Profil {
   /** Letzte Datensicherung und wie lange die Erinnerung daran ruht. */
   gesichertAm?: number;
   sicherungSpaeterBis?: number;
+  /** Nicht nach der Verträglichkeit gekochter Rezepte fragen. */
+  nachfrageAus?: boolean;
 }
 
 /** Die Felder selbst beschreiben die Packung, die zuerst abläuft; ältere App-Stände kennen nur diese eine. */
@@ -39,6 +42,8 @@ export interface GekochtEintrag {
   id?: number;
   rezeptId: string;
   am: number;
+  /** Frage „Wie ging es dir danach?“ ist erledigt. */
+  nachgefragt?: boolean;
 }
 
 /** Gekochte Reste im Kühlschrank (nach 1 Tag essen oder einfrieren). */
@@ -290,6 +295,17 @@ export async function alsGekochtMerken(rezeptId: string): Promise<void> {
     .filter((p) => !p.gekocht && p.datum <= heute)
     .sort((a, b) => a.datum.localeCompare(b.datum))[0];
   if (offen?.id !== undefined) await db.plan.update(offen.id, { gekocht: true });
+}
+
+/** Antwort auf „Wie ging es dir danach?“; null = nicht gegessen oder unklar. */
+export async function nachfrageBeantworten(n: Nachfrage, wert: Vertraeglichkeit | null): Promise<void> {
+  await db.transaction('rw', db.feedback, db.gekocht, async () => {
+    await db.gekocht.update(n.gekochtId, { nachgefragt: true });
+    if (!wert) return;
+    // Ergänzen statt doppelt zählen; neu mit der Zeit der Mahlzeit, damit sie als ein Kochtag gilt
+    const ergaenzt = n.feedbackId !== undefined && (await db.feedback.update(n.feedbackId, { vertraeglichkeit: wert }));
+    if (!ergaenzt) await db.feedback.add({ ziel: 'rezept', zielId: n.rezeptId, datum: n.am, vertraeglichkeit: wert });
+  });
 }
 
 /** Erledigte Einkäufe in den Vorrat übernehmen und den Kaufzähler erhöhen. */

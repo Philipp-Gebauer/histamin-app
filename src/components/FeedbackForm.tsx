@@ -1,20 +1,14 @@
 import { useState } from 'react';
 import { db } from '../db/dexie';
 import type { Feedback, Vertraeglichkeit } from '../domain/types';
-import { VERTRAEGLICHKEIT_TEXT } from './texte';
 import { Knopf, Sterne } from './ui';
+import { VertraeglichkeitWahl } from './VertraeglichkeitWahl';
 
 interface Props {
   ziel: Feedback['ziel'];
   zielId: string;
   onFertig: () => void;
 }
-
-const OPTIONEN: { wert: Vertraeglichkeit; symbol: string; farbe: string }[] = [
-  { wert: 'gut', symbol: '🙂', farbe: 'ring-emerald-400 bg-emerald-50' },
-  { wert: 'mittel', symbol: '😐', farbe: 'ring-amber-400 bg-amber-50' },
-  { wert: 'schlecht', symbol: '🙁', farbe: 'ring-red-400 bg-red-50' },
-];
 
 export function FeedbackForm({ ziel, zielId, onFertig }: Props) {
   const [geschmack, setGeschmack] = useState<Feedback['geschmack']>();
@@ -42,21 +36,7 @@ export function FeedbackForm({ ziel, zielId, onFertig }: Props) {
       <div>
         <p className="mb-1 text-sm font-medium">Wie hast du es vertragen?</p>
         <p className="mb-2 text-xs text-stone-500">Am besten ein paar Stunden nach dem Essen eintragen.</p>
-        <div className="grid grid-cols-3 gap-2">
-          {OPTIONEN.map((o) => (
-            <button
-              key={o.wert}
-              type="button"
-              onClick={() => setVertraeglichkeit(o.wert)}
-              className={`rounded-lg p-2 text-center text-xs ring-1 ${
-                vertraeglichkeit === o.wert ? `${o.farbe} ring-2` : 'bg-flaeche ring-stone-300'
-              }`}
-            >
-              <span className="block text-2xl">{o.symbol}</span>
-              {VERTRAEGLICHKEIT_TEXT[o.wert]}
-            </button>
-          ))}
-        </div>
+        <VertraeglichkeitWahl wert={vertraeglichkeit} onWahl={setVertraeglichkeit} />
       </div>
       <label className="block">
         <span className="mb-1 block text-sm font-medium">Notiz (optional)</span>

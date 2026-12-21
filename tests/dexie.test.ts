@@ -12,8 +12,7 @@ import {
   speichereProfil,
   toggleFavorit,
   verbindungSichern,
-  zumVorrat,
-} from '../src/db/dexie';
+  zumVorrat, nachfrageBeantworten } from '../src/db/dexie';
 
 beforeEach(async () => {
   await db.transaction('rw', db.tables, async () => Promise.all(db.tables.map((t) => t.clear())));
@@ -88,5 +87,30 @@ describe('Stabilität', () => {
     const r = await importiere({ ...e, eigeneRezepte: [{ id: 'x', titel: 'halb' }, null] as never });
     expect(r.eigeneRezepte).toBe(0);
     expect(await db.eigeneRezepte.count()).toBe(0);
+  });
+});
+
+describe('nachfrageBeantworten', () => {
+  it('ergänzt eine vorhandene Bewertung, sonst legt es eine zum Zeitpunkt der Mahlzeit an', async () => {
+    await db.feedback.clear();
+    await db.gekocht.clear();
+    const am = Date.now() - 5 * 3600000;
+    const g1 = (await db.gekocht.add({ rezeptId: 'a', am })) as number;
+    const g2 = (await db.gekocht.add({ rezeptId: 'b', am })) as number;
+    const f = (await db.feedback.add({ ziel: 'rezept', zielId: 'a', datum: am + 1000, geschmack: 5 })) as number;
+    await nachfrageBeantworten({ gekochtId: g1, rezeptId: 'a', am, feedbackId: f }, 'gut');
+    await nachfrageBeantworten({ gekochtId: g2, rezeptId: 'b', am }, 'schlecht');
+    const alle = await db.feedback.toArray();
+    expect(alle).toHaveLength(2);
+    expect(alle[0]).toMatchObject({ geschmack: 5, vertraeglichkeit: 'gut' });
+    expect(alle[1]).toMatchObject({ zielId: 'b', datum: am, vertraeglichkeit: 'schlecht' });
+    expect((await db.gekocht.toArray()).every((g) => g.nachgefragt)).toBe(true);
+  });
+  it('legt bei „nicht gegessen“ keine Bewertung an', async () => {
+    await db.feedback.clear();
+    const id = (await db.gekocht.add({ rezeptId: 'c', am: 1 })) as number;
+    await nachfrageBeantworten({ gekochtId: id, rezeptId: 'c', am: 1 }, null);
+    expect(await db.feedback.count()).toBe(0);
+    expect((await db.gekocht.get(id))?.nachgefragt).toBe(true);
   });
 });

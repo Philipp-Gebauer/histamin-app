@@ -41,6 +41,22 @@ export function ProfileTab() {
         <Karte className="mt-2">
           <label className="flex items-center justify-between gap-3">
             <span>
+              <span className="font-medium">Nach dem Essen fragen</span>
+              <span className="block text-xs text-stone-500">
+                Ein paar Stunden nach „Gekocht!“ fragt die App beim Öffnen, wie du das Essen vertragen hast.
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={!profil.nachfrageAus}
+              onChange={(e) => speichereProfil({ nachfrageAus: !e.target.checked })}
+              className="h-6 w-6 accent-teal-700"
+            />
+          </label>
+        </Karte>
+        <Karte className="mt-2">
+          <label className="flex items-center justify-between gap-3">
+            <span>
               <span className="font-medium">Nina-Modus</span>
               <span className="block text-xs text-stone-500">
                 Zeigt zusätzlich Rezepte, die nicht histaminarm sind (mit „Nina“ markiert). Sonst bleibt alles gleich.

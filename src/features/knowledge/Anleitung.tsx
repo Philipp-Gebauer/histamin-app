@@ -175,6 +175,11 @@ export function Anleitung() {
           Aus deinen Bewertungen erkennt die App mögliche Auslöser und gut vertragene Zutaten. Die Vorschläge stehen im
           Profil unter „Was die App gelernt hat“ und werden nie automatisch übernommen – du entscheidest.
         </p>
+        <p>
+          <b>„Wie ging es dir danach?“</b> Beschwerden kommen oft erst später. Deshalb fragt die App ab drei Stunden nach „Gekocht!“
+          beim nächsten Öffnen nach, ein Tipp genügt. „Nicht gegessen“ überspringt die Mahlzeit. Abschalten: Profil › „Nach dem
+          Essen fragen“.
+        </p>
       </Punkt>
 
       <Punkt titel="7. Feedback, Wünsche, Daten">
