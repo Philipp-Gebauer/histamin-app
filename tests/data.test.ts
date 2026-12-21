@@ -1,14 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import dishesJson from '../src/data/dishes.json';
 import foodsJson from '../src/data/foods.json';
+import ninaJson from '../src/data/nina-rezepte.json';
 import recipesJson from '../src/data/recipes.json';
 import sourcesJson from '../src/data/sources.json';
+import { TAG_TEXT } from '../src/app/bewertung';
 import { bewerteZutaten } from '../src/domain/rating';
 import type { Gericht, Quelle, Rezept, Zutat } from '../src/domain/types';
 
 const foods = foodsJson as Zutat[];
 const sources = sourcesJson as Quelle[];
 const recipes = recipesJson as Rezept[];
+const nina = ninaJson as Rezept[];
 const dishes = dishesJson as Gericht[];
 const quellenIds = new Set(sources.map((q) => q.id));
 const zutatById = new Map(foods.map((z) => [z.id, z]));
@@ -119,6 +122,42 @@ describe('recipes.json', () => {
     expect(hat('kartoffel')).toBeGreaterThanOrEqual(8);
     expect(hat('haferflocken')).toBeGreaterThanOrEqual(3);
     expect(recipes.filter((r) => r.id.startsWith('tortellini-')).length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+describe('nina-rezepte.json', () => {
+  it('nutzt nur bekannte Zutaten, jede höchstens einmal, mit Menge > 0', () => {
+    for (const r of nina) {
+      expect(doppelte(r.zutaten.map((z) => z.id)), r.id).toEqual([]);
+      for (const z of r.zutaten) {
+        expect(zutatById.has(z.id), `${r.id} → ${z.id}`).toBe(true);
+        expect(z.mengeG, `${r.id} → ${z.id}`).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it('hat gültige Grunddaten und nur Tags mit deutschem Text', () => {
+    expect(doppelte([...recipes, ...nina].map((r) => r.titel.toLowerCase()))).toEqual([]);
+    for (const r of nina) {
+      expect(r.portionen, r.id).toBeGreaterThan(0);
+      expect(r.minuten, r.id).toBeGreaterThan(0);
+      expect(['fruehstueck', 'mittag', 'abend', 'snack'], r.id).toContain(r.mahlzeit);
+      expect(r.schritte.length, r.id).toBeGreaterThan(0);
+      for (const t of r.tags) expect(TAG_TEXT[t], `${r.id} → ${t}`).toBeTruthy();
+    }
+  });
+
+  it('nennt nichts vegan oder vegetarisch, das Fleisch, Fisch, Milch oder Ei enthält', () => {
+    const fleisch = new Set(['Fleisch', 'Fisch & Meeresfrüchte']);
+    const tierisch = new Set(['Eier', 'Milchprodukte & Käse']);
+    const pflanzlich = /drink$|^hafersahne$|^veganer-kaese$/;
+    for (const r of nina) {
+      for (const z of r.zutaten.filter((x) => !x.optional).map((x) => zutatById.get(x.id)!)) {
+        const vegan = r.tags.includes('vegan');
+        if (vegan || r.tags.includes('vegetarisch')) expect(fleisch.has(z.kategorie), `${r.id} → ${z.id}`).toBe(false);
+        if (vegan) expect(tierisch.has(z.kategorie) && !pflanzlich.test(z.id), `${r.id} → ${z.id}`).toBe(false);
+      }
+    }
   });
 });
 

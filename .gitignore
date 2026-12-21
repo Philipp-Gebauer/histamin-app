@@ -9,3 +9,6 @@ CLAUDE.local.md
 
 # Lokale Dokumente (Exporte, PDFs) nicht ins Repo
 *.pdf
+
+# Rezepte aus gekauften Kochbüchern (nur privat)
+*.local.json

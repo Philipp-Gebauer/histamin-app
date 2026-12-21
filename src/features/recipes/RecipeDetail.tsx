@@ -199,6 +199,7 @@ export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekocht
             </li>
           ))}
         </ol>
+        {rezept.vorlage && <p className="mt-3 text-xs text-stone-500">Nach einer Idee aus: {rezept.vorlage}</p>}
       </Abschnitt>
 
       <Abschnitt titel="Bewertung">

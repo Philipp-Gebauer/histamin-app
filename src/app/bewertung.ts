@@ -40,6 +40,13 @@ export const TAG_TEXT: Record<string, string> = {
   resteverwertung: 'Resteverwertung',
   suess: 'süß',
   'ohne-fertigfuellung': 'ohne Fertigfüllung',
+  vegan: 'vegan',
+  proteinreich: 'proteinreich',
+  scharf: 'scharf',
+  getraenk: 'Getränk',
+  alkohol: 'mit Alkohol',
+  festlich: 'festlich',
+  backen: 'Backen',
   eigenes: 'eigenes Rezept',
 };
 

@@ -9,7 +9,7 @@ import { rezept } from './helpers';
 
 const tabelle: Record<string, ZutatNaehrwerte> = tabelleJson;
 const alle = [...recipes, ...nina] as Rezept[];
-const ALKOHOL = new Set(['rotwein', 'weisswein', 'sekt', 'bier']);
+const ALKOHOL = new Set(['rotwein', 'weisswein', 'sekt', 'bier', 'spirituosen', 'mirin']);
 
 describe('naehrwerte.json', () => {
   it('hat Werte für genau die Zutaten aus foods.json', () => {

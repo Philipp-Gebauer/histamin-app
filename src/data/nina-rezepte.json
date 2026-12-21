@@ -1,1 +1,6600 @@
-[]
+[
+  {
+    "id": "aperol-spritz",
+    "titel": "Aperol Spritz",
+    "portionen": 1,
+    "minuten": 5,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sekt",
+        "mengeG": 60
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 40
+      },
+      {
+        "id": "orange",
+        "mengeG": 15
+      },
+      {
+        "id": "wasser",
+        "mengeG": 20,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Drei bis vier Eiswürfel in ein Glas geben, Prosecco und Aperol darübergießen.",
+      "Mit etwas Mineralwasser auffüllen und mit einer Orangenscheibe servieren.",
+      "Variante: ein Schuss Granatapfelsaft dazu."
+    ],
+    "tags": [
+      "getraenk",
+      "alkohol"
+    ]
+  },
+  {
+    "id": "apfel-zimt-bellini",
+    "titel": "Apfel-Zimt-Bellini ohne Alkohol",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "apfelsaft",
+        "mengeG": 500
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "sekt-alkoholfrei",
+        "mengeG": 200
+      }
+    ],
+    "schritte": [
+      "Apfelsaft mit Zimt 10 Minuten einkochen und ganz abkühlen lassen.",
+      "Mit Eiswürfeln kräftig schütteln und die Gläser halb füllen.",
+      "Mit alkoholfreiem Sekt aufgießen, nach Wunsch eine Zimtstange dazu."
+    ],
+    "tags": [
+      "getraenk",
+      "vegan"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "apfelpunsch",
+    "titel": "Apfelpunsch ohne Alkohol",
+    "portionen": 4,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "apfelsaft",
+        "mengeG": 500
+      },
+      {
+        "id": "orangensaft",
+        "mengeG": 125
+      },
+      {
+        "id": "zucker",
+        "mengeG": 75
+      },
+      {
+        "id": "fruechtetee",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 500
+      },
+      {
+        "id": "zimt",
+        "mengeG": 4
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 50
+      },
+      {
+        "id": "sternanis",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Früchtetee mit 375 ml Wasser kräftig aufbrühen.",
+      "Restliches Wasser mit Zucker aufkochen, Zimtstangen 2 Minuten darin ziehen lassen.",
+      "Säfte und Tee zugießen und nur noch erhitzen, nicht kochen.",
+      "Zimt herausnehmen, mit Orangen- oder Zitronenscheibe servieren."
+    ],
+    "tags": [
+      "getraenk",
+      "vegan"
+    ]
+  },
+  {
+    "id": "appenzeller-fleischvoegel",
+    "titel": "Appenzeller Fleischvögel",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "rindfleisch",
+        "mengeG": 600
+      },
+      {
+        "id": "bruehwurst",
+        "mengeG": 300
+      },
+      {
+        "id": "rohschinken",
+        "mengeG": 60
+      },
+      {
+        "id": "karotte",
+        "mengeG": 100
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "butterschmalz",
+        "mengeG": 25
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 20
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 700
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 100
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Rindsplätzli auslegen, jedes mit luftgetrocknetem Rindfleisch und 50 g Brät belegen, aufrollen und binden.",
+      "In Butterschmalz rundum anbraten, Karotte und die mit Nelken gespickte Zwiebel mitbraten, alles in eine Form geben.",
+      "Mehl im Bratfett anrösten, unter Rühren mit Brühe und Rotwein ablöschen und über das Fleisch gießen.",
+      "Bei 150 °C eine Stunde schmoren. Dazu passt Kartoffelpüree."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "blutorangensalat-burrata",
+    "titel": "Blutorangensalat mit Burrata und Pistazien",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "orange",
+        "mengeG": 500
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "pistazie",
+        "mengeG": 50
+      },
+      {
+        "id": "burrata",
+        "mengeG": 125
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 8
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Blutorangen samt weißer Haut schälen und in Scheiben schneiden. Dünn einölen und sehr heiß kurz von beiden Seiten anbraten.",
+      "Pistazien ohne Fett rösten.",
+      "Orangen anrichten, Burrata in die Mitte setzen, mit Öl und etwas Essig beträufeln.",
+      "Mit Salzflocken, Pfeffer, Pistazien und Basilikum bestreuen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "schnell"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "blaetterteig-tannenbaeume",
+    "titel": "Blätterteig-Tannenbäume am Spieß",
+    "portionen": 20,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "blaetterteig",
+        "mengeG": 270
+      },
+      {
+        "id": "kochschinken",
+        "mengeG": 150
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 18
+      },
+      {
+        "id": "thymian",
+        "mengeG": 2
+      },
+      {
+        "id": "apfel",
+        "mengeG": 150
+      }
+    ],
+    "schritte": [
+      "Holzspieße kurz wässern. Teig ausrollen, mit Schinken belegen und quer in 20 Streifen schneiden.",
+      "Streifen in Schlangenlinien auf die Spieße stecken, mit verquirltem Eigelb bestreichen und bei 210 °C Umluft 12–14 Minuten backen.",
+      "Aus der Apfelschale Sterne ausstechen und als Spitze aufstecken, mit Thymian bestreuen."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "pilzgulasch-burgunder",
+    "titel": "Burgunder Pilzgulasch mit Bandnudeln",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "champignon",
+        "mengeG": 400
+      },
+      {
+        "id": "kraeuterseitling",
+        "mengeG": 400
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 9
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 36
+      },
+      {
+        "id": "butter",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 200
+      },
+      {
+        "id": "karotte",
+        "mengeG": 300
+      },
+      {
+        "id": "staudensellerie",
+        "mengeG": 60
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 30
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 200
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 200
+      },
+      {
+        "id": "thymian",
+        "mengeG": 3
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 20
+      },
+      {
+        "id": "nudeln",
+        "mengeG": 500
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 15
+      },
+      {
+        "id": "orange",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Pilze in Öl und Butter 5 Minuten kräftig anbraten, Knoblauch und Salz zugeben, weitere 3 Minuten braten, herausnehmen.",
+      "Schalotten, Karotten und Sellerie im restlichen Öl rösten, Tomatenmark 5 Minuten mitbraten.",
+      "Pilze zurückgeben, mit Rotwein und Brühe ablöschen. Thymian, Lorbeer und Ahornsirup zugeben und zugedeckt 30–40 Minuten köcheln.",
+      "Mit Bandnudeln anrichten, Orangenscheiben und Petersilie darauf."
+    ],
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  {
+    "id": "rollschinken-kartoffelsalat",
+    "titel": "Rollschinken in Weißwein mit badischem Kartoffelsalat",
+    "portionen": 4,
+    "minuten": 150,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kasseler",
+        "mengeG": 1500
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 1500
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "wacholder",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "piment",
+        "mengeG": 1
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "senf",
+        "mengeG": 15
+      },
+      {
+        "id": "branntweinessig",
+        "mengeG": 30
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "2,5 l Wasser mit Weißwein, gespickten Zwiebeln und Gewürzen aufkochen. Schinken darin bei mittlerer Hitze etwa 2 Stunden garen, Sud aufheben.",
+      "Kartoffeln in der Schale kochen, pellen und in Scheiben hobeln.",
+      "Mit Senf, Essig, Öl, Salz und Pfeffer mischen und nach und nach heißen Sud unterheben, bis der Salat glänzt.",
+      "Zwei bis drei Stunden ziehen lassen, nachwürzen und mit dem aufgeschnittenen Schinken servieren."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "butternut-suppe-feta",
+    "titel": "Butternut-Suppe mit Feta und Granatapfel",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "butternut",
+        "mengeG": 900
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 9
+      },
+      {
+        "id": "wasser",
+        "mengeG": 450
+      },
+      {
+        "id": "kuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 1
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 15
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "feta",
+        "mengeG": 100
+      },
+      {
+        "id": "granatapfel",
+        "mengeG": 80
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Zwiebeln und Knoblauch in Öl andünsten, Kürbiswürfel 5 Minuten mitdünsten.",
+      "Kümmel, Kurkuma und Wasser zugeben, zugedeckt 20 Minuten weich kochen und pürieren.",
+      "Mit Zitronensaft und Salz abschmecken, mit Feta und Granatapfelkernen bestreuen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "tarte-apfel-camembert",
+    "titel": "Tarte mit Äpfeln und Camembert",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zwiebel",
+        "mengeG": 320
+      },
+      {
+        "id": "butter",
+        "mengeG": 25
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 18
+      },
+      {
+        "id": "thymian",
+        "mengeG": 3
+      },
+      {
+        "id": "zucker",
+        "mengeG": 8
+      },
+      {
+        "id": "apfel",
+        "mengeG": 600
+      },
+      {
+        "id": "camembert",
+        "mengeG": 250
+      },
+      {
+        "id": "blaetterteig",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Zwiebeln fein schneiden und mit Thymian in Butter und Öl weich dünsten, dabei den Zucker zugeben.",
+      "Blätterteig auf ein Blech legen, Zwiebeln darauf verteilen und rundum 2 cm Rand lassen.",
+      "Apfelschnitze und Camembertscheiben im Wechsel auflegen, Rand einschlagen.",
+      "Bei 180 °C Umluft etwa 35 Minuten backen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "backen"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "lebkuchen-cake-pops",
+    "titel": "Lebkuchen-Cake-Pops",
+    "portionen": 12,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "lebkuchen",
+        "mengeG": 300
+      },
+      {
+        "id": "orangensaft",
+        "mengeG": 45
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 150
+      },
+      {
+        "id": "zucker",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Lebkuchen zerbröseln, mit Orangensaft verkneten und 12 Kugeln formen.",
+      "Kuchenglasur schmelzen, Spieße kurz eintauchen, in die Kugeln stecken und 5 Minuten kühlen.",
+      "Kugeln in die Glasur tauchen, mit Streuseln verzieren und eine Stunde fest werden lassen."
+    ],
+    "tags": [
+      "suess",
+      "festlich"
+    ]
+  },
+  {
+    "id": "heisse-schokolade-orange",
+    "titel": "Heiße Schokolade mit Orange und Zimt",
+    "portionen": 4,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "milch",
+        "mengeG": 600
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 15
+      },
+      {
+        "id": "kakao",
+        "mengeG": 30
+      },
+      {
+        "id": "zucker",
+        "mengeG": 25
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "orange",
+        "mengeG": 5
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 160
+      },
+      {
+        "id": "sahne",
+        "mengeG": 150
+      }
+    ],
+    "schritte": [
+      "Milch mit Stärke, Kakao, Zucker, Zimtstange und Orangenabrieb unter Rühren erwärmen.",
+      "100 g dunkle Schokolade im Wasserbad schmelzen, einrühren und kurz aufkochen, Zimt entfernen.",
+      "Mit geschlagener Sahne und restlicher gehackter Schokolade servieren."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "getraenk"
+    ]
+  },
+  {
+    "id": "eierlikoer",
+    "titel": "Eierlikör selbst gemacht",
+    "portionen": 20,
+    "minuten": 35,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sahne",
+        "mengeG": 250
+      },
+      {
+        "id": "milch",
+        "mengeG": 250
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "sternanis",
+        "mengeG": 1
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 90
+      },
+      {
+        "id": "zucker",
+        "mengeG": 250
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 250
+      }
+    ],
+    "schritte": [
+      "Flasche und Trichter 5 Minuten auskochen.",
+      "Sahne und Milch mit Vanille und Sternanis aufkochen, abkühlen lassen und die Gewürze entfernen.",
+      "Eigelb mit Puderzucker sehr hell und schaumig schlagen, Sahnemilch unterrühren.",
+      "Kirschwasser oder Weinbrand in dünnem Strahl einrühren und abfüllen. Gut gekühlt einige Wochen haltbar, enthält rohes Ei."
+    ],
+    "tags": [
+      "getraenk",
+      "alkohol",
+      "vegetarisch"
+    ]
+  },
+  {
+    "id": "entenbrust-orangensosse",
+    "titel": "Entenbrust mit Orangensoße",
+    "portionen": 4,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "orange",
+        "mengeG": 450
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "honig",
+        "mengeG": 20
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 15
+      },
+      {
+        "id": "entenbrust",
+        "mengeG": 650
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "butterschmalz",
+        "mengeG": 20
+      },
+      {
+        "id": "butter",
+        "mengeG": 50
+      }
+    ],
+    "schritte": [
+      "Etwas Orangenschale in feine Streifen schneiden, zwei Orangen auspressen, die dritte filetieren.",
+      "Schale, Saft, Zimt, Honig und Sojasoße mischen. Entenhaut kreuzweise einschneiden und das Fleisch eine Stunde marinieren.",
+      "Abtropfen, würzen und auf der Hautseite 10 Minuten knusprig braten, Fett abgießen.",
+      "Wenden, Marinade und Filets zugeben und 8–10 Minuten köcheln. Fleisch in Folie ruhen lassen.",
+      "Soße stark einkochen, Butter einrühren, abschmecken und zum aufgeschnittenen Fleisch servieren."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "farfalle-curry",
+    "titel": "Farfalle mit Curry-Geschnetzeltem",
+    "portionen": 4,
+    "minuten": 20,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 320
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "staudensellerie",
+        "mengeG": 200
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "schweinefleisch",
+        "mengeG": 300
+      },
+      {
+        "id": "curry",
+        "mengeG": 4
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 20
+      },
+      {
+        "id": "mandarine",
+        "mengeG": 160
+      },
+      {
+        "id": "marmelade",
+        "mengeG": 40
+      },
+      {
+        "id": "creme-fraiche",
+        "mengeG": 40
+      },
+      {
+        "id": "majoran",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Farfalle kochen. Schalotten, Knoblauch und Sellerie in Öl 3 Minuten dünsten.",
+      "Fleischstreifen zugeben und 4 Minuten kräftig braten, nach der Hälfte das Curry zugeben.",
+      "Mit Marsala und Mandarinensaft ablöschen, Aprikosenmarmelade und Crème fraîche einrühren.",
+      "Abschmecken und mit Majoran auf den Nudeln anrichten."
+    ],
+    "tags": [
+      "schnell"
+    ]
+  },
+  {
+    "id": "farinata-tomate",
+    "titel": "Farinata – Kichererbsenfladen mit Tomaten",
+    "portionen": 4,
+    "minuten": 50,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "kichererbsenmehl",
+        "mengeG": 125
+      },
+      {
+        "id": "wasser",
+        "mengeG": 350
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "tomate",
+        "mengeG": 200
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 50
+      },
+      {
+        "id": "oregano",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Kichererbsenmehl mit Wasser glatt rühren und zugedeckt mehrere Stunden, am besten über Nacht, ruhen lassen.",
+      "Teig würzen. Form (20 × 30 cm) mit Backpapier auslegen, erst das Öl, dann den Teig hineingießen.",
+      "Tomatenscheiben und Oregano darauf verteilen und bei 200 °C Umluft 40–45 Minuten backen.",
+      "Abkühlen lassen, bis der Fladen fest ist, und in Quadrate schneiden."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "karpfen-kartoffelsalat",
+    "titel": "Gebackener Karpfen mit tschechischem Kartoffelsalat",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "karpfen",
+        "mengeG": 600
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 40
+      },
+      {
+        "id": "ei",
+        "mengeG": 320
+      },
+      {
+        "id": "milch",
+        "mengeG": 30
+      },
+      {
+        "id": "paniermehl",
+        "mengeG": 80
+      },
+      {
+        "id": "butterschmalz",
+        "mengeG": 60
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 60
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "karotte",
+        "mengeG": 280
+      },
+      {
+        "id": "knollensellerie",
+        "mengeG": 250
+      },
+      {
+        "id": "erbsen",
+        "mengeG": 200
+      },
+      {
+        "id": "kochschinken",
+        "mengeG": 200
+      },
+      {
+        "id": "essiggurke",
+        "mengeG": 150
+      },
+      {
+        "id": "mayonnaise",
+        "mengeG": 175
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Gekochte Kartoffeln, Karotten, Sellerie und vier hart gekochte Eier würfeln.",
+      "Mit Erbsen, Schinken, Gurken, Mayonnaise und etwas Gurkenwasser mischen und würzen.",
+      "Karpfenfilets salzen, in Mehl, verquirltem Ei mit Milch und Semmelbröseln wenden und goldbraun braten.",
+      "Mit Zitronenspalten servieren. Leichter: einen Teil der Mayonnaise durch Joghurt ersetzen."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "gluehmost",
+    "titel": "Glühmost ohne Alkohol",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "apfelsaft",
+        "mengeG": 1000
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "sternanis",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Süßmost mit Zimt, Nelken und Sternanis aufkochen.",
+      "Vom Herd nehmen und zugedeckt 15 Minuten ziehen lassen.",
+      "Absieben und heiß trinken."
+    ],
+    "tags": [
+      "getraenk",
+      "vegan"
+    ]
+  },
+  {
+    "id": "kraeuter-hummus",
+    "titel": "Grüner Kräuter-Hummus",
+    "portionen": 8,
+    "minuten": 10,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "kichererbsen",
+        "mengeG": 500
+      },
+      {
+        "id": "tahini",
+        "mengeG": 120
+      },
+      {
+        "id": "spinat",
+        "mengeG": 30
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 15
+      },
+      {
+        "id": "koriander",
+        "mengeG": 15
+      },
+      {
+        "id": "minze",
+        "mengeG": 5
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 40
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "pistazie",
+        "mengeG": 20,
+        "optional": true
+      },
+      {
+        "id": "sesam",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kichererbsen abspülen und mit Tahini, Spinat, Kräutern, Öl, Salz und Pfeffer mehrere Minuten cremig mixen, bei Bedarf etwas Wasser zugeben.",
+      "In eine Schale streichen, mit Öl beträufeln und mit Pistazien, Sesam und Kräutern bestreuen."
+    ],
+    "tags": [
+      "vegan",
+      "schnell",
+      "glutenfrei"
+    ],
+    "vorlage": "The Rogue Brussel Sprout"
+  },
+  {
+    "id": "butterringli",
+    "titel": "Grosis Butterringli",
+    "portionen": 100,
+    "minuten": 120,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 250
+      },
+      {
+        "id": "zucker",
+        "mengeG": 258
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "mandel",
+        "mengeG": 125
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 400
+      }
+    ],
+    "schritte": [
+      "Butter cremig rühren, Zucker, Vanillezucker und Ei hell aufschlagen, Mehl und gemahlene Mandeln unterkneten. Eine Stunde kühlen.",
+      "7 mm dick ausrollen, in Streifen schneiden, zu Ringen formen und nochmals 30 Minuten kühlen.",
+      "Bei 200 °C etwa 15 Minuten backen und in einer Blechdose aufbewahren. Ergibt rund 100 Stück."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "festlich"
+    ]
+  },
+  {
+    "id": "gruener-gluehwein",
+    "titel": "Grüner Glühwein",
+    "portionen": 4,
+    "minuten": 20,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weisswein",
+        "mengeG": 1500
+      },
+      {
+        "id": "orangensaft",
+        "mengeG": 500
+      },
+      {
+        "id": "orange",
+        "mengeG": 150
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "zucker",
+        "mengeG": 40
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 40
+      }
+    ],
+    "schritte": [
+      "Weißwein mit Glühweingewürz erhitzen, nicht kochen, ziehen lassen und absieben.",
+      "Orangensaft, Orangenstücke und Zucker nach Geschmack zugeben und wieder erhitzen.",
+      "Blue Curaçao zugießen, bis die Farbe passt, und mit Orangenschnitz servieren."
+    ],
+    "tags": [
+      "getraenk",
+      "alkohol"
+    ]
+  },
+  {
+    "id": "gruenkohl-pinkel",
+    "titel": "Grünkohl mit Pinkel nach Bremer Art",
+    "portionen": 6,
+    "minuten": 120,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "gruenkohl",
+        "mengeG": 3000
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 320
+      },
+      {
+        "id": "margarine",
+        "mengeG": 80
+      },
+      {
+        "id": "kasseler",
+        "mengeG": 800
+      },
+      {
+        "id": "speck",
+        "mengeG": 150
+      },
+      {
+        "id": "mettwurst",
+        "mengeG": 900
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 40
+      },
+      {
+        "id": "senf",
+        "mengeG": 15
+      },
+      {
+        "id": "piment",
+        "mengeG": 1
+      },
+      {
+        "id": "zucker",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 8
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 1200
+      }
+    ],
+    "schritte": [
+      "Zwiebeln in Margarine glasig dünsten, geputzten Grünkohl zugeben und mit so viel Wasser aufgießen, dass er leicht schwimmt. Eine Stunde kochen.",
+      "Mit Senf, Piment, Zucker, Salz und Pfeffer würzen, Hafergrütze einrühren. Kasseler, Speck und die Koch- und Pinkelwürste darauflegen.",
+      "Weiter garen, bis der Kohl olivgrün und das Fleisch durch ist, gelegentlich umrühren.",
+      "Nach Wunsch eine halbe Pinkelwurst unter den Kohl rühren. Mit Salzkartoffeln servieren."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "haselnuss-makroenchen",
+    "titel": "Haselnuss-Makrönchen",
+    "portionen": 50,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "eiweiss",
+        "mengeG": 100
+      },
+      {
+        "id": "salz",
+        "mengeG": 0.5
+      },
+      {
+        "id": "zucker",
+        "mengeG": 100
+      },
+      {
+        "id": "haselnuss",
+        "mengeG": 400
+      }
+    ],
+    "schritte": [
+      "Eiweiß mit Salz sehr steif schlagen, Zucker einrieseln lassen und glänzend schlagen.",
+      "350 g gemahlene Haselnüsse unterheben, kleine Häufchen aufs Blech setzen und mit je einer ganzen Nuss verzieren.",
+      "6 Stunden oder über Nacht trocknen lassen, dann bei 180 °C 8–12 Minuten backen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "glutenfrei",
+      "festlich"
+    ]
+  },
+  {
+    "id": "hirsch-blaetterteig",
+    "titel": "Hirschfilet im Blätterteig mit Rotweinbirnen",
+    "portionen": 4,
+    "minuten": 90,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "blaetterteig",
+        "mengeG": 300
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 30
+      },
+      {
+        "id": "champignon",
+        "mengeG": 250
+      },
+      {
+        "id": "butter",
+        "mengeG": 25
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 40
+      },
+      {
+        "id": "sahne",
+        "mengeG": 45
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 6
+      },
+      {
+        "id": "leberpastete",
+        "mengeG": 100
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 18
+      },
+      {
+        "id": "wild",
+        "mengeG": 800
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 24
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 80
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 750
+      },
+      {
+        "id": "zucker",
+        "mengeG": 150
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "birne",
+        "mengeG": 1200
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Schalotte und fein gehackte Pilze in Butter braten, bis die Flüssigkeit weg ist. Madeira und Sahne einkochen, würzen, Petersilie unterheben und abkühlen lassen.",
+      "Filet würzen, rundum scharf anbraten und ruhen lassen.",
+      "Ein Viertel der Pilze auf den Teig geben, Filet rundum mit Leberpastete bestreichen, auflegen und mit den restlichen Pilzen bedecken. Teig einschlagen, andrücken und mit Eigelb bestreichen.",
+      "Bei 200 °C Umluft etwa 40 Minuten backen.",
+      "Rotwein mit Zitrone, Zucker und Zimt 10 Minuten köcheln, geschälte Birnen darin 10 Minuten garen und im Sud abkühlen lassen."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "italienischer-salat",
+    "titel": "Italienischer Salat mit selbst gemachter Mayonnaise",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "erbsen",
+        "mengeG": 130
+      },
+      {
+        "id": "essiggurke",
+        "mengeG": 110
+      },
+      {
+        "id": "bruehwurst",
+        "mengeG": 250
+      },
+      {
+        "id": "ei",
+        "mengeG": 180
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 140
+      },
+      {
+        "id": "senf",
+        "mengeG": 5
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10
+      },
+      {
+        "id": "honig",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Ein Ei mit Senf, Zitronensaft, Salz, Pfeffer und Öl in ein hohes Gefäß geben, Stabmixer am Boden starten und langsam hochziehen. Mit Honig abschmecken.",
+      "Kartoffeln und zwei Eier kochen, abkühlen lassen und klein würfeln.",
+      "Wurst und Gurken würfeln, Karotten und Erbsen abtropfen lassen und alles mit der Mayonnaise mischen."
+    ],
+    "tags": []
+  },
+  {
+    "id": "julskinka",
+    "titel": "Julskinka – schwedischer Weihnachtsschinken",
+    "portionen": 6,
+    "minuten": 210,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "schweinefleisch",
+        "mengeG": 1350
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "piment",
+        "mengeG": 1
+      },
+      {
+        "id": "senf",
+        "mengeG": 15
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 36
+      },
+      {
+        "id": "paniermehl",
+        "mengeG": 25
+      },
+      {
+        "id": "zucker",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 12
+      }
+    ],
+    "schritte": [
+      "Schwarte einschneiden. 1–2 l Wasser mit Zwiebel und Gewürzen aufkochen und den Schinken bedeckt etwa 3 Stunden sanft garen.",
+      "Schwarte entfernen, Fleisch mit Zucker, Salz und Pfeffer bestreuen und in eine Form setzen.",
+      "Eigelb, Senf und zwei Drittel des Paniermehls verrühren, aufstreichen, den Rest darüberstreuen.",
+      "Bei 250 °C oben im Ofen 15 Minuten überbacken. Warm oder kalt in dünnen Scheiben servieren."
+    ],
+    "tags": [
+      "festlich",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "karpfen-bierteig-risotto",
+    "titel": "Karpfen im Bierteig mit Gurken-Risotto",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 80
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "bier",
+        "mengeG": 80
+      },
+      {
+        "id": "karpfen",
+        "mengeG": 400
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 6
+      },
+      {
+        "id": "butterschmalz",
+        "mengeG": 60
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 30
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 24
+      },
+      {
+        "id": "reis",
+        "mengeG": 150
+      },
+      {
+        "id": "gurke",
+        "mengeG": 500
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 8
+      },
+      {
+        "id": "wasser",
+        "mengeG": 400
+      },
+      {
+        "id": "butter",
+        "mengeG": 20
+      },
+      {
+        "id": "parmesan",
+        "mengeG": 40
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Mehl bis auf einen Esslöffel mit Ei, Bier und Salz glatt rühren und 30 Minuten ruhen lassen.",
+      "Halbe Gurke entkernen und zu 200 ml Saft mixen, den Rest fein würfeln.",
+      "Schalotte und Risottoreis in Öl glasig dünsten, mit Gurkensaft ablöschen und nach und nach heiße Brühe zugießen, 20–25 Minuten rühren. Butter und die Hälfte des Käses unterziehen.",
+      "Karpfenstücke in Mehl mit Paprika wenden, durch den Bierteig ziehen und in Butterschmalz je Seite 2–3 Minuten backen.",
+      "Risotto mit restlichem Käse und Gurkenwürfeln anrichten."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "kaspressknoedel",
+    "titel": "Kaspressknödel mit Kräutersalat",
+    "portionen": 3,
+    "minuten": 35,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "weissbrot",
+        "mengeG": 200
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "milch",
+        "mengeG": 125
+      },
+      {
+        "id": "emmentaler",
+        "mengeG": 125
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 45
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "kopfsalat",
+        "mengeG": 100
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "apfelessig",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Semmelwürfel mit lauwarmer Milch übergießen. Zwiebel in Öl glasig dünsten, mit Eiern, geriebenem Bergkäse, Salz und Pfeffer untermischen.",
+      "Etwa 10 kleine Knödel formen, flach drücken und in der Pfanne mehrere Minuten goldbraun braten.",
+      "Blattsalat und Kräuter mit Essig, Öl, Salz und Pfeffer anmachen und die Knödel darauf anrichten."
+    ],
+    "tags": [
+      "vegetarisch"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "kichererbsenpfanne-ei-salbei",
+    "titel": "Kichererbsenpfanne mit cremigem Ei und Salbei",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kichererbsen",
+        "mengeG": 240
+      },
+      {
+        "id": "ei",
+        "mengeG": 180
+      },
+      {
+        "id": "tomate",
+        "mengeG": 160
+      },
+      {
+        "id": "harissa",
+        "mengeG": 5
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "spinat",
+        "mengeG": 40
+      },
+      {
+        "id": "salbei",
+        "mengeG": 5
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 1
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 15
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 30
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 3
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Salbeiblätter in Öl kurz knusprig braten und auf Küchenpapier legen.",
+      "Schalotte mit Rosmarin glasig dünsten, Knoblauch, Harissa und Tomatenmark kurz mitrösten. Kichererbsen und Paprikapulver zugeben und anrösten.",
+      "Tomaten 2 Minuten mitgaren, Rosmarin entfernen, Sahne einrühren, aufkochen und Spinat zusammenfallen lassen.",
+      "Mulden formen, Eier hineingleiten lassen und zugedeckt bei kleiner Hitze 2 Minuten (weich) oder länger garen. Salbei darüberstreuen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "knoblauchsuppe",
+    "titel": "Knoblauchsuppe mit Croûtons",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 90
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 90
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 55
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 30
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1500
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 600
+      },
+      {
+        "id": "sahne",
+        "mengeG": 400
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 108
+      },
+      {
+        "id": "weissbrot",
+        "mengeG": 200
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Gepressten Knoblauch kurz in Butter dünsten, Mehl einrühren.",
+      "Mit Brühe und Wein ablöschen und eine Stunde ganz leise köcheln lassen, dann sieben.",
+      "Vom Herd nehmen, Sahne mit Eigelb verquirlen und einrühren, nicht mehr kochen.",
+      "Mit gerösteten Brotwürfeln und Schnittlauch servieren."
+    ],
+    "tags": [
+      "vegetarisch"
+    ]
+  },
+  {
+    "id": "kaesekekse",
+    "titel": "Käsekekse aus Käseresten",
+    "portionen": 30,
+    "minuten": 90,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 200
+      },
+      {
+        "id": "butter",
+        "mengeG": 150
+      },
+      {
+        "id": "gouda-alt",
+        "mengeG": 200
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1,
+        "optional": true
+      },
+      {
+        "id": "walnuss",
+        "mengeG": 30,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Mehl, Butter, geriebenen Hartkäse und Eier verkneten, nach Wunsch Pfeffer oder gehackte Nüsse zugeben. Eine Stunde kühlen.",
+      "Ausrollen und kleine Kreise ausstechen.",
+      "Bei 180 °C etwa 10 Minuten backen. Ergibt rund 30 Stück."
+    ],
+    "tags": [
+      "vegetarisch",
+      "backen"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "lachspasteten",
+    "titel": "Blätterteigpasteten mit Lachs und Sellerie",
+    "portionen": 4,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "blaetterteig",
+        "mengeG": 320
+      },
+      {
+        "id": "lachs",
+        "mengeG": 400
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 30
+      },
+      {
+        "id": "staudensellerie",
+        "mengeG": 400
+      },
+      {
+        "id": "butterschmalz",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 150
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      }
+    ],
+    "schritte": [
+      "Pasteten nach Packung aufbacken. Lachswürfel in Butterschmalz 2 Minuten braten und herausnehmen.",
+      "Schalotte und Selleriescheiben 3 Minuten dünsten, würzen, Wein zugießen und 5 Minuten zugedeckt köcheln.",
+      "Sahne schaumig schlagen und unterheben, Lachs nur noch erwärmen und alles in die Pasteten füllen."
+    ],
+    "tags": [
+      "festlich",
+      "schnell"
+    ]
+  },
+  {
+    "id": "mandarinen-tiramisu",
+    "titel": "Mandarinen-Tiramisu",
+    "portionen": 4,
+    "minuten": 20,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "mandarine",
+        "mengeG": 480
+      },
+      {
+        "id": "zucker",
+        "mengeG": 38
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 25
+      },
+      {
+        "id": "loeffelbiskuit",
+        "mengeG": 150
+      },
+      {
+        "id": "quark",
+        "mengeG": 150
+      },
+      {
+        "id": "mascarpone",
+        "mengeG": 250
+      },
+      {
+        "id": "milch",
+        "mengeG": 100
+      },
+      {
+        "id": "kakao",
+        "mengeG": 6
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Drei Mandarinen auspressen, Saft mit Zucker und Orangenlikör verrühren. Die anderen schälen und in Scheiben schneiden.",
+      "Die Hälfte der Biskuits in eine Form legen, mit der Hälfte des Safts tränken und mit Mandarinen belegen.",
+      "Quark, Mascarpone und Milch verrühren, die Hälfte daraufstreichen und Biskuits, Saft und Creme noch einmal schichten.",
+      "Mindestens 2 Stunden kühlen und mit Kakao und Zimt bestäuben."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "markbein-kapernsalat",
+    "titel": "Markknochen mit Petersilien-Kapern-Salat",
+    "portionen": 4,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "markknochen",
+        "mengeG": 120
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 40
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 30
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 15
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "kapern",
+        "mengeG": 25
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "weissbrot",
+        "mengeG": 160
+      }
+    ],
+    "schritte": [
+      "Kalbsmarkknochen (ergeben etwa 120 g Mark) bei 220 °C je nach Größe 10–15 Minuten backen, bis das Mark blubbert.",
+      "Petersilie mit Schalotte, Kapern, Zitronensaft und Öl erst kurz vor dem Essen mischen.",
+      "Mark mit grobem Salz, Salat und geröstetem Brot servieren."
+    ],
+    "tags": [
+      "schnell",
+      "festlich"
+    ]
+  },
+  {
+    "id": "mulligatawny",
+    "titel": "Mulligatawny-Suppe mit Huhn und Mango",
+    "portionen": 4,
+    "minuten": 50,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "fleischbruehe",
+        "mengeG": 600
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 170
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 8
+      },
+      {
+        "id": "suesskartoffel",
+        "mengeG": 200
+      },
+      {
+        "id": "pastinake",
+        "mengeG": 150
+      },
+      {
+        "id": "curry",
+        "mengeG": 7
+      },
+      {
+        "id": "zitronengras",
+        "mengeG": 5
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 200
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "limette",
+        "mengeG": 30
+      },
+      {
+        "id": "apfel",
+        "mengeG": 75
+      },
+      {
+        "id": "mango",
+        "mengeG": 250
+      },
+      {
+        "id": "chili",
+        "mengeG": 10
+      }
+    ],
+    "schritte": [
+      "Hähnchenbrust in der heißen Hühnerbrühe zugedeckt 10 Minuten gar ziehen lassen und herausnehmen.",
+      "Süßkartoffeln und Pastinaken andünsten, Curry und Zitronengras 3 Minuten mitdünsten.",
+      "Brühe und Kokosmilch zugießen, 25 Minuten köcheln, pürieren und salzen.",
+      "Hähnchenstreifen und Limettensaft zugeben, mit Apfel, Mango und Chili bestreuen."
+    ],
+    "tags": [
+      "scharf"
+    ]
+  },
+  {
+    "id": "orecchiette-staengelkohl",
+    "titel": "Orecchiette mit Stängelkohl und Sardellen",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 400
+      },
+      {
+        "id": "staengelkohl",
+        "mengeG": 800
+      },
+      {
+        "id": "paniermehl",
+        "mengeG": 60
+      },
+      {
+        "id": "chili",
+        "mengeG": 3
+      },
+      {
+        "id": "sardellen",
+        "mengeG": 16
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 45
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "thymian",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Stängelkohl in 5 cm lange Stücke schneiden und in Salzwasser 5 Minuten kochen, Orecchiette zugeben und bissfest garen.",
+      "Paniermehl in etwas Olivenöl knusprig rösten, nach Wunsch mit Thymian.",
+      "Übriges Öl mit Chili, Sardellen und ganzer Knoblauchzehe sanft erhitzen, bis die Sardellen zerfallen, Knoblauch entfernen.",
+      "Nudeln und Kohl darin schwenken und mit den Bröseln bestreuen."
+    ],
+    "tags": []
+  },
+  {
+    "id": "panna-cotta-orange-dattel",
+    "titel": "Panna Cotta mit Orangen-Dattel-Kompott",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sahne",
+        "mengeG": 250
+      },
+      {
+        "id": "zucker",
+        "mengeG": 50
+      },
+      {
+        "id": "gelatine",
+        "mengeG": 1.5
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "pistazie",
+        "mengeG": 20
+      },
+      {
+        "id": "orange",
+        "mengeG": 300
+      },
+      {
+        "id": "datteln",
+        "mengeG": 80
+      },
+      {
+        "id": "orangensaft",
+        "mengeG": 200
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10
+      },
+      {
+        "id": "zimt",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Sahne mit 30 g Zucker und Vanillemark 8 Minuten köcheln, eingeweichte Gelatine darin auflösen, in Gläser füllen und kalt stellen.",
+      "Übrigen Zucker karamellisieren, mit Orangen- und Zitronensaft ablöschen und 5 Minuten einkochen.",
+      "Orangenfilets, geviertelte Datteln und Zimt kurz mitkochen und abkühlen lassen.",
+      "Panna Cotta mit Kompott und gehackten Pistazien servieren."
+    ],
+    "tags": [
+      "suess",
+      "festlich",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "rotwein-pasta",
+    "titel": "Pasta in Rotweinsoße",
+    "portionen": 4,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zwiebel",
+        "mengeG": 15
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "zucker",
+        "mengeG": 4
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 350
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 300
+      },
+      {
+        "id": "nudeln",
+        "mengeG": 400
+      },
+      {
+        "id": "parmesan",
+        "mengeG": 110
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Schalotte in Öl andünsten, mit Zucker bestreuen und mit fruchtigem Rotwein ablöschen.",
+      "Konzentrierte Hühnerbrühe einrühren und mindestens 30 Minuten leise köcheln.",
+      "Kleine Nudeln sehr bissfest kochen und in der Soße fertig garen.",
+      "Parmesan und Rosmarin unterrühren, mit Pfeffer und etwas Olivenöl servieren."
+    ],
+    "tags": [
+      "alkohol"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "raclette-granola-banane",
+    "titel": "Raclette-Brunch: Granola-Pfännchen mit Banane",
+    "portionen": 8,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 200
+      },
+      {
+        "id": "zucker",
+        "mengeG": 150
+      },
+      {
+        "id": "margarine",
+        "mengeG": 100
+      },
+      {
+        "id": "banane",
+        "mengeG": 240
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 65
+      },
+      {
+        "id": "sojajoghurt",
+        "mengeG": 500
+      }
+    ],
+    "schritte": [
+      "Je 2–3 EL Haferflocken mit 1 EL braunem Zucker und 1 TL Margarine ins Pfännchen geben und im Raclettegerät knusprig karamellisieren.",
+      "Bananenscheiben mit Ahornsirup beträufeln und auf der Grillplatte bräunen.",
+      "Beides mit Joghurt servieren."
+    ],
+    "tags": [
+      "vegan",
+      "suess",
+      "schnell"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "raclette-pfannkuchen-beeren",
+    "titel": "Raclette-Brunch: Pfännchen-Pancakes mit Beeren",
+    "portionen": 8,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 280
+      },
+      {
+        "id": "margarine",
+        "mengeG": 140
+      },
+      {
+        "id": "sojadrink",
+        "mengeG": 400
+      },
+      {
+        "id": "zucker",
+        "mengeG": 158
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "backpulver",
+        "mengeG": 8
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "himbeere",
+        "mengeG": 200
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 50
+      }
+    ],
+    "schritte": [
+      "Mehl, Backpulver und Salz mischen. Geschmolzene Margarine mit Zucker und Vanille verrühren, Mehl und dann Sojadrink kurz unterrühren.",
+      "Je 2 EL Teig ins Pfännchen geben, mit Schokostückchen und Beeren belegen.",
+      "Im Raclettegerät backen, bis der Teig aufgegangen und leicht gebräunt ist."
+    ],
+    "tags": [
+      "vegan",
+      "suess",
+      "schnell"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "raclette-english-breakfast",
+    "titel": "Raclette-Brunch: English-Breakfast-Pfännchen",
+    "portionen": 8,
+    "minuten": 25,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "baked-beans",
+        "mengeG": 800
+      },
+      {
+        "id": "bruehwurst",
+        "mengeG": 640
+      },
+      {
+        "id": "raclettekaese",
+        "mengeG": 450
+      },
+      {
+        "id": "weissbrot",
+        "mengeG": 240
+      },
+      {
+        "id": "sprossen",
+        "mengeG": 100
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Je 2 EL Baked Beans ins Pfännchen geben, mit Käse belegen und überbacken.",
+      "Würstchen in schräge Scheiben schneiden und auf dem Grill braten, Brot daneben toasten.",
+      "Bohnen auf den Toast geben, Würstchen und Sprossen darauf. Geht auch mit veganen Würstchen und veganem Käse."
+    ],
+    "tags": [
+      "schnell"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "raclette-klassisch",
+    "titel": "Raclette klassisch – mit sechs Pfännchen-Ideen",
+    "portionen": 2,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "raclettekaese",
+        "mengeG": 400
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "essiggurke",
+        "mengeG": 60
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 40
+      },
+      {
+        "id": "champignon",
+        "mengeG": 100
+      },
+      {
+        "id": "birne",
+        "mengeG": 150
+      },
+      {
+        "id": "blumenkohl",
+        "mengeG": 150
+      },
+      {
+        "id": "kochschinken",
+        "mengeG": 60
+      },
+      {
+        "id": "oliven",
+        "mengeG": 30,
+        "optional": true
+      },
+      {
+        "id": "speck",
+        "mengeG": 40,
+        "optional": true
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Kartoffeln in der Schale kochen, Gemüse dünsten, Pilze braten, Käse in dünne Scheiben schneiden.",
+      "Pfännchen füllen, Käse darauf und schmelzen lassen, ohne dass er braun wird.",
+      "Idee Sellerie: gekochte Selleriewürfel mit Zitronensaft und Maronen.",
+      "Idee Cordon bleu: kleine Stücke Kalbsschnitzel und Kochschinken mit gerösteten Bröseln.",
+      "Idee Crêpe: kleine Buchweizen-Crêpes mit Spinat oder Pilzen.",
+      "Idee Blutwurst: Scheiben einfach mit Käse überbacken.",
+      "Idee Bohnen: weiße Bohnen mit Reisessig, Zucker und Pfeffer.",
+      "Idee Knoblauchbrot: in Brühe weich gekochten Knoblauch als Püree auf Brot streichen."
+    ],
+    "tags": [
+      "festlich",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "tuerkisches-zitronenlamm",
+    "titel": "Türkisches Zitronenlamm",
+    "portionen": 2,
+    "minuten": 100,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "lamm",
+        "mengeG": 350
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 1
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 100
+      },
+      {
+        "id": "karotte",
+        "mengeG": 120
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 100
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 18
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "dill",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Lammschulter in große Würfel schneiden, in Öl anbraten und salzen. Pfefferkörner, Lorbeer, Rosmarin und kochendes Wasser zugeben, sodass das Fleisch knapp bedeckt ist, und zugedeckt eine Stunde garen.",
+      "Fleisch herausnehmen, Brühe absieben. Knoblauch, Schalotten, Karotte und Kartoffeln in Öl anbraten.",
+      "Brühe und Fleisch zugeben und 20–25 Minuten köcheln, bis das Gemüse gar ist.",
+      "Eigelb mit Zitronensaft und 2 EL heißer Brühe verquirlen und einrühren, nicht mehr kochen. Mit Dill bestreuen."
+    ],
+    "tags": [
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "linsen-curry-suesskartoffel",
+    "titel": "Rotes Linsen-Curry mit Süßkartoffeln",
+    "portionen": 6,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 900
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 360
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 12
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 320
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 60
+      },
+      {
+        "id": "curry",
+        "mengeG": 10
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 10
+      },
+      {
+        "id": "garam-masala",
+        "mengeG": 5
+      },
+      {
+        "id": "linsen-rot",
+        "mengeG": 400
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 1000
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 10
+      },
+      {
+        "id": "wasser",
+        "mengeG": 500
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Zwiebeln in Öl glasig dünsten, gepressten Knoblauch kurz mitbraten, Süßkartoffel- und Paprikawürfel zugeben.",
+      "Tomatenmark und Gewürze anrösten, Linsen unterrühren.",
+      "Mit Kokosmilch und Brühe aufgießen und etwa 25 Minuten köcheln. Schmeckt aufgewärmt noch besser und lässt sich einfrieren."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "Chefkoch"
+  },
+  {
+    "id": "ragout-fin",
+    "titel": "Ragout fin in Blätterteigpasteten",
+    "portionen": 6,
+    "minuten": 60,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kalbfleisch",
+        "mengeG": 500
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 130
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "wacholder",
+        "mengeG": 1
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "butter",
+        "mengeG": 62
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 50
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 100
+      },
+      {
+        "id": "milch",
+        "mengeG": 250
+      },
+      {
+        "id": "sahne",
+        "mengeG": 100
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 15
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.3
+      },
+      {
+        "id": "champignon",
+        "mengeG": 200
+      },
+      {
+        "id": "blaetterteig",
+        "mengeG": 150
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Zwiebel mit Lorbeer und Nelken spicken. Mit Kalbfleisch (oder Hähnchenbrust), Salz, Pfefferkörnern und Wacholder in 1 l Wasser 30 Minuten garen, einen halben Liter Brühe absieben.",
+      "Mehl in 50 g Butter anschwitzen, nach und nach Brühe, Wein, Milch und Sahne einrühren und 5 Minuten köcheln. Mit Muskat und Zitrone abschmecken.",
+      "Pilze und Schalotten in der restlichen Butter braten und mit dem gewürfelten Fleisch in die Soße geben.",
+      "Pasteten bei 175 °C Umluft 2–3 Minuten erwärmen, füllen und mit Petersilie bestreuen."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "rinderfilet-sous-vide",
+    "titel": "Rinderfilet Sous-vide",
+    "portionen": 4,
+    "minuten": 90,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "rindfleisch",
+        "mengeG": 600
+      },
+      {
+        "id": "butter",
+        "mengeG": 35
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Steaks mit Butter und Rosmarin einzeln vakuumieren und bei 55 °C etwa 60 Minuten im Wasserbad garen.",
+      "Auspacken und gut trocken tupfen.",
+      "In einer sehr heißen Pfanne je Seite 30 Sekunden anbraten, 2 Minuten ruhen lassen und salzen.",
+      "Dazu passen Rotweinsoße und Kartoffelpüree. Benötigt ein Sous-vide-Gerät."
+    ],
+    "tags": [
+      "festlich",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "rindsinvoltini-artischocke",
+    "titel": "Rindsinvoltini mit Tomaten und Artischocken",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "steinpilze-getrocknet",
+        "mengeG": 30
+      },
+      {
+        "id": "tomate-getrocknet",
+        "mengeG": 150
+      },
+      {
+        "id": "artischocke",
+        "mengeG": 150
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 3
+      },
+      {
+        "id": "rindfleisch",
+        "mengeG": 480
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 10
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 24
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 200
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Steinpilze 20 Minuten in lauwarmem Wasser einweichen.",
+      "Abgetropfte Tomaten und Artischocken mit Knoblauch und der Hälfte des Rosmarins hacken und würzen.",
+      "Dünne Rindsschnitzel damit bestreichen, aufrollen, feststecken und mit Mehl bestäuben.",
+      "Rundum 3 Minuten anbraten, mit Brühe ablöschen, Pilze und Rosmarin zugeben und zugedeckt 20 Minuten schmoren. Dazu passt Polenta."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "pasta-salsiccia-salbei",
+    "titel": "Pasta mit Salsiccia und Salbei",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "bratwurst",
+        "mengeG": 250
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "salbei",
+        "mengeG": 2
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 5
+      },
+      {
+        "id": "tomate",
+        "mengeG": 120
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 8
+      },
+      {
+        "id": "nudeln",
+        "mengeG": 200
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "parmesan",
+        "mengeG": 20,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Nudeln in Salzwasser bissfest kochen und etwas Kochwasser aufheben.",
+      "Salsiccia-Brät aus dem Darm drücken, zu Bällchen formen und in Öl knusprig braten, Salbei kurz mitbraten.",
+      "Tomatenmark und etwas Kochwasser einrühren, zuletzt die Kirschtomaten zugeben.",
+      "Nudeln untermischen, mit Petersilie, Pfeffer und Parmesan servieren. Als Zwischengang reicht es für vier."
+    ],
+    "tags": [
+      "schnell"
+    ]
+  },
+  {
+    "id": "shakshuka-bohnen",
+    "titel": "Shakshuka mit Bohnen und Ei",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 10
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "harissa",
+        "mengeG": 15
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "tomate",
+        "mengeG": 500
+      },
+      {
+        "id": "kidneybohnen",
+        "mengeG": 250
+      },
+      {
+        "id": "ei",
+        "mengeG": 240
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "feta",
+        "mengeG": 50,
+        "optional": true
+      },
+      {
+        "id": "weissbrot",
+        "mengeG": 240
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Zwiebel und Knoblauch mit Lorbeer in einer großen Pfanne in Öl andünsten, Harissa, Kreuzkümmel und nach Wunsch Fenchelsamen kurz mitdünsten.",
+      "Dosentomaten und Borlotti- oder Kidneybohnen zugeben und 15 Minuten einkochen.",
+      "Eier aufschlagen, darauf verteilen und zugedeckt etwa 6 Minuten stocken lassen.",
+      "Mit Kräutern und Feta bestreuen und mit Brot servieren."
+    ],
+    "tags": [
+      "vegetarisch",
+      "scharf"
+    ]
+  },
+  {
+    "id": "safran-pistazien",
+    "titel": "Geröstete Pistazien mit Limette und Safran",
+    "portionen": 8,
+    "minuten": 25,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "safran",
+        "mengeG": 0.1
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pistazie",
+        "mengeG": 250
+      },
+      {
+        "id": "limette",
+        "mengeG": 60
+      }
+    ],
+    "schritte": [
+      "Safran mit etwas Salz fein mörsern, mit wenig kochendem Wasser übergießen und ziehen lassen.",
+      "Pistazien (500 g mit Schale) mit Safranwasser, Limettensaft und Salz mischen.",
+      "Auf einem Blech bei etwa 160 °C Umluft 10–15 Minuten rösten und ganz abkühlen lassen."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "festlich"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "rosenkohlsalat-granatapfel",
+    "titel": "Gehobelter Rosenkohlsalat mit Granatapfel",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "mandel",
+        "mengeG": 100
+      },
+      {
+        "id": "rosenkohl",
+        "mengeG": 750
+      },
+      {
+        "id": "granatapfel",
+        "mengeG": 170
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 90
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 73
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 30
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Mandeln im Ofen 10–15 Minuten rösten, abkühlen lassen und grob hacken.",
+      "Rosenkohl fein hobeln, in einem Sieb mit kochendem Wasser übergießen und abkühlen lassen.",
+      "Öl mit Zitronensaft, Knoblauch und Ahornsirup (im Original Tamarindensirup und Granatapfelmelasse) verrühren.",
+      "Rosenkohl mit Petersilie, Granatapfelkernen und Dressing mischen und mit Mandeln bestreuen."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "festlich"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "boulangere-kartoffeln",
+    "titel": "Boulangère-Kartoffeln mit Zitrone und Thymian",
+    "portionen": 6,
+    "minuten": 140,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 2000
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 300
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 15
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 60
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 20
+      },
+      {
+        "id": "wasser",
+        "mengeG": 1000
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 250
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 48
+      },
+      {
+        "id": "thymian",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 8
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Brühe und Wein auf die Hälfte einkochen. Kartoffeln der Länge nach dünn hobeln.",
+      "Schalotten in Öl sehr weich und klebrig braten, fein gehackte Schale von Salzzitronen (oder Zitronenabrieb) unterrühren und in einer Form verteilen.",
+      "Kartoffelscheiben senkrecht hineinstellen, Knoblauch und Thymian dazwischen, Brühe und restliches Öl darübergießen.",
+      "Im oberen Ofendrittel bei etwa 180 °C 90–120 Minuten backen, bis die Ränder knusprig sind. Werden sie zu dunkel, abdecken."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "festlich"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "wolfsbarsch-salzkruste",
+    "titel": "Wolfsbarsch in der Salzkruste mit Safranöl",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "weissfisch",
+        "mengeG": 1000
+      },
+      {
+        "id": "salz",
+        "mengeG": 12
+      },
+      {
+        "id": "eiweiss",
+        "mengeG": 30
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 180
+      },
+      {
+        "id": "safran",
+        "mengeG": 0.1
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 60
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen. 6 Eiweiß anschlagen und mit 3 kg grobem Meersalz mischen (die Kruste wird nicht mitgegessen).",
+      "Ein Drittel davon aufs Blech geben, 2 kg ganzen, ausgenommenen Wolfsbarsch mit Zitronenvierteln im Bauch darauflegen und mit dem restlichen Salz bedecken.",
+      "Je nach Dicke 30–40 Minuten garen, bis der Fisch innen gut 55 °C hat, dann 10–15 Minuten ruhen lassen.",
+      "Safran in 3 EL heißem Wasser lösen und mit Saft von zwei Zitronen und Olivenöl verrühren.",
+      "Kruste aufbrechen, Salz und Haut entfernen und die Filets mit dem Safranöl beträufeln."
+    ],
+    "tags": [
+      "festlich",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "blutorangen-granita",
+    "titel": "Blutorangen-Granita mit Wodka",
+    "portionen": 6,
+    "minuten": 320,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "zucker",
+        "mengeG": 175
+      },
+      {
+        "id": "orangensaft",
+        "mengeG": 500
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 100
+      },
+      {
+        "id": "limette",
+        "mengeG": 60
+      },
+      {
+        "id": "wasser",
+        "mengeG": 175
+      }
+    ],
+    "schritte": [
+      "Zucker in Wasser unter Rühren auflösen und abkühlen lassen.",
+      "Blutorangensaft, Wodka, Limettensaft und nach Wunsch 2 EL Rosenwasser unterrühren.",
+      "In einer flachen Form 2 Stunden einfrieren und mit der Gabel durchrühren.",
+      "Weitere 3 Stunden frieren und alle 30 Minuten aufkratzen, bis die Granita trocken und flockig ist."
+    ],
+    "tags": [
+      "vegan",
+      "suess",
+      "alkohol",
+      "glutenfrei",
+      "festlich"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "spitzbuben",
+    "titel": "Spitzbuben",
+    "portionen": 40,
+    "minuten": 180,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 250
+      },
+      {
+        "id": "zucker",
+        "mengeG": 133
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 0.5
+      },
+      {
+        "id": "eiweiss",
+        "mengeG": 33
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 350
+      },
+      {
+        "id": "marmelade",
+        "mengeG": 200
+      }
+    ],
+    "schritte": [
+      "Butter mit Puderzucker, Vanillezucker und Salz hell rühren. Eiweiß und Mehl einarbeiten und den Teig 2 Stunden kühlen.",
+      "2 mm dünn ausrollen, Kreise von 4 cm ausstechen, bei der Hälfte ein Loch in die Mitte stechen. 15 Minuten kühlen.",
+      "Bei 200 °C etwa 6 Minuten backen und auskühlen lassen.",
+      "Böden mit erwärmtem Gelee bestreichen, Deckel mit Puderzucker bestäuben und aufsetzen. Ergibt rund 40 Stück."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "festlich"
+    ]
+  },
+  {
+    "id": "vanillekipferl",
+    "titel": "Vanillekipferl",
+    "portionen": 50,
+    "minuten": 100,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 500
+      },
+      {
+        "id": "zucker",
+        "mengeG": 260
+      },
+      {
+        "id": "butter",
+        "mengeG": 400
+      },
+      {
+        "id": "mandel",
+        "mengeG": 200
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Mehl, 160 g Puderzucker, zwei Päckchen Vanillezucker, kalte Butter und gemahlene Mandeln rasch verkneten und eine Stunde kühlen.",
+      "Zu einer Rolle formen, Scheiben abschneiden und zu Kipferln biegen.",
+      "Bei 175 °C Umluft 12–15 Minuten hellbraun backen.",
+      "Noch warm in Puderzucker mit Vanillezucker wälzen. In der Dose bis zu vier Wochen haltbar."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "festlich"
+    ]
+  },
+  {
+    "id": "veggie-wellington",
+    "titel": "Veggie Wellington mit Linsen und Pilzen",
+    "portionen": 6,
+    "minuten": 120,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "linsen-rot",
+        "mengeG": 200
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 12
+      },
+      {
+        "id": "wasser",
+        "mengeG": 600
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 90
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "lauch",
+        "mengeG": 150
+      },
+      {
+        "id": "karotte",
+        "mengeG": 250
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "champignon",
+        "mengeG": 200
+      },
+      {
+        "id": "tomate-getrocknet",
+        "mengeG": 50
+      },
+      {
+        "id": "walnuss",
+        "mengeG": 65
+      },
+      {
+        "id": "senf",
+        "mengeG": 30
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 45
+      },
+      {
+        "id": "majoran",
+        "mengeG": 1
+      },
+      {
+        "id": "liebstoeckel",
+        "mengeG": 1
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 6
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 200
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 30
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 2
+      },
+      {
+        "id": "blaetterteig",
+        "mengeG": 540
+      },
+      {
+        "id": "spinat",
+        "mengeG": 150
+      },
+      {
+        "id": "frischkaese",
+        "mengeG": 100
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 18
+      },
+      {
+        "id": "milch",
+        "mengeG": 10
+      },
+      {
+        "id": "parmesan",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Linsen in 400 ml Brühe 8–10 Minuten garen. Gemüse und Pilze klein würfeln und nacheinander kräftig anbraten, von beidem 2 EL für die Soße zurücklegen.",
+      "Linsen, gemahlene Haferflocken, Gemüse, getrocknete Tomaten und geröstete Nüsse grob pürieren, mit Senf, 2 EL Tomatenmark und Gewürzen abschmecken und 10 Minuten quellen lassen.",
+      "Frischkäse mit Kräutern verrühren und zur Hälfte auf den Teig streichen. Linsenmasse daraufgeben, eine Mulde ziehen, restlichen Frischkäse und Spinat hineingeben und den Teig einschlagen.",
+      "Einschneiden, mit Eigelb und Milch bestreichen, mit Nüssen und Käse bestreuen und bei 180 °C 40–50 Minuten backen.",
+      "Für die Soße das übrige Gemüse anbraten, mit Glühwein und restlicher Brühe ablöschen, mit Lorbeer 30 Minuten köcheln, Sojasoße und Tomatenmark zugeben und mit Stärke binden."
+    ],
+    "tags": [
+      "vegetarisch",
+      "festlich"
+    ]
+  },
+  {
+    "id": "ingwer-linsensuppe",
+    "titel": "Schnelle Ingwer-Linsensuppe",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "linsen-rot",
+        "mengeG": 180
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 15
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "wasser",
+        "mengeG": 800
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 2
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      }
+    ],
+    "schritte": [
+      "Linsen mit fein gehacktem Ingwer und Knoblauch in Wasser aufkochen.",
+      "15–20 Minuten köcheln, bis die Linsen zerfallen und die Suppe binden, bei Bedarf Wasser nachgießen.",
+      "Mit Salz, Kurkuma und Kreuzkümmel abschmecken."
+    ],
+    "tags": [
+      "vegan",
+      "schnell",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "soja-bolognese",
+    "titel": "Soja-Bolognese mit Vollkornspaghetti",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zwiebel",
+        "mengeG": 120
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 18
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "sojaschnetzel",
+        "mengeG": 90
+      },
+      {
+        "id": "passata",
+        "mengeG": 500
+      },
+      {
+        "id": "wasser",
+        "mengeG": 200
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 30
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "nudeln-vollkorn",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Zwiebeln in Öl anbraten, Knoblauch und Sojagranulat zugeben und kurz weiterbraten.",
+      "Bevor das Granulat dunkel wird, mit Passata und Wasser ablöschen.",
+      "Tomatenmark und Gewürze zugeben und einkochen, bis das Granulat weich ist.",
+      "Mit Vollkornspaghetti servieren."
+    ],
+    "tags": [
+      "vegan",
+      "proteinreich",
+      "vorkochen"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "pilz-linsen-risotto",
+    "titel": "Deftiges Pilz-Linsen-Risotto",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "linsen-rot",
+        "mengeG": 100
+      },
+      {
+        "id": "champignon",
+        "mengeG": 300
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 100
+      },
+      {
+        "id": "reis",
+        "mengeG": 180
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 18
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 16
+      },
+      {
+        "id": "wasser",
+        "mengeG": 800
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 80,
+        "optional": true
+      },
+      {
+        "id": "cashew",
+        "mengeG": 15
+      },
+      {
+        "id": "hefeflocken",
+        "mengeG": 8
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 150,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Zwiebeln, Pilze, Reis und Linsen in Öl kurz anbraten.",
+      "Mit Brühe und nach Wunsch einem Schuss Weißwein ablöschen und etwa 15–20 Minuten gar köcheln.",
+      "Cashew- oder Mandelmus und Hefeflocken einrühren und abschmecken.",
+      "Brokkoli oder Zucchini können mitgaren."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "gemuese-sushi",
+    "titel": "Gemüse-Sushi mit Erdnusssoße",
+    "portionen": 2,
+    "minuten": 50,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "reis",
+        "mengeG": 200
+      },
+      {
+        "id": "reisessig",
+        "mengeG": 20
+      },
+      {
+        "id": "nori",
+        "mengeG": 12
+      },
+      {
+        "id": "karotte",
+        "mengeG": 70
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 80
+      },
+      {
+        "id": "avocado",
+        "mengeG": 100
+      },
+      {
+        "id": "tofu",
+        "mengeG": 100,
+        "optional": true
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 30
+      },
+      {
+        "id": "erdnussmus",
+        "mengeG": 30
+      }
+    ],
+    "schritte": [
+      "Reis kochen, mit Reisessig würzen und abkühlen lassen.",
+      "Auf Noriblättern verstreichen, Gemüsestifte und Räuchertofu auflegen, fest aufrollen und in Stücke schneiden.",
+      "Erdnussmus mit gleich viel Wasser erwärmen, einen Schuss Sojasoße einrühren und zum Dippen reichen."
+    ],
+    "tags": [
+      "vegan"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "gemuesecurry-kichererbsen",
+    "titel": "Einfaches Gemüsecurry mit Kichererbsen",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zwiebel",
+        "mengeG": 100
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 10
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 200
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 160
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 200
+      },
+      {
+        "id": "currypaste",
+        "mengeG": 40
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 400
+      },
+      {
+        "id": "kichererbsen",
+        "mengeG": 240
+      },
+      {
+        "id": "reis",
+        "mengeG": 200
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Zwiebel, Knoblauch, Ingwer und Gemüse nach Wahl anbraten.",
+      "Currypaste kurz mitrösten, Kokosmilch und Kichererbsen zugeben und 10–15 Minuten köcheln.",
+      "Mit Reis servieren."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "scharf"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "gefuellter-kuerbis-linsen",
+    "titel": "Gefüllter Kürbis mit Linsen und Nüssen",
+    "portionen": 2,
+    "minuten": 70,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "hokkaido",
+        "mengeG": 900
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "linsen",
+        "mengeG": 120
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "lauch",
+        "mengeG": 100
+      },
+      {
+        "id": "walnuss",
+        "mengeG": 40
+      },
+      {
+        "id": "thymian",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Kürbis halbieren und aushöhlen, dabei etwas Fruchtfleisch aufheben. Mit Öl und Gewürzen einreiben und bei 200 °C 25 Minuten vorbacken.",
+      "Linsen weich kochen. Zwiebel, Knoblauch, Lauch, Kürbisreste und Nüsse anbraten, Linsen untermischen und würzen.",
+      "Kürbishälften füllen und weitere 20 Minuten backen."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "suesskartoffel-roesti",
+    "titel": "Süßkartoffel-Rösti mit Gurkenjoghurt",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 400
+      },
+      {
+        "id": "karotte",
+        "mengeG": 70
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 40
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 24
+      },
+      {
+        "id": "sojajoghurt",
+        "mengeG": 200
+      },
+      {
+        "id": "gurke",
+        "mengeG": 100
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Süßkartoffeln (oder Kartoffeln) und Karotte raspeln, ausdrücken und mit Mehl, Salz und Pfeffer verkneten.",
+      "Kleine flache Rösti in Öl von beiden Seiten goldbraun braten.",
+      "Joghurt mit geraspelter Gurke und Knoblauch verrühren und dazu servieren. Apfelmus passt auch."
+    ],
+    "tags": [
+      "vegan"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "gefuellte-suesskartoffel-bohnen",
+    "titel": "Gefüllte Süßkartoffeln mit Bohnen in Tomatensoße",
+    "portionen": 2,
+    "minuten": 55,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "kidneybohnen",
+        "mengeG": 240
+      },
+      {
+        "id": "passata",
+        "mengeG": 250
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 10
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "quark",
+        "mengeG": 100,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Süßkartoffeln einstechen und bei 200 °C etwa 45 Minuten weich backen.",
+      "Zwiebel in Öl anbraten, Passata, Bohnen und Paprikapulver zugeben und 10 Minuten einkochen.",
+      "Süßkartoffeln aufschneiden und füllen. Wer mag, gibt Quark oder Käse dazu."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "gluecksrollen",
+    "titel": "Vietnamesische Glücksrollen",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "garnelen",
+        "mengeG": 200
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 5
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 60
+      },
+      {
+        "id": "reispapier",
+        "mengeG": 120
+      },
+      {
+        "id": "koriander",
+        "mengeG": 15
+      },
+      {
+        "id": "minze",
+        "mengeG": 5
+      },
+      {
+        "id": "sprossen",
+        "mengeG": 75
+      },
+      {
+        "id": "kopfsalat",
+        "mengeG": 100
+      },
+      {
+        "id": "chili",
+        "mengeG": 5
+      },
+      {
+        "id": "limette",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Garnelen (oder Ente, Huhn, Tofu) mit etwas Austernsoße oder Sojasoße und Ingwer mischen, 2 Minuten kräftig braten und beiseitestellen.",
+      "Reisblätter einzeln 30 Sekunden in lauwarmes Wasser tauchen und auf ein feuchtes Tuch legen.",
+      "Mit Kräutern, Sprossen, Salat und Garnelen belegen, Seiten einschlagen und fest aufrollen.",
+      "Chili, Limettensaft und Sojasoße als Dip mischen."
+    ],
+    "tags": []
+  },
+  {
+    "id": "wiener-erdaepfelgulasch",
+    "titel": "Wiener Erdäpfelgulasch",
+    "portionen": 3,
+    "minuten": 50,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 800
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 200
+      },
+      {
+        "id": "butter",
+        "mengeG": 40
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 3
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 15
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 500
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "kuemmel",
+        "mengeG": 6
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "dill",
+        "mengeG": 4
+      },
+      {
+        "id": "majoran",
+        "mengeG": 2
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 5
+      },
+      {
+        "id": "creme-fraiche",
+        "mengeG": 150
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Zwiebeln in Butter weich dünsten, ohne dass sie braun werden. Paprikapulver einrühren und mit Essig ablöschen.",
+      "Brühe aufkochen, Kartoffelstücke, Knoblauch, zerstoßenen Kümmel, Lorbeer, Salz und Pfeffer zugeben.",
+      "Zugedeckt bei kleiner Hitze 25–30 Minuten garen.",
+      "Crème fraîche mit gehackten Kräutern verrühren und dazu servieren."
+    ],
+    "tags": [
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "wintersalat-apfelsterne",
+    "titel": "Wintersalat mit karamellisierten Apfelsternen",
+    "portionen": 4,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "apfel",
+        "mengeG": 140
+      },
+      {
+        "id": "chicoree",
+        "mengeG": 50
+      },
+      {
+        "id": "feldsalat",
+        "mengeG": 100
+      },
+      {
+        "id": "granatapfel",
+        "mengeG": 80
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 40
+      },
+      {
+        "id": "meerrettich",
+        "mengeG": 5
+      },
+      {
+        "id": "kuerbiskernoel",
+        "mengeG": 40
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "mandel",
+        "mengeG": 50
+      }
+    ],
+    "schritte": [
+      "Apfel quer in dünne Scheiben schneiden und Sterne ausstechen, Reste aufheben.",
+      "Sterne ohne Fett 2–3 Minuten anbraten, Reissirup zugeben und von beiden Seiten karamellisieren.",
+      "Apfelreste mit Meerrettich, Kürbiskernöl, Himbeeressig, Salz und Pfeffer glatt pürieren.",
+      "Feldsalat und Radicchio (oder Chicorée) mit Dressing, Apfelsternen, gerösteten Mandeln und Granatapfelkernen anrichten."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "festlich"
+    ]
+  },
+  {
+    "id": "silvesterkrapfen",
+    "titel": "Silvesterkrapfen mit Champagnercreme",
+    "portionen": 16,
+    "minuten": 120,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 330
+      },
+      {
+        "id": "hefe",
+        "mengeG": 14
+      },
+      {
+        "id": "milch",
+        "mengeG": 140
+      },
+      {
+        "id": "zucker",
+        "mengeG": 270
+      },
+      {
+        "id": "butter",
+        "mengeG": 35
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 90
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 3
+      },
+      {
+        "id": "vanille",
+        "mengeG": 4
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 25
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 60
+      },
+      {
+        "id": "sahne",
+        "mengeG": 125
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 20
+      },
+      {
+        "id": "sekt",
+        "mengeG": 200
+      }
+    ],
+    "schritte": [
+      "Hefe mit lauwarmer Milch, etwas Zucker und flüssiger Butter in eine Mulde im Mehl gießen und kurz gehen lassen. Mit Ei, 2 Eigelb, 30 g Zucker, Salz, Zitronenabrieb, Vanille und Rum verkneten und gehen lassen, bis sich der Teig deutlich vergrößert hat.",
+      "Zu kleinen Kugeln formen, nochmals gehen lassen und in etwa 170 °C heißem Öl goldgelb frittieren.",
+      "Sahne mit 20 g Zucker und Vanille erhitzen. 3 Eigelb, 20 g Zucker, Stärke und 125 ml Rosé-Champagner verrühren, zugießen, aufkochen, durchsieben und kalt stellen.",
+      "Creme glatt rühren und mit einer kleinen Tülle in die Krapfen spritzen.",
+      "200 g Puderzucker mit 75 ml Champagner verrühren und aufpinseln."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "festlich",
+      "alkohol"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "ziachkiachln",
+    "titel": "Ziachkiachln – Tiroler Schmalzgebäck",
+    "portionen": 10,
+    "minuten": 120,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 500
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "hefe",
+        "mengeG": 30
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 54
+      },
+      {
+        "id": "butter",
+        "mengeG": 60
+      },
+      {
+        "id": "zucker",
+        "mengeG": 70
+      },
+      {
+        "id": "milch",
+        "mengeG": 250
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 20
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 60
+      },
+      {
+        "id": "marmelade",
+        "mengeG": 150,
+        "optional": true
+      },
+      {
+        "id": "sauerkraut",
+        "mengeG": 200,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Hefe und 50 g Zucker in lauwarmer Milch auflösen. Mit Mehl, Salz, Eigelb, zerlassener Butter und Rum glatt schlagen und eine Stunde gehen lassen.",
+      "Kugeln formen und weitere 30 Minuten gehen lassen.",
+      "Flach drücken und so auseinanderziehen, dass die Mitte sehr dünn und der Rand dick ist.",
+      "Mit der Oberseite nach unten in heißem Öl von beiden Seiten hellbraun backen.",
+      "Süß mit Puderzucker und Preiselbeermarmelade oder herzhaft mit Sauerkraut essen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "festlich"
+    ]
+  },
+  {
+    "id": "zimtstern-shake",
+    "titel": "Zimtstern-Shake",
+    "portionen": 4,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "milch",
+        "mengeG": 300
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "vanilleeis",
+        "mengeG": 180
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "lebkuchen",
+        "mengeG": 5,
+        "optional": true
+      },
+      {
+        "id": "zucker",
+        "mengeG": 15
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 80
+      }
+    ],
+    "schritte": [
+      "Milch und Sahne schaumig rühren.",
+      "Walnuss- oder Vanilleeis, Zimt, etwas Lebkuchengewürz und Vanillezucker unterrühren.",
+      "Rum und Cremelikör zugeben, in Gläser füllen und mit einem Zimtstern servieren. Ohne Alkohol schmeckt er auch."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "getraenk",
+      "alkohol",
+      "festlich"
+    ]
+  },
+  {
+    "id": "zimtsyllabub",
+    "titel": "Zimtsyllabub – englische Weincreme",
+    "portionen": 4,
+    "minuten": 70,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "creme-fraiche",
+        "mengeG": 200
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 60
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 20
+      },
+      {
+        "id": "zucker",
+        "mengeG": 80
+      },
+      {
+        "id": "zimt",
+        "mengeG": 4
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.2
+      },
+      {
+        "id": "minze",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Weißwein, Sherry und Zucker verrühren, bis sich der Zucker fast gelöst hat.",
+      "Sahne und Crème fraîche zugeben und schlagen, bis die Masse cremig wird.",
+      "Zimt und Muskat zugeben und weiterschlagen, bis sie an lockere Schlagsahne erinnert.",
+      "In Gläser füllen, eine Stunde kühlen und mit Zimt und Minze servieren."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "alkohol",
+      "festlich",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "haehnchen-ananas-curry",
+    "titel": "Hähnchen-Ananas-Curry mit Reis",
+    "portionen": 4,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 500
+      },
+      {
+        "id": "ananas",
+        "mengeG": 680
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "schmelzkaese",
+        "mengeG": 200
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 12
+      },
+      {
+        "id": "honig",
+        "mengeG": 40
+      },
+      {
+        "id": "curry",
+        "mengeG": 12
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 2
+      },
+      {
+        "id": "wasser",
+        "mengeG": 100
+      },
+      {
+        "id": "reis",
+        "mengeG": 400
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "chili",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reis kochen. Hähnchen klein würfeln, in Öl anbraten und den Honig zugeben.",
+      "Frühlingszwiebeln, Knoblauch, abgetropfte Ananas und Curry nacheinander kurz mitbraten.",
+      "Mit Sahne ablöschen, Schmelzkäse darin schmelzen lassen und aufkochen.",
+      "Mit Brühe, etwas Ananassaft, Salz, Pfeffer und Chili abschmecken und mit Reis servieren."
+    ],
+    "tags": [
+      "vorkochen"
+    ],
+    "vorlage": "Chefkoch"
+  },
+  {
+    "id": "butter-chicken-ofen",
+    "titel": "Butter Chicken aus dem Ofen",
+    "portionen": 5,
+    "minuten": 120,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 1000
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 5
+      },
+      {
+        "id": "limette",
+        "mengeG": 30
+      },
+      {
+        "id": "joghurt",
+        "mengeG": 300
+      },
+      {
+        "id": "chili",
+        "mengeG": 8
+      },
+      {
+        "id": "garam-masala",
+        "mengeG": 10
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 40
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 12
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160
+      },
+      {
+        "id": "butter",
+        "mengeG": 80
+      },
+      {
+        "id": "passata",
+        "mengeG": 1000
+      },
+      {
+        "id": "zimt",
+        "mengeG": 4
+      },
+      {
+        "id": "honig",
+        "mengeG": 40
+      },
+      {
+        "id": "sahne",
+        "mengeG": 300
+      },
+      {
+        "id": "salz",
+        "mengeG": 12
+      },
+      {
+        "id": "koriander",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Hähnchenstücke mit Joghurt, Limettensaft, Paprika, Garam Masala, etwas Chili und je der Hälfte von Ingwer, Knoblauch und Salz mindestens eine Stunde marinieren, besser über Nacht.",
+      "In einer Auflaufform bei 200 °C 25 Minuten garen.",
+      "Zwiebel in der Hälfte der Butter glasig dünsten, Passata, Zimt, übrigen Ingwer, Knoblauch, Chili und Salz zugeben und zugedeckt 20 Minuten köcheln.",
+      "Restliche Butter, Honig und Sahne einrühren, Fleisch zugeben und 2 Minuten ziehen lassen. Dazu Reis oder Naan. Im Original deutlich schärfer."
+    ],
+    "tags": [
+      "scharf",
+      "glutenfrei"
+    ],
+    "vorlage": "Chefkoch"
+  },
+  {
+    "id": "panna-cotta",
+    "titel": "Panna Cotta mit Fruchtsoße",
+    "portionen": 4,
+    "minuten": 270,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sahne",
+        "mengeG": 500
+      },
+      {
+        "id": "vanille",
+        "mengeG": 3
+      },
+      {
+        "id": "gelatine",
+        "mengeG": 8
+      },
+      {
+        "id": "zucker",
+        "mengeG": 55
+      },
+      {
+        "id": "erdbeere",
+        "mengeG": 500,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Gelatine in kaltem Wasser einweichen.",
+      "Sahne mit Vanillemark und 40 g Zucker aufkochen und 10–12 Minuten leise köcheln, durch ein Sieb gießen.",
+      "Ausgedrückte Gelatine darin auflösen, in Förmchen füllen und mindestens 4 Stunden kühlen.",
+      "Obst der Saison mit restlichem Zucker pürieren, kurz aufkochen und abgekühlt dazu servieren."
+    ],
+    "tags": [
+      "suess",
+      "glutenfrei",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "pasteis-de-nata",
+    "titel": "Pastéis de Nata",
+    "portionen": 24,
+    "minuten": 45,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "blaetterteig",
+        "mengeG": 500
+      },
+      {
+        "id": "milch",
+        "mengeG": 500
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 60
+      },
+      {
+        "id": "zucker",
+        "mengeG": 300
+      },
+      {
+        "id": "wasser",
+        "mengeG": 250
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2,
+        "optional": true
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 5
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 126
+      }
+    ],
+    "schritte": [
+      "24 Förmchen dünn mit Blätterteig auslegen.",
+      "Mehl mit etwas Milch glatt rühren. Übrige Milch mit Zitronenschale und Zimtstange aufkochen, Mehlmischung einrühren und unter Rühren zu Pudding köcheln.",
+      "Zucker mit Wasser 3 Minuten kochen und langsam unterrühren. Im Original sind es 500 g Zucker, 300 g reichen gut.",
+      "Durchsieben, Eigelb unterrühren und die Förmchen zu drei Vierteln füllen.",
+      "Bei 250 °C etwa 17 Minuten backen, bis dunkle Flecken entstehen. Mit Zimt bestäuben, lässt sich einfrieren."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen"
+    ],
+    "vorlage": "Portugalismo"
+  },
+  {
+    "id": "tagliatelle-lachs",
+    "titel": "Tagliatelle mit Lachs in Tomaten-Sahne-Soße",
+    "portionen": 4,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 500
+      },
+      {
+        "id": "lachs",
+        "mengeG": 250
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 200
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 200
+      },
+      {
+        "id": "tomate",
+        "mengeG": 240
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 10
+      },
+      {
+        "id": "limette",
+        "mengeG": 15
+      },
+      {
+        "id": "dill",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 8
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Lachswürfel in Öl rundum kurz anbraten und herausnehmen.",
+      "Schalotten glasig dünsten, Knoblauch zugeben, mit Wein ablöschen und zur Hälfte einkochen. Brühe 5 Minuten mitkochen.",
+      "Dosentomaten, Tomatenmark und Limettensaft zugeben, würzen und 5 Minuten köcheln.",
+      "Sahne einrühren, Lachs erwärmen und die gekochten Tagliatelle unterheben. Mit Kräutern bestreuen."
+    ],
+    "tags": [
+      "schnell"
+    ],
+    "vorlage": "Chefkoch"
+  },
+  {
+    "id": "linsen-reis-bowl-ei",
+    "titel": "Linsen-Reis-Bowl mit Avocado und Ei",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "naturreis",
+        "mengeG": 100
+      },
+      {
+        "id": "linsen",
+        "mengeG": 60
+      },
+      {
+        "id": "ei",
+        "mengeG": 120
+      },
+      {
+        "id": "avocado",
+        "mengeG": 170
+      },
+      {
+        "id": "spinat",
+        "mengeG": 40
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 120
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "chili",
+        "mengeG": 0.3,
+        "optional": true
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Reis und Linsen getrennt garen (oder 150 g fertig gegarte Linsen nehmen).",
+      "Paprikawürfel kurz anbraten, Eier 7 Minuten wachsweich kochen.",
+      "Mit Spinat und Avocado in Schüsseln anrichten.",
+      "Mit Öl, Zitronensaft und Gewürzen abschmecken."
+    ],
+    "tags": [
+      "vegetarisch",
+      "proteinreich",
+      "glutenfrei"
+    ]
+  },
+  {
+    "id": "vollkornpasta-spinat-feta",
+    "titel": "Vollkornpasta mit Spinat-Feta-Soße",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln-vollkorn",
+        "mengeG": 250
+      },
+      {
+        "id": "spinat",
+        "mengeG": 200
+      },
+      {
+        "id": "feta",
+        "mengeG": 100
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "milch",
+        "mengeG": 100
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.2
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Nudeln bissfest kochen. Zwiebel und Knoblauch in Öl dünsten, Spinat zusammenfallen lassen.",
+      "Milch zugießen, Feta hineinbröseln, würzen und kurz einkochen.",
+      "Mit den Nudeln mischen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "schnell"
+    ]
+  },
+  {
+    "id": "kichererbsen-wraps",
+    "titel": "Kichererbsen-Gemüse-Wraps mit Kräuterjoghurt",
+    "portionen": 3,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "tortilla-weizen",
+        "mengeG": 190
+      },
+      {
+        "id": "kichererbsen",
+        "mengeG": 240
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 150
+      },
+      {
+        "id": "karotte",
+        "mengeG": 70
+      },
+      {
+        "id": "gurke",
+        "mengeG": 175
+      },
+      {
+        "id": "kopfsalat",
+        "mengeG": 40
+      },
+      {
+        "id": "joghurt",
+        "mengeG": 100
+      },
+      {
+        "id": "senf",
+        "mengeG": 5
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 5
+      },
+      {
+        "id": "minze",
+        "mengeG": 2
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Kichererbsen mit Paprikapulver in der Pfanne kurz rösten.",
+      "Gemüse in feine Streifen schneiden. Joghurt mit Senf, Kräutern, Salz und Pfeffer verrühren.",
+      "Tortillas damit bestreichen, belegen und fest aufrollen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "schnell",
+      "proteinreich"
+    ]
+  },
+  {
+    "id": "suesskartoffel-kichererbsen-eintopf",
+    "titel": "Süßkartoffel-Kichererbsen-Eintopf mit Spinat",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 300
+      },
+      {
+        "id": "kichererbsen",
+        "mengeG": 240
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 10
+      },
+      {
+        "id": "spinat",
+        "mengeG": 40
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 8
+      },
+      {
+        "id": "wasser",
+        "mengeG": 400
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 200
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 2
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "chili",
+        "mengeG": 0.3,
+        "optional": true
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Zwiebel, Knoblauch und Ingwer in Öl anbraten, Süßkartoffelwürfel kurz mitbraten.",
+      "Kichererbsen, Gewürze, Brühe und Kokosmilch zugeben und 15 Minuten köcheln.",
+      "Spinat unterrühren und abschmecken."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "quinoa-bowl-brokkoli-tofu",
+    "titel": "Quinoa-Bowl mit Brokkoli und Tofu",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "quinoa",
+        "mengeG": 120
+      },
+      {
+        "id": "tofu",
+        "mengeG": 200
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 250
+      },
+      {
+        "id": "karotte",
+        "mengeG": 60
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 15
+      },
+      {
+        "id": "sesamoel",
+        "mengeG": 5,
+        "optional": true
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "sesam",
+        "mengeG": 6
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Quinoa in Salzwasser etwa 15 Minuten garen, Brokkoli bissfest dämpfen.",
+      "Tofuwürfel in Öl goldbraun braten und mit Sojasoße ablöschen.",
+      "Alles mit Karottenstreifen mischen und mit Sesamöl, Zitronensaft, Salz und Pfeffer abschmecken. Mit Sesam bestreuen."
+    ],
+    "tags": [
+      "vegan",
+      "proteinreich",
+      "schnell"
+    ]
+  },
+  {
+    "id": "zimtschnecken",
+    "titel": "Zimtschnecken – einfach und klassisch",
+    "portionen": 14,
+    "minuten": 130,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "weizenmehl",
+        "mengeG": 500
+      },
+      {
+        "id": "milch",
+        "mengeG": 250
+      },
+      {
+        "id": "butter",
+        "mengeG": 190
+      },
+      {
+        "id": "zucker",
+        "mengeG": 158
+      },
+      {
+        "id": "hefe",
+        "mengeG": 21
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 18
+      },
+      {
+        "id": "zimt",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "90 g Butter schmelzen, kalte Milch zugießen und die Hefe darin auflösen. Mit Mehl, 50 g Zucker, Vanillezucker und Salz 3–5 Minuten verkneten und 30–60 Minuten gehen lassen.",
+      "Auf etwa 40 × 35 cm ausrollen. 100 g weiche Butter mit 100 g braunem Zucker und Zimt verrühren und daraufstreichen.",
+      "Von der langen Seite aufrollen, in 3 cm dicke Scheiben schneiden und auf dem Blech 30 Minuten gehen lassen.",
+      "Mit Eigelb bestreichen und bei 180 °C 15–20 Minuten backen. Nach Wunsch mit Zuckerguss."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen"
+    ],
+    "vorlage": "emmikochteinfach"
+  },
+  {
+    "id": "kanelbullar",
+    "titel": "Kanelbullar – schwedische Zimtschnecken",
+    "portionen": 15,
+    "minuten": 110,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 115
+      },
+      {
+        "id": "milch",
+        "mengeG": 250
+      },
+      {
+        "id": "hefe",
+        "mengeG": 25
+      },
+      {
+        "id": "zucker",
+        "mengeG": 160
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "kardamom",
+        "mengeG": 1
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 500
+      },
+      {
+        "id": "zimt",
+        "mengeG": 4
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      }
+    ],
+    "schritte": [
+      "75 g Butter schmelzen, Milch zugießen und die Hefe darin auflösen. Mit 100 g Zucker, Salz, Kardamom und Mehl verkneten und 30–40 Minuten gehen lassen.",
+      "Teig dritteln und dünn ausrollen, mit 40 g weicher Butter bestreichen und mit 50 g Zucker und Zimt bestreuen.",
+      "Aufrollen, in 4 cm dicke Scheiben schneiden und nochmals gehen lassen.",
+      "Mit Ei bestreichen, mit etwas Zucker bestreuen und bei 250 °C (Umluft 230 °C) 5–8 Minuten backen. Unter einem Tuch abkühlen lassen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen"
+    ]
+  },
+  {
+    "id": "donauwellen",
+    "titel": "Donauwellen",
+    "portionen": 24,
+    "minuten": 150,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 500
+      },
+      {
+        "id": "zucker",
+        "mengeG": 290
+      },
+      {
+        "id": "ei",
+        "mengeG": 360
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 350
+      },
+      {
+        "id": "backpulver",
+        "mengeG": 12
+      },
+      {
+        "id": "spirituosen",
+        "mengeG": 8,
+        "optional": true
+      },
+      {
+        "id": "kakao",
+        "mengeG": 18
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 24
+      },
+      {
+        "id": "sauerkirsche",
+        "mengeG": 600
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 400
+      },
+      {
+        "id": "kokosoel",
+        "mengeG": 25
+      },
+      {
+        "id": "puddingpulver",
+        "mengeG": 37
+      },
+      {
+        "id": "milch",
+        "mengeG": 500
+      }
+    ],
+    "schritte": [
+      "Am Vortag aus Puddingpulver, Milch und 30 g Zucker Pudding kochen und auf Raumtemperatur abkühlen lassen.",
+      "250 g Butter mit 250 g Zucker cremig rühren, Eier einzeln und dann Mehl, Backpulver und nach Wunsch etwas Rum unterrühren. Die Hälfte auf ein Blech streichen.",
+      "Rest mit Kakao und Öl verrühren und daraufstreichen, abgetropfte Kirschen darauf verteilen. Bei 190 °C 20–25 Minuten backen und ganz auskühlen lassen.",
+      "250 g weiche Butter mit 1 EL Puderzucker cremig schlagen, Pudding löffelweise unterrühren und auf den Kuchen streichen.",
+      "Kuvertüre mit Kokosfett schmelzen, darüberziehen und mindestens eine Stunde kühlen. Mit heißem Messer schneiden.",
+      "Im Thermomix: Butter und Zucker 1 Min./Stufe 4, Eier und Mehl auf Stufe 4 einarbeiten, Pudding 7 Min./90 °C/Stufe 3, Kuvertüre 5 Min./50 °C/Stufe 2."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen",
+      "festlich"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "one-pot-tagliatelle",
+    "titel": "One-Pot-Tagliatelle mit Tomate und Spinat",
+    "portionen": 3,
+    "minuten": 20,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "tomate",
+        "mengeG": 300
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 50
+      },
+      {
+        "id": "spinat",
+        "mengeG": 80
+      },
+      {
+        "id": "passata",
+        "mengeG": 50
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 15,
+        "optional": true
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 9
+      },
+      {
+        "id": "oregano",
+        "mengeG": 1
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 1
+      },
+      {
+        "id": "chili",
+        "mengeG": 1,
+        "optional": true
+      },
+      {
+        "id": "hafersahne",
+        "mengeG": 250
+      },
+      {
+        "id": "gemuesebruehe",
+        "mengeG": 12
+      },
+      {
+        "id": "wasser",
+        "mengeG": 600
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 36
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Tagliatelle mit Tomaten, Zwiebel, Knoblauch, Passata, Kräutern, Öl, Hafersahne und Brühe in eine große Pfanne geben.",
+      "Unter Rühren köcheln, bis die Nudeln gar sind und die Soße cremig ist.",
+      "Zum Schluss den Spinat unterheben und abschmecken."
+    ],
+    "tags": [
+      "vegan",
+      "schnell"
+    ]
+  },
+  {
+    "id": "pastasalat-tomate-prosciutto",
+    "titel": "Pastasalat mit Tomaten, Basilikum und Prosciutto",
+    "portionen": 6,
+    "minuten": 25,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 220
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 15
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 5
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 15
+      },
+      {
+        "id": "zucker",
+        "mengeG": 4
+      },
+      {
+        "id": "tomate",
+        "mengeG": 320
+      },
+      {
+        "id": "rohschinken",
+        "mengeG": 60
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Penne kochen (ergibt etwa 500 g) und abkühlen lassen.",
+      "Basilikum mit Knoblauch, Öl, Balsamico und Zucker zu einem Dressing mixen oder fein hacken.",
+      "Mit Tomatenwürfeln und Nudeln mischen, würzen und Prosciuttostreifen daraufgeben."
+    ],
+    "tags": [
+      "schnell",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "tzatziki",
+    "titel": "Tzatziki",
+    "portionen": 6,
+    "minuten": 255,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "joghurt-griechisch",
+        "mengeG": 340
+      },
+      {
+        "id": "gurke",
+        "mengeG": 100
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "dill",
+        "mengeG": 0.5
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Gurke mit Schale raspeln und in einem Tuch gut ausdrücken.",
+      "Mit Joghurt, fein geriebenem Knoblauch, Öl, Dill und Salz verrühren.",
+      "Etwa 4 Stunden kalt stellen und durchziehen lassen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "resipis.de"
+  },
+  {
+    "id": "strapatsada",
+    "titel": "Strapatsada – griechisches Rührei mit Tomate",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "tomate",
+        "mengeG": 400
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 15
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 40
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "zucker",
+        "mengeG": 2
+      },
+      {
+        "id": "ei",
+        "mengeG": 240
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "oregano",
+        "mengeG": 0.5
+      },
+      {
+        "id": "feta",
+        "mengeG": 50,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Tomaten grob reiben. Zwiebel in Öl weich dünsten, Zucker 2 Minuten mitdünsten, Tomatenmark kurz anrösten.",
+      "Tomaten zugeben und 8–10 Minuten einkochen, bis kaum Flüssigkeit übrig ist.",
+      "Verquirlte Eier unterheben und unter Rühren cremig stocken lassen.",
+      "Mit Oregano, Pfeffer und Feta servieren."
+    ],
+    "tags": [
+      "vegetarisch",
+      "schnell",
+      "glutenfrei"
+    ],
+    "vorlage": "resipis.de"
+  },
+  {
+    "id": "kraeuterbutter",
+    "titel": "Kräuterbutter mit Olivenöl",
+    "portionen": 5,
+    "minuten": 50,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 100
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Weiche Butter mit dem Öl cremig rühren.",
+      "Fein gehackte Kräuter und Salz untermischen.",
+      "Zur Rolle formen oder in ein Schälchen füllen und 30 Minuten kühlen. Hält 7 Tage."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "resipis.de"
+  },
+  {
+    "id": "giouvetsi-lamm",
+    "titel": "Giouvetsi – Lamm mit Kritharaki aus dem Ofen",
+    "portionen": 5,
+    "minuten": 120,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "lamm",
+        "mengeG": 1000
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160
+      },
+      {
+        "id": "karotte",
+        "mengeG": 140
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 48
+      },
+      {
+        "id": "honig",
+        "mengeG": 40
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 30
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 150
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 500
+      },
+      {
+        "id": "tomate",
+        "mengeG": 400
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "zimt",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "thymian",
+        "mengeG": 1
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "wasser",
+        "mengeG": 250
+      },
+      {
+        "id": "feta",
+        "mengeG": 80,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Lammkeule in 2–3 cm große Würfel schneiden und kräftig anbraten. Zwiebeln, Karotten, Honig und Tomatenmark kurz mitbraten.",
+      "Mit Rotwein ablöschen, Brühe, Tomaten, Lorbeer, Zimtstange und Gewürze zugeben und zugedeckt eine Stunde schmoren.",
+      "Kritharaki 2–3 Minuten anrösten, mit Fleisch, Soße und Wasser in eine Form geben.",
+      "Mit Folie bedeckt bei 180 °C 30 Minuten backen und 10 Minuten ruhen lassen. Mit Petersilie und Feta servieren."
+    ],
+    "tags": [
+      "festlich"
+    ],
+    "vorlage": "resipis.de"
+  },
+  {
+    "id": "gyros-pita",
+    "titel": "Gyros-Pita mit Tzatziki und Pommes",
+    "portionen": 4,
+    "minuten": 75,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "schweinefleisch",
+        "mengeG": 500
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 3
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 75
+      },
+      {
+        "id": "oregano",
+        "mengeG": 1
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 5
+      },
+      {
+        "id": "thymian",
+        "mengeG": 0.5
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "senfsamen",
+        "mengeG": 3
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 250
+      },
+      {
+        "id": "wasser",
+        "mengeG": 150
+      },
+      {
+        "id": "hefe",
+        "mengeG": 5
+      },
+      {
+        "id": "zucker",
+        "mengeG": 4
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 50
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 250
+      },
+      {
+        "id": "joghurt-griechisch",
+        "mengeG": 120
+      },
+      {
+        "id": "gurke",
+        "mengeG": 35
+      },
+      {
+        "id": "tomate",
+        "mengeG": 90
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 60
+      },
+      {
+        "id": "salz",
+        "mengeG": 7
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Schweinenacken in dünne Streifen schneiden, mit 50 ml Öl, Knoblauch und Gewürzen am besten über Nacht marinieren.",
+      "Mehl, Wasser, Hefe, Zucker, etwas Salz und restliches Olivenöl verkneten und 30 Minuten ruhen lassen. Vier dünne Fladen ausrollen, einstechen und in der Pfanne je Seite etwa 4 Minuten backen.",
+      "Kartoffeln in Stifte schneiden und knusprig frittieren oder backen.",
+      "Fleisch ohne weiteres Fett scharf braten.",
+      "Pita mit Tzatziki (Joghurt, Gurke, Knoblauch) bestreichen, mit Fleisch, Tomate, Zwiebel und Pommes belegen und einrollen."
+    ],
+    "tags": [],
+    "vorlage": "resipis.de"
+  },
+  {
+    "id": "overnight-oats-haselnuss",
+    "titel": "Overnight Oats „Haselnuss-Schoko“",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 40
+      },
+      {
+        "id": "chiasamen",
+        "mengeG": 10
+      },
+      {
+        "id": "kakao",
+        "mengeG": 10
+      },
+      {
+        "id": "mandeldrink",
+        "mengeG": 100
+      },
+      {
+        "id": "quark",
+        "mengeG": 100
+      },
+      {
+        "id": "protein-pudding",
+        "mengeG": 100
+      },
+      {
+        "id": "haselnuss",
+        "mengeG": 10
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Haferflocken, Chiasamen, Backkakao und Mandeldrink verrühren und über Nacht kalt stellen.",
+      "Quark mit etwas Süße und einem Schuss Wasser glatt rühren und daraufgeben.",
+      "Mit Haselnuss-Proteinpudding und gemahlenen Haselnüssen abschließen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "proteinreich",
+      "vorkochen"
+    ]
+  },
+  {
+    "id": "kuerbisrolle-kichererbsen",
+    "titel": "Butternut-Rolle mit cremigen Kichererbsen",
+    "portionen": 4,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "butternut",
+        "mengeG": 800
+      },
+      {
+        "id": "veganer-kaese",
+        "mengeG": 100
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 150
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "tomate-getrocknet",
+        "mengeG": 25
+      },
+      {
+        "id": "kichererbsen",
+        "mengeG": 250
+      },
+      {
+        "id": "hafersahne",
+        "mengeG": 250
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 20
+      },
+      {
+        "id": "mayonnaise",
+        "mengeG": 40
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 10
+      },
+      {
+        "id": "rotkohl",
+        "mengeG": 100
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Kürbis in sehr dünne Scheiben hobeln, überlappend auf Backpapier legen, mit Käse bestreuen und bei 180 °C backen, bis alles weich und geschmolzen ist. Abkühlen lassen.",
+      "Zwiebel, Paprika und getrocknete Tomaten anbraten, Kichererbsen und Hafersahne zugeben, Tomatenaufstrich oder Tomatenmark einrühren und sehr dick einkochen.",
+      "Rotkohl fein schneiden und mit Salz und Zitronensaft weich kneten.",
+      "Kürbisplatte mit Mayonnaise bestreichen, Füllung, Rotkohl und Petersilie darauf verteilen, mit dem Papier fest aufrollen und aufschneiden."
+    ],
+    "tags": [
+      "vegan"
+    ],
+    "vorlage": "veganer.wandel (Schluss ergänzt)"
+  },
+  {
+    "id": "erdnuss-udon-haehnchen",
+    "titel": "Udon mit Erdnuss-Chili-Soße und Hähnchen",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "udon-nudeln",
+        "mengeG": 300
+      },
+      {
+        "id": "erdnussmus",
+        "mengeG": 50
+      },
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 350
+      },
+      {
+        "id": "pak-choi",
+        "mengeG": 200
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 15
+      },
+      {
+        "id": "limette",
+        "mengeG": 30
+      },
+      {
+        "id": "chilioel",
+        "mengeG": 12
+      },
+      {
+        "id": "sesam",
+        "mengeG": 5
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 20
+      }
+    ],
+    "schritte": [
+      "Hähnchen würzen und in der Heißluftfritteuse bei 160 °C 15 Minuten oder in der Pfanne garen und aufschneiden.",
+      "Erdnussmus sanft erwärmen, Limettensaft und Sojasoße einrühren und mit Wasser cremig verdünnen.",
+      "Pak Choi kurz anbraten, Udon nach Packung garen und beides mit der Soße mischen.",
+      "Mit Hähnchen, Chiliöl, Sesam und Frühlingszwiebeln servieren."
+    ],
+    "tags": [
+      "schnell",
+      "scharf",
+      "proteinreich"
+    ]
+  },
+  {
+    "id": "kartoffelgratin-familie",
+    "titel": "Kartoffelgratin nach Familienrezept",
+    "portionen": 5,
+    "minuten": 140,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "butter",
+        "mengeG": 25
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "muskat",
+        "mengeG": 0.3
+      },
+      {
+        "id": "sahne",
+        "mengeG": 200
+      },
+      {
+        "id": "milch",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Eher mehlige Kartoffeln in dünne Scheiben hobeln und in eine gebutterte Form schichten, mit Salz, Knoblauchsalz und Muskat würzen.",
+      "Sahne und Milch darübergießen, restliche Butter in Flöckchen daraufsetzen.",
+      "In den kalten Ofen stellen und bei 160 °C eine Stunde backen.",
+      "Mit Alufolie abdecken und noch eine Stunde weiterbacken."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "marmorkuchen",
+    "titel": "Marmorkuchen",
+    "portionen": 16,
+    "minuten": 85,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "butter",
+        "mengeG": 262
+      },
+      {
+        "id": "zucker",
+        "mengeG": 283
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 0.5
+      },
+      {
+        "id": "ei",
+        "mengeG": 240
+      },
+      {
+        "id": "weizenmehl",
+        "mengeG": 250
+      },
+      {
+        "id": "backpulver",
+        "mengeG": 4
+      },
+      {
+        "id": "milch",
+        "mengeG": 125
+      },
+      {
+        "id": "kakao",
+        "mengeG": 60
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 23
+      },
+      {
+        "id": "paniermehl",
+        "mengeG": 10
+      },
+      {
+        "id": "mandarine",
+        "mengeG": 175,
+        "optional": true
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 400,
+        "optional": true
+      },
+      {
+        "id": "kokosoel",
+        "mengeG": 50,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Butter mit Zucker, Vanillezucker und Salz cremig rühren, Eier einzeln unterrühren. Mehl mit Backpulver und Milch abwechselnd zugeben.",
+      "Die Hälfte in eine gefettete, mit Bröseln ausgestreute Form füllen. Rest mit Kakao, Öl und 2 EL Puderzucker verrühren, daraufgeben und mit einer Gabel marmorieren. Nach Wunsch Mandarinen dazwischengeben.",
+      "Bei 160 °C etwa 55 Minuten backen und in der Form auskühlen lassen.",
+      "Nach Wunsch mit Kuvertüre und Kokosfett überziehen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "backen"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "lachs-cannelloni",
+    "titel": "Gratinierte Lachs-Cannelloni mit Zabaione-Soße",
+    "portionen": 4,
+    "minuten": 50,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 130
+      },
+      {
+        "id": "lachs",
+        "mengeG": 500
+      },
+      {
+        "id": "eigelb",
+        "mengeG": 54
+      },
+      {
+        "id": "weisswein",
+        "mengeG": 50
+      },
+      {
+        "id": "butter",
+        "mengeG": 110
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "sahne",
+        "mengeG": 30
+      },
+      {
+        "id": "parmesan",
+        "mengeG": 40
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      }
+    ],
+    "schritte": [
+      "Lasagneblätter in Salzwasser garen und abtropfen lassen. Lachs in acht Stücke schneiden, würzen, einwickeln und in eine gebutterte Form legen.",
+      "Eigelb mit Weißwein über dem Wasserbad dickschaumig schlagen, flüssige Butter in dünnem Strahl einrühren.",
+      "Mit Zitronensaft, Salz und Pfeffer abschmecken und geschlagene Sahne unterheben.",
+      "Über die Röllchen gießen, mit Parmesan bestreuen und bei 225 °C Oberhitze 10–15 Minuten überbacken."
+    ],
+    "tags": [
+      "festlich"
+    ]
+  },
+  {
+    "id": "schwaebischer-kartoffelsalat",
+    "titel": "Schwäbischer Kartoffelsalat nach Familienrezept",
+    "portionen": 5,
+    "minuten": 160,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "sonnenblumenoel",
+        "mengeG": 65
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 45
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "fleischbruehe",
+        "mengeG": 250
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160,
+        "optional": true
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      }
+    ],
+    "schritte": [
+      "Festkochende Kartoffeln in der Schale kochen, noch warm pellen und in Scheiben schneiden.",
+      "Heiße, kräftige Fleischbrühe mit Essig, Öl, Salz und weißem Pfeffer verrühren.",
+      "Kartoffeln und Brühe schichtweise in die Schüssel geben, nach Wunsch mit fein gewürfelten Zwiebeln.",
+      "Mindestens 2 Stunden bei Zimmertemperatur ziehen lassen und mit Schnittlauch bestreuen."
+    ],
+    "tags": [
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "chinesischer-hotpot",
+    "titel": "Chinesischer Hotpot mit milder Brühe",
+    "portionen": 2,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "wasser",
+        "mengeG": 1500
+      },
+      {
+        "id": "tomate",
+        "mengeG": 270
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 60
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "tahini",
+        "mengeG": 30
+      },
+      {
+        "id": "erdnussmus",
+        "mengeG": 32
+      },
+      {
+        "id": "sesamoel",
+        "mengeG": 5
+      },
+      {
+        "id": "reisessig",
+        "mengeG": 10
+      },
+      {
+        "id": "chilioel",
+        "mengeG": 10,
+        "optional": true
+      },
+      {
+        "id": "koriander",
+        "mengeG": 8
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "zucker",
+        "mengeG": 4
+      },
+      {
+        "id": "rindfleisch",
+        "mengeG": 200
+      },
+      {
+        "id": "garnelen",
+        "mengeG": 100
+      },
+      {
+        "id": "tofu",
+        "mengeG": 150
+      },
+      {
+        "id": "austernpilz",
+        "mengeG": 100
+      },
+      {
+        "id": "udon-nudeln",
+        "mengeG": 200
+      },
+      {
+        "id": "pak-choi",
+        "mengeG": 200
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 100
+      },
+      {
+        "id": "mais",
+        "mengeG": 120
+      }
+    ],
+    "schritte": [
+      "Wasser mit Tomatenvierteln, Frühlingszwiebeln, Ingwer und Salz (nach Wunsch auch getrockneten Shiitake) in einem Topf auf einer Tischkochplatte aufkochen und leise sieden lassen.",
+      "Tahini, Erdnussmus, Sesamöl, Essig, Knoblauch, Zucker, Koriander und Chiliöl zum Dip verrühren, mit etwas Brühe verdünnen.",
+      "Hauchdünnes Rindfleisch, Garnelen, Tofu, Pilze, Gemüse und Nudeln auf Tellern anrichten. Die Mengen sind nur ein Richtwert.",
+      "Bei Tisch nach und nach in der Brühe garen, Fleisch zuerst, Garnelen vollständig durchgaren. Rohes und Gegartes mit getrenntem Besteck anfassen."
+    ],
+    "tags": [
+      "festlich"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "mie-nudeln-cashew-rosenkohl",
+    "titel": "Mie-Nudeln mit Cashewcreme, Rosenkohl und Pilzen",
+    "portionen": 2,
+    "minuten": 25,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "nudeln",
+        "mengeG": 250
+      },
+      {
+        "id": "rosenkohl",
+        "mengeG": 250
+      },
+      {
+        "id": "champignon",
+        "mengeG": 100
+      },
+      {
+        "id": "sesamoel",
+        "mengeG": 24
+      },
+      {
+        "id": "chili",
+        "mengeG": 8
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 6
+      },
+      {
+        "id": "cashew",
+        "mengeG": 100
+      },
+      {
+        "id": "sojasauce",
+        "mengeG": 30
+      },
+      {
+        "id": "reisessig",
+        "mengeG": 18
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 15
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Pilze (im Original Shiitake) in Sesamöl 2–3 Minuten scharf braten, Rosenkohl in Scheiben 2–3 Minuten mitbraten.",
+      "Nudeln kochen. Cashewmus mit Chili, Knoblauch, Sojasoße, Essig und etwas Wasser cremig pürieren.",
+      "Alles mischen und mit Frühlingszwiebel bestreuen."
+    ],
+    "tags": [
+      "vegan",
+      "schnell",
+      "vorkochen"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "suesskartoffel-gruenkohl-tahini",
+    "titel": "Süßkartoffel-Wedges mit Grünkohl und Tahini",
+    "portionen": 2,
+    "minuten": 45,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 350
+      },
+      {
+        "id": "polenta",
+        "mengeG": 40
+      },
+      {
+        "id": "chili",
+        "mengeG": 2
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 2
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 48
+      },
+      {
+        "id": "tahini",
+        "mengeG": 100
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 40
+      },
+      {
+        "id": "gruenkohl",
+        "mengeG": 150
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 30
+      },
+      {
+        "id": "gurke",
+        "mengeG": 150
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 30
+      },
+      {
+        "id": "sesam",
+        "mengeG": 40
+      },
+      {
+        "id": "koriander",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      }
+    ],
+    "schritte": [
+      "Süßkartoffelspalten mit Polenta, Chili, Kreuzkümmel und 2 EL Öl mischen und bei 200 °C 25–30 Minuten knusprig backen.",
+      "Tahini mit Zitronensaft und nach und nach etwas Wasser cremig rühren.",
+      "Grünkohl mit restlichem Öl, Essig und Salz weich kneten, Gurke, Frühlingszwiebeln und gerösteten Sesam untermischen.",
+      "Mit Dressing und Süßkartoffeln anrichten. Zum Mitnehmen getrennt verpacken."
+    ],
+    "tags": [
+      "vegan",
+      "vorkochen",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "rosenkohl-limette-honig",
+    "titel": "Knuspriger Rosenkohl mit Limette und Honig",
+    "portionen": 2,
+    "minuten": 40,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "rosenkohl",
+        "mengeG": 500
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 40
+      },
+      {
+        "id": "limette",
+        "mengeG": 30
+      },
+      {
+        "id": "honig",
+        "mengeG": 40
+      },
+      {
+        "id": "sriracha",
+        "mengeG": 15
+      },
+      {
+        "id": "sesam",
+        "mengeG": 3
+      },
+      {
+        "id": "reis",
+        "mengeG": 120,
+        "optional": true
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Rosenkohl halbieren, mit Öl, Salz und Pfeffer mischen und mit der Schnittfläche nach unten bei 200 °C etwa 25 Minuten braun rösten.",
+      "Limettensaft und -abrieb mit Honig und scharfer Soße verrühren.",
+      "Rosenkohl damit mischen und 2–4 Minuten weiterrösten. Mit Sesam bestreuen, dazu Reis."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei",
+      "scharf"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "geroestete-paprikasuppe",
+    "titel": "Geröstete Paprika-Knoblauch-Suppe",
+    "portionen": 2,
+    "minuten": 60,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "paprika-rot",
+        "mengeG": 480
+      },
+      {
+        "id": "karotte",
+        "mengeG": 120
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 80
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 80
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 18
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 1
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5
+      }
+    ],
+    "schritte": [
+      "Paprika ganz lassen, das andere Gemüse grob schneiden. Mit Öl und Salz bei 200 °C Umluft etwa 45 Minuten rösten, bis die Paprikahaut schwarz wird.",
+      "Paprika abgedeckt abkühlen lassen, Haut und Kerne entfernen, den Saft auffangen.",
+      "Alles pürieren und mit Wasser verdünnen.",
+      "Mit Paprikapulver, Salz, Pfeffer und Basilikum abschmecken."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "rosenkohl-suesskartoffel-bowl",
+    "titel": "Rosenkohl-Süßkartoffel-Bowl mit Mandeldressing",
+    "portionen": 2,
+    "minuten": 45,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "rosenkohl",
+        "mengeG": 250
+      },
+      {
+        "id": "gruenkohl",
+        "mengeG": 50
+      },
+      {
+        "id": "quinoa",
+        "mengeG": 50
+      },
+      {
+        "id": "pekannuss",
+        "mengeG": 25
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 34
+      },
+      {
+        "id": "mandel",
+        "mengeG": 16
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 7
+      },
+      {
+        "id": "kuerbiskerne",
+        "mengeG": 9
+      },
+      {
+        "id": "granatapfel",
+        "mengeG": 15,
+        "optional": true
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Süßkartoffeln und Rosenkohl mit etwas Öl, Salz und Pfeffer bei 200 °C etwa 30 Minuten rösten, Grünkohl nach der Hälfte zugeben.",
+      "Quinoa kochen, Pekannüsse ohne Fett rösten.",
+      "2 EL Öl mit Mandelmus, Zitronensaft und Ahornsirup verrühren.",
+      "Alles mit Kernen, Nüssen und Granatapfel anrichten."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "ofengemuese-vorrat",
+    "titel": "Ofengemüse auf Vorrat – zwei Bleche für sechs Gerichte",
+    "portionen": 6,
+    "minuten": 100,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "suesskartoffel",
+        "mengeG": 900
+      },
+      {
+        "id": "karotte",
+        "mengeG": 1000
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 300
+      },
+      {
+        "id": "blumenkohl",
+        "mengeG": 500
+      },
+      {
+        "id": "pastinake",
+        "mengeG": 200
+      },
+      {
+        "id": "lauch",
+        "mengeG": 200
+      },
+      {
+        "id": "zwiebel",
+        "mengeG": 160
+      },
+      {
+        "id": "knoblauch",
+        "mengeG": 40
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 40
+      },
+      {
+        "id": "kreuzkuemmel",
+        "mengeG": 3
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 1
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 1
+      },
+      {
+        "id": "chili",
+        "mengeG": 0.5
+      },
+      {
+        "id": "ahornsirup",
+        "mengeG": 7
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C Umluft heizen. Eine ganze Süßkartoffel (eingestochen) und die in Folie gewickelte Knoblauchknolle auf das erste Blech geben, nach 25 Minuten gewürzte Süßkartoffel- und Pastinakenwürfel und zuletzt 10 Minuten den Lauch mitrösten.",
+      "Karotten mit Kreuzkümmel, Ingwer, Chili und etwas Ahornsirup und die Zwiebeln auf dem zweiten Blech 30–40 Minuten rösten, danach Brokkoli und Blumenkohl 15–20 Minuten.",
+      "Zwei Fünftel des Gemüses (ohne Brokkoli) mit Knoblauch und etwas Wasser pürieren, in zwei Portionen einfrieren. Den Rest kühlen und in 3 Tagen aufbrauchen.",
+      "Ideen: gefüllte Süßkartoffel mit Kräuterquark · Pastasalat mit Mozzarella · Reisbowl mit Tahini · Tacos mit Avocado und Schmand.",
+      "Püree-Ideen: mit Ingwer, Kichererbsen und Kokosmilch als Curry · mit Brühe und einem Schuss Sahne als Suppe."
+    ],
+    "tags": [
+      "vegan",
+      "vorkochen",
+      "glutenfrei"
+    ],
+    "vorlage": "ZEITmagazin"
+  }
+]

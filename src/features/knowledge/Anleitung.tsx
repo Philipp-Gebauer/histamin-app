@@ -38,7 +38,8 @@ export function Anleitung() {
           </li>
           <li>
             <b>Nina-Modus:</b> zeigt zusätzlich Rezepte, die nicht histaminarm sind. Sie tragen die Markierung „Nina“; alles
-            andere in der App bleibt gleich. Wer auf Histamin achten muss, lässt ihn aus.
+            andere in der App bleibt gleich. Mit „Nur Nina“ im Reiter Rezepte siehst du nur diese. Wer auf Histamin achten
+            muss, lässt ihn aus.
           </li>
           <li>
             <b>Darstellung:</b> Design „Klassisch“ oder „Frisch &amp; ruhig“, hell, dunkel oder wie das Handy.
@@ -51,7 +52,10 @@ export function Anleitung() {
           <li>
             Reiter <b>Rezepte</b>: oben „Jetzt kochbar“ (alles im Vorrat), darunter „Fast kochbar“ (1–2 Zutaten fehlen).
           </li>
-          <li>Suche nach Rezept oder Zutat, Filter nach Mahlzeit und Favoriten (Stern im Rezept).</li>
+          <li>
+            Suche nach Rezept, Zutat oder Art (z. B. „vegan“, „schnell“, „backen“), Filter nach Mahlzeit und Favoriten (Stern
+            im Rezept).
+          </li>
           <li>
             Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
           </li>

@@ -731,9 +731,7 @@
   {
     "id": "austernpilz",
     "name": "Austernpilze",
-    "synonyme": [
-      "Kräuterseitlinge"
-    ],
+    "synonyme": [],
     "kategorie": "Gemüse",
     "histamin": 1,
     "warnmarken": [
@@ -3161,9 +3159,7 @@
     "id": "saure-sahne",
     "name": "Saure Sahne / Schmand",
     "synonyme": [
-      "Sauerrahm",
-      "Schmand",
-      "Crème fraîche"
+      "Sauerrahm"
     ],
     "kategorie": "Milchprodukte & Käse",
     "histamin": 1,
@@ -3727,7 +3723,6 @@
     "id": "sojabohnen",
     "name": "Sojabohnen",
     "synonyme": [
-      "Edamame",
       "Soja"
     ],
     "kategorie": "Hülsenfrüchte",
@@ -3835,8 +3830,7 @@
     "id": "erdnuss",
     "name": "Erdnüsse",
     "synonyme": [
-      "Erdnuss",
-      "Erdnussbutter"
+      "Erdnuss"
     ],
     "kategorie": "Nüsse & Samen",
     "histamin": 2,
@@ -3916,9 +3910,7 @@
   {
     "id": "sesam",
     "name": "Sesam",
-    "synonyme": [
-      "Tahin"
-    ],
+    "synonyme": [],
     "kategorie": "Nüsse & Samen",
     "histamin": 1,
     "warnmarken": [],
@@ -4008,8 +4000,7 @@
     "id": "kokosraspeln",
     "name": "Kokosraspeln",
     "synonyme": [
-      "Kokosflocken",
-      "Kokosmilch"
+      "Kokosflocken"
     ],
     "kategorie": "Nüsse & Samen",
     "histamin": 0,
@@ -4729,11 +4720,9 @@
   },
   {
     "id": "schokolade",
-    "name": "Schokolade / Kakao",
+    "name": "Schokolade",
     "synonyme": [
-      "Kakao",
-      "Zartbitterschokolade",
-      "Kakaopulver"
+      "Zartbitterschokolade"
     ],
     "kategorie": "Süßes",
     "histamin": 2,
@@ -5324,6 +5313,2125 @@
     "quellen": [
       "maintz2007",
       "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hefeflocken",
+    "name": "Hefeflocken",
+    "synonyme": [
+      "Nährhefe"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "kräftig-käsig, enthält viel Glutamat",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "veganer-kaese",
+    "name": "Veganer Käse",
+    "synonyme": [
+      "Käsealternative",
+      "veganer Reibekäse",
+      "veganer Parmesan"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Zutatenliste prüfen, je nach Produkt sehr verschieden",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kokosmilch",
+    "name": "Kokosmilch",
+    "synonyme": [
+      "Kokosnussmilch"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sriracha",
+    "name": "Scharfe Soße (Sriracha)",
+    "synonyme": [
+      "Sriracha",
+      "Hot Sauce",
+      "Tabasco",
+      "Chilisoße"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "spirituosen",
+    "name": "Spirituosen / Likör",
+    "synonyme": [
+      "Rum",
+      "Wodka",
+      "Gin",
+      "Whisky",
+      "Likör",
+      "Schnaps",
+      "Cognac",
+      "Amaretto"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 3,
+    "warnmarken": [
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Alkohol hemmt den Histaminabbau",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sekt-alkoholfrei",
+    "name": "Sekt (alkoholfrei)",
+    "synonyme": [
+      "alkoholfreier Sekt"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "fruechtetee",
+    "name": "Früchtetee",
+    "synonyme": [
+      "Hagebuttentee",
+      "Hibiskustee"
+    ],
+    "kategorie": "Getränke",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sternanis",
+    "name": "Sternanis",
+    "synonyme": [
+      "Anis"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "nelken",
+    "name": "Nelken",
+    "synonyme": [
+      "Gewürznelken"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "wacholder",
+    "name": "Wacholderbeeren",
+    "synonyme": [
+      "Wacholder"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "piment",
+    "name": "Piment",
+    "synonyme": [
+      "Nelkenpfeffer"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "safran",
+    "name": "Safran",
+    "synonyme": [
+      "Safranfäden"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "kardamom",
+    "name": "Kardamom",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "garam-masala",
+    "name": "Garam Masala",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Gewürzmischung, je nach Marke scharf",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "senfsamen",
+    "name": "Senfkörner",
+    "synonyme": [
+      "Senfsamen",
+      "Senfsaat"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "zitronengras",
+    "name": "Zitronengras",
+    "synonyme": [],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "kresse",
+    "name": "Kresse",
+    "synonyme": [
+      "Gartenkresse"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "meerrettich",
+    "name": "Meerrettich",
+    "synonyme": [
+      "Kren"
+    ],
+    "kategorie": "Kräuter & Gewürze",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf",
+    "quellen": [
+      "reese2017",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "fleischbruehe",
+    "name": "Fleischbrühe / Fond",
+    "synonyme": [
+      "Rinderbrühe",
+      "Hühnerbrühe",
+      "Rinderfond",
+      "Wildfond"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "lange gekocht, frisch zubereiten oder sofort einfrieren",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "lupinen",
+    "name": "Lupinen",
+    "synonyme": [
+      "Lupinengeschnetzeltes",
+      "Süßlupinen"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "häufiges Allergen",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "misopaste",
+    "name": "Misopaste",
+    "synonyme": [
+      "Miso"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "fermentiert",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nori",
+    "name": "Nori-Algen",
+    "synonyme": [
+      "Nori",
+      "Algenblätter"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sojajoghurt",
+    "name": "Sojajoghurt",
+    "synonyme": [
+      "Sojaquark",
+      "pflanzlicher Joghurt",
+      "Skyr-Alternative"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "fermentiert",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reisessig",
+    "name": "Reisessig",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mirin",
+    "name": "Mirin",
+    "synonyme": [
+      "süßer Reiswein"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "B"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "enthält Alkohol",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sesamoel",
+    "name": "Sesamöl",
+    "synonyme": [
+      "geröstetes Sesamöl"
+    ],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "chilioel",
+    "name": "Chiliöl",
+    "synonyme": [
+      "Chili-Crisp"
+    ],
+    "kategorie": "Öle & Fette",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "kuerbiskernoel",
+    "name": "Kürbiskernöl",
+    "synonyme": [],
+    "kategorie": "Öle & Fette",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017"
+    ]
+  },
+  {
+    "id": "burrata",
+    "name": "Burrata",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur frisch",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "blaetterteig",
+    "name": "Blätterteig",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kraeuterseitling",
+    "name": "Kräuterseitling",
+    "synonyme": [
+      "Kräuterseitlinge"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kasseler",
+    "name": "Kasseler",
+    "synonyme": [
+      "Kassler"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "gepökelt und geräuchert",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "granatapfel",
+    "name": "Granatapfel",
+    "synonyme": [
+      "Granatapfelkerne"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "jackfruit",
+    "name": "Jackfruit",
+    "synonyme": [
+      "Jackfrucht"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "unreif aus der Dose, Nährwerte gelten für reife Frucht",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "bbq-sauce",
+    "name": "BBQ-Soße",
+    "synonyme": [
+      "Barbecuesoße",
+      "Grillsoße"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "meist mit Tomate, Essig und Knoblauch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tortilla-mais",
+    "name": "Mais-Tortillas",
+    "synonyme": [
+      "Tacoschalen",
+      "Maistortilla"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tortilla-weizen",
+    "name": "Weizen-Tortillas",
+    "synonyme": [
+      "Wrap",
+      "Weizentortilla",
+      "Tortilla-Wraps"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tortilla-chips",
+    "name": "Tortillachips",
+    "synonyme": [
+      "Nachos"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "ungewürzt wählen",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "lebkuchen",
+    "name": "Lebkuchen",
+    "synonyme": [],
+    "kategorie": "Süßes",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "mit Nüssen und Gewürzen",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "edamame",
+    "name": "Edamame",
+    "synonyme": [
+      "grüne Sojabohnen"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kokosmehl",
+    "name": "Kokosmehl",
+    "synonyme": [],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "erdnussmus",
+    "name": "Erdnussmus",
+    "synonyme": [
+      "Erdnussbutter",
+      "Erdnusscreme"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kakao",
+    "name": "Kakaopulver",
+    "synonyme": [
+      "Kakao",
+      "Backkakao"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 2,
+    "warnmarken": [
+      "L",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nudeln-huelsenfrucht",
+    "name": "Nudeln aus Hülsenfrüchten",
+    "synonyme": [
+      "Linsennudeln",
+      "Kichererbsennudeln"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "nudeln-vollkorn",
+    "name": "Vollkornnudeln",
+    "synonyme": [
+      "Vollkornspaghetti"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ramen-nudeln",
+    "name": "Ramen-Nudeln",
+    "synonyme": [
+      "Mie-Nudeln",
+      "Ramen"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "udon-nudeln",
+    "name": "Udon-Nudeln (vorgegart)",
+    "synonyme": [
+      "Udon"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tempeh",
+    "name": "Tempeh",
+    "synonyme": [],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "fermentiert",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "seidentofu",
+    "name": "Seidentofu",
+    "synonyme": [],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gochujang",
+    "name": "Gochujang",
+    "synonyme": [
+      "koreanische Chilipaste"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "fermentiert, scharf",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "palmherzen",
+    "name": "Palmherzen",
+    "synonyme": [
+      "Palmitos"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kichererbsenmehl",
+    "name": "Kichererbsenmehl",
+    "synonyme": [
+      "Besan"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "kapern",
+    "name": "Kapern",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "eingelegt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "harissa",
+    "name": "Harissa",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "tahini",
+    "name": "Tahini (Sesammus)",
+    "synonyme": [
+      "Tahini",
+      "Tahin",
+      "Sesammus",
+      "Sesampaste"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "entenbrust",
+    "name": "Entenbrust",
+    "synonyme": [
+      "Ente"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "pekannuss",
+    "name": "Pekannüsse",
+    "synonyme": [
+      "Pekannuss"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "cranberry-getrocknet",
+    "name": "Cranberrys (getrocknet)",
+    "synonyme": [
+      "Cranberry",
+      "getrocknete Kirschen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "ungeschwefelt wählen",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "creme-fraiche",
+    "name": "Crème fraîche",
+    "synonyme": [
+      "Schmand"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "karpfen",
+    "name": "Karpfen",
+    "synonyme": [],
+    "kategorie": "Fisch & Meeresfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "mohn",
+    "name": "Mohn",
+    "synonyme": [
+      "Mohnsamen"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "worcestersauce",
+    "name": "Worcestersoße",
+    "synonyme": [
+      "Worcestershire-Sauce"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "fermentiert, enthält Sardellen",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "schwarze-bohnen",
+    "name": "Schwarze Bohnen",
+    "synonyme": [
+      "Black Beans"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mettwurst",
+    "name": "Mettwurst",
+    "synonyme": [
+      "Mettenden"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Rohwurst, lange gereift",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "eiweiss",
+    "name": "Eiweiß (vom Ei)",
+    "synonyme": [
+      "Eiklar",
+      "Hühnereiweiß"
+    ],
+    "kategorie": "Eier",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "gegart meist besser verträglich als roh",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020"
+    ]
+  },
+  {
+    "id": "leberpastete",
+    "name": "Leberpastete",
+    "synonyme": [
+      "Leberwurst",
+      "Pastete"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 3,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "wild",
+    "name": "Wild (Hirsch, Reh)",
+    "synonyme": [
+      "Hirsch",
+      "Reh",
+      "Wildfleisch"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "wird meist abgehangen",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "tomate-getrocknet",
+    "name": "Getrocknete Tomaten",
+    "synonyme": [
+      "getrocknete Tomate"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sojaschnetzel",
+    "name": "Sojaschnetzel",
+    "synonyme": [
+      "Sojagranulat",
+      "texturiertes Soja"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 1,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "loeffelbiskuit",
+    "name": "Löffelbiskuits",
+    "synonyme": [
+      "Löffelbiskuit"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "markknochen",
+    "name": "Markknochen (Mark)",
+    "synonyme": [
+      "Knochenmark",
+      "Rindermark"
+    ],
+    "kategorie": "Fleisch",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "staengelkohl",
+    "name": "Stängelkohl",
+    "synonyme": [
+      "Cime di Rapa",
+      "Wilder Brokkoli"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "baked-beans",
+    "name": "Baked Beans",
+    "synonyme": [
+      "Bohnen in Tomatensoße"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "mit Tomate",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "raclettekaese",
+    "name": "Raclettekäse",
+    "synonyme": [
+      "Raclette"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "gereift",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sprossen",
+    "name": "Sprossen",
+    "synonyme": [
+      "Mungbohnensprossen",
+      "Sojasprossen"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "gut waschen, am besten kurz erhitzen",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "vegane-wurst",
+    "name": "Veganer Aufschnitt / vegane Wurst",
+    "synonyme": [
+      "vegane Wurst",
+      "veganer Aufschnitt",
+      "veganes Geschnetzeltes"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Zutatenliste prüfen: oft Hefeextrakt und Rauch",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "vegane-frikadellen",
+    "name": "Vegane Frikadellen / Hack",
+    "synonyme": [
+      "veganes Hack",
+      "veganer Burger-Patty"
+    ],
+    "kategorie": "Hülsenfrüchte",
+    "histamin": 2,
+    "warnmarken": [
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "Zutatenliste prüfen: oft Hefeextrakt",
+    "quellen": [
+      "hrubisko2021",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "roestzwiebeln",
+    "name": "Röstzwiebeln",
+    "synonyme": [],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "artischocke",
+    "name": "Artischocken",
+    "synonyme": [
+      "Artischocke",
+      "Artischockenherzen"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "steinpilze-getrocknet",
+    "name": "Steinpilze (getrocknet)",
+    "synonyme": [
+      "Steinpilz"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 2,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "bratwurst",
+    "name": "Bratwurst",
+    "synonyme": [],
+    "kategorie": "Fleisch",
+    "histamin": 2,
+    "warnmarken": [
+      "H"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "nur ganz frisch, meist stark gewürzt",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021"
+    ]
+  },
+  {
+    "id": "currypaste",
+    "name": "Currypaste",
+    "synonyme": [
+      "Thai-Currypaste"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 3,
+    "warnmarken": [
+      "H",
+      "L"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "scharf, oft mit fermentierter Garnelenpaste",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "reispapier",
+    "name": "Reispapier",
+    "synonyme": [
+      "Sommerrollenblätter"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "vanilleeis",
+    "name": "Vanilleeis",
+    "synonyme": [],
+    "kategorie": "Süßes",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "schmelzkaese",
+    "name": "Schmelzkäse",
+    "synonyme": [
+      "Scheibletten"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 2,
+    "warnmarken": [
+      "H",
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "puddingpulver",
+    "name": "Vanillepuddingpulver",
+    "synonyme": [
+      "Puddingpulver"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "sauerkirsche",
+    "name": "Sauerkirschen",
+    "synonyme": [
+      "Sauerkirsche",
+      "Schattenmorellen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "hafersahne",
+    "name": "Hafersahne (Kochcreme)",
+    "synonyme": [
+      "Hafersahne",
+      "Hafer Cuisine",
+      "pflanzliche Sahne"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "joghurt-griechisch",
+    "name": "Griechischer Joghurt",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "protein-pudding",
+    "name": "Proteinpudding",
+    "synonyme": [
+      "High-Protein-Pudding"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "laugengebaeck",
+    "name": "Laugengebäck",
+    "synonyme": [
+      "Brezel",
+      "Laugenbrötchen"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "flohsamen",
+    "name": "Flohsamenschalen",
+    "synonyme": [
+      "Flohsamen"
+    ],
+    "kategorie": "Nüsse & Samen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "viel dazu trinken",
+    "quellen": [
+      "maintz2007",
+      "hrubisko2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "buchweizenmehl",
+    "name": "Buchweizenmehl",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "muesli",
+    "name": "Müslimischung",
+    "synonyme": [
+      "Müsli",
+      "Granola",
+      "Knuspermüsli"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "ohne Schokolade und mit wenig Nüssen besser verträglich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "aprikose-getrocknet",
+    "name": "Aprikosen (getrocknet)",
+    "synonyme": [
+      "Softaprikosen",
+      "getrocknete Aprikosen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 2,
+    "warnmarken": [
+      "A"
+    ],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "ungeschwefelt wählen",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pizzateig",
+    "name": "Pizzateig (Hefeteig)",
+    "synonyme": [
+      "Pizzateig"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "melasse",
+    "name": "Melasse",
+    "synonyme": [
+      "Zuckerrohrmelasse"
+    ],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "proteinpulver",
+    "name": "Proteinpulver",
+    "synonyme": [
+      "Eiweißpulver",
+      "Whey"
+    ],
+    "kategorie": "Würzmittel & Backzutaten",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "auf Zusätze und Süßstoffe achten",
+    "quellen": [
+      "maintz2007",
+      "sanchezperez2021",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "knaeckebrot",
+    "name": "Knäckebrot",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "feige",
+    "name": "Feige",
+    "synonyme": [
+      "Feigen"
+    ],
+    "kategorie": "Obst",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "dinkelkorn",
+    "name": "Dinkel (Korn)",
+    "synonyme": [
+      "Dinkel wie Reis",
+      "Dinkelkörner"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "wirsing",
+    "name": "Wirsing",
+    "synonyme": [
+      "Wirsingkohl"
+    ],
+    "kategorie": "Gemüse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gelb"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "kann blähen",
+    "quellen": [
+      "sanchezperez2021",
+      "comasbaste2020",
+      "muir2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gnocchi",
+    "name": "Gnocchi (Kühlregal)",
+    "synonyme": [
+      "Gnocchi"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "rot"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
       "gibson2010"
     ]
   }

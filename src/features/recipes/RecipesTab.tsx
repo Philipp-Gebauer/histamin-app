@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { bewerteRezept, MAHLZEIT_TEXT } from '../../app/bewertung';
+import { bewerteRezept, MAHLZEIT_TEXT, TAG_TEXT } from '../../app/bewertung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { Wochenplan } from './Wochenplan';
@@ -19,6 +19,8 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
   const [text, setText] = useState('');
   const [unpassendZeigen, setUnpassendZeigen] = useState(false);
   const [nurFavoriten, setNurFavoriten] = useState(false);
+  const [ninaChip, setNinaChip] = useState(false);
+  const nurNina = ninaChip && !!daten.profil.ninaAn;
 
   const { kochbar, fast, weitere, unpassend } = useMemo(() => {
     const q = normalisiere(text);
@@ -26,8 +28,10 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       (r) =>
         (mahlzeit === 'alle' || r.mahlzeit === mahlzeit) &&
         (!nurFavoriten || daten.favoriten.has(r.id)) &&
+        (!nurNina || !!r.nina) &&
         (!q ||
           normalisiere(r.titel).includes(q) ||
+          r.tags.some((t) => normalisiere(TAG_TEXT[t] ?? t).startsWith(q)) ||
           r.zutaten.some((z) => normalisiere(zutatName(z.id)).includes(q))),
     );
     const passend: RezeptAbgleich[] = [];
@@ -43,7 +47,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       weitere: sortiert.filter((a) => a.status === 'fehlt'),
       unpassend: sortiereAbgleiche(unpassend, info),
     };
-  }, [daten, mahlzeit, text, nurFavoriten]);
+  }, [daten, mahlzeit, text, nurFavoriten, nurNina]);
 
   const vorratLeer = daten.vorrat.size === 0;
 
@@ -74,7 +78,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
           type="search"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Rezept oder Zutat suchen …"
+          placeholder="Rezept, Zutat oder z. B. „vegan“ …"
           className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
@@ -86,6 +90,11 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
           <Chip aktiv={nurFavoriten} onClick={() => setNurFavoriten(!nurFavoriten)}>
             ★ Favoriten
           </Chip>
+          {daten.profil.ninaAn && (
+            <Chip aktiv={nurNina} onClick={() => setNinaChip(!ninaChip)}>
+              Nur Nina
+            </Chip>
+          )}
           <a href={href('aufbrauchen')} className="shrink-0">
             <Chip>⏳ Aufbrauchen</Chip>
           </a>

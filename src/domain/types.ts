@@ -43,6 +43,8 @@ export interface Rezept {
   tags: string[];
   /** Nur im Nina-Modus sichtbar: nicht auf Histamin ausgerichtet. */
   nina?: true;
+  /** Woher die Idee stammt, z. B. „ZEITmagazin“. */
+  vorlage?: string;
 }
 
 export interface Quelle {

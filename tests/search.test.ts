@@ -45,7 +45,7 @@ describe('Gerichtesuche', () => {
 describe('erkenneZutat (Verpackung)', () => {
   const nurZutaten = erstelleSuche(foods as Zutat[]);
   it('versucht einzelne Wörter, wenn der ganze Begriff nicht passt', () => {
-    expect(erkenneZutat(nurZutaten, 'fettarmer Kakao')?.id).toBe('schokolade');
+    expect(erkenneZutat(nurZutaten, 'fettarmer Kakao')?.id).toBe('kakao');
   });
   it('ordnet Soja den Sojabohnen zu, nicht der Sojasauce', () => {
     expect(erkenneZutat(nurZutaten, 'Soja')?.id).toBe('sojabohnen');
