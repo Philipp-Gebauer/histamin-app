@@ -42,7 +42,7 @@ export function Anleitung() {
             muss, lässt ihn aus. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
           </li>
           <li>
-            <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“, „Zeitlinie“ (Heidelbeere und Kohlrabi) oder „Fruit“ (jeder
+            <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“, „Beerenzeit“ (Heidelbeere und Kohlrabi) oder „Fruit“ (jeder
             Reiter eine bunte Frucht, jedes Rezept in den Farben seiner wichtigsten Zutat), hell, dunkel oder wie das Handy.
           </li>
         </ul>

@@ -328,7 +328,7 @@ function Darstellung() {
   const designs = [
     { wert: 'klassisch', text: 'Klassisch' },
     { wert: 'frisch', text: 'Frisch & ruhig' },
-    { wert: 'zeitlinie', text: 'Zeitlinie (Test)' },
+    { wert: 'zeitlinie', text: 'Beerenzeit' },
     { wert: 'fruit', text: 'Fruit' },
   ] as const;
   const schemata = [

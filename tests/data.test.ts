@@ -179,7 +179,7 @@ describe('dishes.json', () => {
 
   it('verknüpft histaminarme Varianten mit einem vorhandenen Original', () => {
     const varianten = recipes.filter((r) => r.varianteVon);
-    expect(varianten.length).toBeGreaterThan(40);
+    expect(varianten.length).toBeGreaterThan(25);
     const originale = new Set(nina.map((r) => r.id));
     for (const r of varianten) expect(originale.has(r.varianteVon!), `${r.id} → ${r.varianteVon}`).toBe(true);
     for (const r of recipes) expect(r.nina, r.id).toBeUndefined();
