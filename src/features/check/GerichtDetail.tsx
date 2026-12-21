@@ -7,6 +7,7 @@ import { QuellenListe } from '../../components/QuellenListe';
 import { Abschnitt, Karte, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Warnmarken } from '../../components/ui';
 import { gerichtById, zutatById } from '../../data';
 import { statistik } from '../../domain/learning';
+import { bestelltippsFuer } from '../../domain/hannah';
 import { zutatStufe } from '../../domain/rating';
 
 export function GerichtDetail({ id }: { id: string }) {
@@ -23,9 +24,10 @@ export function GerichtDetail({ id }: { id: string }) {
       </div>
     );
 
-  const b = bewerteGericht(gericht, daten.ausnahmen);
+  const b = bewerteGericht(gericht, daten.ausnahmen, daten.modus);
   const zutaten = gericht.zutaten.flatMap((z) => zutatById.get(z) ?? []);
-  const kritisch = zutaten.filter((z) => zutatStufe(z, daten.ausnahmen) >= 2);
+  const kritisch = zutaten.filter((z) => zutatStufe(z, daten.ausnahmen, daten.modus) >= 2);
+  const tipps = daten.modus === 'hannah' ? bestelltippsFuer(b.warnmarken, gericht.art === 'restaurant') : gericht.bestelltipps;
   const stat = statistik(daten.feedbackNachZiel.get(`gericht:${id}`) ?? []);
 
   return (
@@ -59,17 +61,17 @@ export function GerichtDetail({ id }: { id: string }) {
                 <a href={href('check', 'zutat', z.id)} className="underline decoration-stone-300">
                   {z.name}
                 </a>
-                <StufenBadge stufe={zutatStufe(z, daten.ausnahmen)} klein />
+                <StufenBadge stufe={zutatStufe(z, daten.ausnahmen, daten.modus)} klein />
               </li>
             ))}
           </ul>
         </Abschnitt>
       )}
 
-      {gericht.bestelltipps.length > 0 && (
+      {tipps.length > 0 && (
         <Abschnitt titel={gericht.art === 'restaurant' ? 'Bestelltipps' : 'Tipps'}>
           <ul className="list-disc space-y-1 pl-5 text-sm">
-            {gericht.bestelltipps.map((t) => (
+            {tipps.map((t) => (
               <li key={t}>{t}</li>
             ))}
           </ul>
@@ -91,7 +93,7 @@ export function GerichtDetail({ id }: { id: string }) {
                           {r.titel}
                           <span className="block text-xs text-stone-500">Rezept zum Selberkochen</span>
                         </span>
-                        <StufenBadge stufe={bewerteRezept(r, daten.ausnahmen).stufe} klein />
+                        <StufenBadge stufe={bewerteRezept(r, daten.ausnahmen, daten.modus).stufe} klein />
                       </div>
                     </Karte>
                   </li>
@@ -102,7 +104,7 @@ export function GerichtDetail({ id }: { id: string }) {
                     <Karte href={href('check', 'gericht', a)}>
                       <div className="flex items-center justify-between gap-2 text-sm">
                         {g.name}
-                        <StufenBadge stufe={bewerteGericht(g, daten.ausnahmen).stufe} klein />
+                        <StufenBadge stufe={bewerteGericht(g, daten.ausnahmen, daten.modus).stufe} klein />
                       </div>
                     </Karte>
                   </li>
@@ -118,7 +120,7 @@ export function GerichtDetail({ id }: { id: string }) {
           {zutaten.map((z) => (
             <li key={z.id}>
               <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-flaeche px-2 py-0.5 text-sm ring-1 ring-stone-300">
-                {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen)} klein />
+                {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen, daten.modus)} klein />
               </a>
             </li>
           ))}

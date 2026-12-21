@@ -2,7 +2,32 @@
 export type HistaminStufe = 0 | 1 | 2 | 3;
 
 /** H histaminreich/verderblich · L Liberator · A andere biogene Amine · B DAO-Hemmer */
-export type Warnmarke = 'H' | 'L' | 'A' | 'B';
+/** Im Modus Hannah: F Fructose · S Sorbit/Mannit · M Milchzucker · G Gluten · K Fruktane/Galactane */
+export type Warnmarke = 'H' | 'L' | 'A' | 'B' | 'F' | 'S' | 'M' | 'G' | 'K';
+
+/** Für wen die App gerade rechnet: noah = Histamin (+ FODMAP), hannah = Fructose/Lactose/Gluten, nina = ohne Einschränkungen. */
+export type Modus = 'noah' | 'hannah' | 'nina';
+
+/** Werte je 100 g für den Modus Hannah (zuckerwerte.json, aus BLS 4.0). Fehlendes ist 0. */
+export interface Zuckerwerte {
+  fru?: number;
+  glu?: number;
+  /** Haushaltszucker (Saccharose) */
+  suc?: number;
+  sorb?: number;
+  mann?: number;
+  lac?: number;
+  /** Anteil glutenhaltigen Getreides (0–1). */
+  gluten?: number;
+  /** Kann Gluten in Spuren enthalten: auf „glutenfrei“ achten. */
+  spuren?: boolean;
+  /** Reich an Fruktanen oder Galactanen. */
+  fruktane?: boolean;
+  /** Übliche Portion in Gramm, Grundlage der Stufe einer einzelnen Zutat. */
+  portion: number;
+  /** Kein eigener Messwert: ähnliches Lebensmittel oder Schätzung. */
+  geschaetzt?: boolean;
+}
 
 export type Ampel = 'gruen' | 'gelb' | 'rot';
 
@@ -20,6 +45,7 @@ export interface Zutat {
   notiz?: string;
   ersatzgruppe?: string;
   quellen: string[];
+  werte?: Zuckerwerte;
 }
 
 /** Fertigprodukt oder Restaurantgericht */
@@ -47,6 +73,10 @@ export interface Rezept {
   histaminarm?: true;
   /** ID des Rezepts, von dem dies eine histaminarme Variante ist. */
   varianteVon?: string;
+  /** Eigenes Rezept für den Modus Hannah, nur dort sichtbar. */
+  hannah?: true;
+  /** Im Modus Hannah getauschte Zutaten (wird berechnet, nie gespeichert). */
+  angepasst?: { von: string; zu: string }[];
   /** Woher die Idee stammt, z. B. „ZEITmagazin“. */
   vorlage?: string;
 }

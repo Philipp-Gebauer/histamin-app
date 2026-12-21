@@ -8,8 +8,9 @@ import { STUFEN_TEXT } from '../../components/texte';
 import { NAEHRWERTE, ZUTATEN, zutatById } from '../../data';
 import { aufEinkaufsliste, db, setzeAusnahme, speichereProfil, zumVorrat } from '../../db/dexie';
 import { gramm, kurzText } from '../../domain/naehrwerte';
-import { zutatStufe } from '../../domain/rating';
-import type { Ausnahme } from '../../domain/types';
+import { hannahQuellen, hannahSicherheit } from '../../domain/hannah';
+import { markenVon, standardStufe, zutatStufe } from '../../domain/rating';
+import type { Ausnahme, Zuckerwerte } from '../../domain/types';
 
 export function ZutatDetail({ id }: { id: string }) {
   const daten = useNutzerdaten();
@@ -25,13 +26,16 @@ export function ZutatDetail({ id }: { id: string }) {
     );
 
   const ausnahme = daten.ausnahmen[id];
-  const stufe = zutatStufe(zutat, daten.ausnahmen);
+  const stufe = zutatStufe(zutat, daten.ausnahmen, daten.modus);
+  const hannah = daten.modus === 'hannah';
+  const standard = standardStufe(zutat, daten.modus);
+  const marken = markenVon(zutat, daten.modus);
   const imVorrat = daten.vorrat.has(id);
   const aufListe = daten.einkauf.some((e) => e.zutatId === id && !e.erledigt);
   const abneigung = daten.profil.abneigungen.includes(id);
   const ersatz = zutat.ersatzgruppe
     ? ZUTATEN.filter((z) => z.id !== id && z.ersatzgruppe === zutat.ersatzgruppe).sort(
-        (a, b) => zutatStufe(a, daten.ausnahmen) - zutatStufe(b, daten.ausnahmen),
+        (a, b) => zutatStufe(a, daten.ausnahmen, daten.modus) - zutatStufe(b, daten.ausnahmen, daten.modus),
       )
     : [];
   const rezepte = daten.alleRezepte.filter((r) => r.zutaten.some((z) => z.id === id));
@@ -52,7 +56,7 @@ export function ZutatDetail({ id }: { id: string }) {
         </div>
         {ausnahme && (
           <p className="mt-1 text-xs text-stone-500">
-            Standard wäre Stufe {zutat.histamin} ({STUFEN_TEXT[zutat.histamin]}).
+            Standard wäre Stufe {standard} ({STUFEN_TEXT[standard]}).
           </p>
         )}
         <p className="mt-2 text-sm text-stone-600">
@@ -62,15 +66,16 @@ export function ZutatDetail({ id }: { id: string }) {
         <p className="mt-1 text-xs text-stone-500">
           Pro 100 g{NAEHRWERTE[id].ungefaehr && ' ungefähr'}: {kurzText(NAEHRWERTE[id])} · {gramm(NAEHRWERTE[id].kh)} Kohlenhydrate · {gramm(NAEHRWERTE[id].fett)} Fett
         </p>
-        {zutat.notiz && <p className="mt-2 rounded-lg bg-stone-100 p-2 text-sm">{zutat.notiz}</p>}
+        {hannah && zutat.werte && <HannahWerte werte={zutat.werte} />}
+        {zutat.notiz && (!hannah || !zutat.warnmarken.length) && <p className="mt-2 rounded-lg bg-stone-100 p-2 text-sm">{zutat.notiz}</p>}
         <div className="mt-2">
-          <SicherheitHinweis sicherheit={zutat.sicherheit} />
+          <SicherheitHinweis sicherheit={hannah ? hannahSicherheit([zutat]) : zutat.sicherheit} />
         </div>
       </Abschnitt>
 
-      {zutat.warnmarken.length > 0 && (
+      {marken.length > 0 && (
         <Abschnitt titel="Warum?">
-          <Warnmarken marken={zutat.warnmarken} lang />
+          <Warnmarken marken={marken} lang />
         </Abschnitt>
       )}
 
@@ -133,7 +138,7 @@ export function ZutatDetail({ id }: { id: string }) {
             {ersatz.map((z) => (
               <li key={z.id}>
                 <a href={href('check', 'zutat', z.id)} className="inline-flex items-center gap-1 rounded-full bg-flaeche px-3 py-1 text-sm ring-1 ring-stone-300">
-                  {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen)} klein />
+                  {z.name} <StufenBadge stufe={zutatStufe(z, daten.ausnahmen, daten.modus)} klein />
                 </a>
               </li>
             ))}
@@ -149,7 +154,7 @@ export function ZutatDetail({ id }: { id: string }) {
                 <Karte href={href('rezept', r.id)}>
                   <div className="flex items-center justify-between gap-2 text-sm">
                     {r.titel}
-                    <StufenBadge stufe={bewerteRezept(r, daten.ausnahmen).stufe} klein />
+                    <StufenBadge stufe={bewerteRezept(r, daten.ausnahmen, daten.modus).stufe} klein />
                   </div>
                 </Karte>
               </li>
@@ -159,8 +164,25 @@ export function ZutatDetail({ id }: { id: string }) {
       )}
 
       <Abschnitt>
-        <QuellenListe ids={zutat.quellen} />
+        <QuellenListe ids={hannah ? hannahQuellen(marken) : zutat.quellen} />
       </Abschnitt>
     </div>
+  );
+}
+
+/** Modus Hannah: was in 100 g steckt und worauf sich die Stufe bezieht. */
+function HannahWerte({ werte: w }: { werte: Zuckerwerte }) {
+  const teile = [
+    ['Fructose', w.fru],
+    ['Haushaltszucker', w.suc],
+    ['Sorbit', w.sorb],
+    ['Mannit', w.mann],
+    ['Lactose', w.lac],
+  ].filter((t): t is [string, number] => typeof t[1] === 'number' && t[1] >= 0.1);
+  return (
+    <p className="mt-1 text-xs text-stone-500">
+      {teile.length > 0 ? `Davon pro 100 g${w.geschaetzt ? ' ungefähr' : ''}: ${teile.map(([n, g]) => `${gramm(g)} ${n}`).join(' · ')}. ` : 'Kaum Fructose, Sorbit oder Lactose. '}
+      Die Stufe gilt für eine übliche Portion ({w.portion} g); in Rezepten rechnet die App mit der echten Menge.
+    </p>
   );
 }

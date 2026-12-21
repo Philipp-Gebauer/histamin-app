@@ -1,6 +1,6 @@
 import { naehrwerteProPortion, type ZutatNaehrwerte } from './naehrwerte';
-import { zutatStufe } from './rating';
-import type { Ausnahmen, Rezept, Zutat } from './types';
+import { bewerteRezeptZutaten } from './rating';
+import type { Ausnahmen, Modus, Rezept, Zutat } from './types';
 
 /** Was die Filter über ein Rezept wissen müssen. Optionale Zutaten zählen nicht. */
 export interface RezeptInfo {
@@ -19,10 +19,11 @@ export function rezeptInfo(
   naehrwerte: Record<string, ZutatNaehrwerte>,
   ausnahmen: Ausnahmen,
   gekocht = false,
+  modus: Modus = 'noah',
 ): RezeptInfo {
   const pflicht = rezept.zutaten.flatMap((z) => (z.optional ? [] : (zutatById.get(z.id) ?? [])));
   const { kcal, eiweiss } = naehrwerteProPortion(rezept, naehrwerte);
-  return { rezept, pflicht, stufe: Math.max(0, ...pflicht.map((z) => zutatStufe(z, ausnahmen))), kcal, eiweiss, gekocht };
+  return { rezept, pflicht, stufe: bewerteRezeptZutaten(rezept, zutatById, ausnahmen, modus).stufe, kcal, eiweiss, gekocht };
 }
 
 const FLEISCH_FISCH = new Set(['Fleisch', 'Fisch & Meeresfrüchte']);
@@ -58,6 +59,10 @@ const SCHARF = new Set(['chili', 'chilioel', 'sriracha', 'harissa', 'gochujang',
 const hatTag = (...tags: string[]) => (i: RezeptInfo) => tags.some((t) => i.rezept.tags.includes(t));
 const ohne = (tag: string, ids: Set<string>) => (i: RezeptInfo) => !hatTag(tag)(i) && !i.pflicht.some((z) => ids.has(z.id));
 
+/** Tag am Rezept oder keine glutenhaltige Zutat dabei. */
+const glutenfrei = (i: RezeptInfo) =>
+  (hatTag('glutenfrei')(i) && !i.rezept.angepasst) || (i.pflicht.length > 0 && i.pflicht.every((z) => z.werte && !z.werte.gluten));
+
 export interface Filteroption {
   id: string;
   text: string;
@@ -76,7 +81,7 @@ const bis = (m: number): Filteroption => ({ id: `min-${m}`, text: `bis ${m} Min.
 export const FILTER_GRUPPEN: Filtergruppe[] = [
   { titel: 'Kochdauer', einzeln: true, optionen: [bis(15), bis(30), bis(45), bis(60)] },
   {
-    titel: 'Histamin',
+    titel: 'Verträglichkeit',
     einzeln: true,
     optionen: [
       { id: 'stufe-0', text: 'nur Stufe 0', passt: (i) => i.stufe === 0 },
@@ -88,7 +93,7 @@ export const FILTER_GRUPPEN: Filtergruppe[] = [
     optionen: [
       { id: 'vegetarisch', text: 'vegetarisch', passt: istVegetarisch },
       { id: 'vegan', text: 'vegan', passt: istVegan },
-      { id: 'glutenfrei', text: 'glutenfrei', passt: hatTag('glutenfrei') },
+      { id: 'glutenfrei', text: 'glutenfrei', passt: glutenfrei },
     ],
   },
   {

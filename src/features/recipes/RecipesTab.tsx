@@ -35,7 +35,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
     const optionen = filterOptionen(filter);
     const passtZumFilter = (r: Rezept) => {
       if (optionen.length === 0) return true;
-      const info = rezeptInfo(r, zutatById, NAEHRWERTE, daten.ausnahmen, daten.verlauf.has(r.id));
+      const info = rezeptInfo(r, zutatById, NAEHRWERTE, daten.ausnahmen, daten.verlauf.has(r.id), daten.modus);
       return optionen.every((o) => o.passt(info));
     };
     const gefiltert = sucheRezepte(daten.alleRezepte, text).filter(
@@ -217,7 +217,7 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
     <ul className="space-y-2">
       {abgleiche.slice(0, anzahl).map((a) => {
         const r = a.rezept;
-        const b = bewerteRezept(r, daten.ausnahmen);
+        const b = bewerteRezept(r, daten.ausnahmen, daten.modus);
         const stat = statistik(daten.feedbackNachZiel.get(`rezept:${r.id}`) ?? []);
         return (
           <li key={r.id}>
@@ -234,6 +234,8 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
                 <span>{MAHLZEIT_TEXT[r.mahlzeit]}</span>
                 <span>{kurzText(naehrwerteProPortion(r, NAEHRWERTE))}</span>
                 {r.nina && <span className="font-medium text-violet-700">Nina</span>}
+                {r.angepasst && <span className="text-teal-700">angepasst</span>}
+                {r.hannah && <span className="font-medium text-teal-700">für Hannah</span>}
                 {daten.profil.fodmapAn && <FodmapAmpel ampel={b.ampel} />}
                 {stat.geschmackSchnitt !== undefined && <Sterne wert={stat.geschmackSchnitt} groesse="text-xs" />}
                 {stat.schlecht > 0 && <span className="text-red-600">{stat.schlecht}× Beschwerden</span>}

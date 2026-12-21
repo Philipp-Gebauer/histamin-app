@@ -72,6 +72,62 @@
     "link": "https://doi.org/10.1053/j.gastro.2013.09.046"
   },
   {
+    "id": "gibson2007",
+    "autoren": "Gibson P.R., Newnham E., Barrett J.S., Shepherd S.J., Muir J.G.",
+    "jahr": 2007,
+    "titel": "Review article: fructose malabsorption and the bigger picture",
+    "zeitschrift": "Alimentary Pharmacology & Therapeutics 25:349–363",
+    "link": "https://doi.org/10.1111/j.1365-2036.2006.03186.x"
+  },
+  {
+    "id": "fedewa2014",
+    "autoren": "Fedewa A., Rao S.S.C.",
+    "jahr": 2014,
+    "titel": "Dietary Fructose Intolerance, Fructan Intolerance and FODMAPs",
+    "zeitschrift": "Current Gastroenterology Reports 16:370",
+    "link": "https://doi.org/10.1007/s11894-013-0370-0"
+  },
+  {
+    "id": "benardout2022",
+    "autoren": "Benardout M., Le Gresley A., ElShaer A., Wren S.P.",
+    "jahr": 2022,
+    "titel": "Fructose malabsorption: causes, diagnosis and treatment",
+    "zeitschrift": "British Journal of Nutrition 127:481–489",
+    "link": "https://doi.org/10.1017/S0007114521001215"
+  },
+  {
+    "id": "misselwitz2019",
+    "autoren": "Misselwitz B., Butter M., Verbeke K., Fox M.R.",
+    "jahr": 2019,
+    "titel": "Update on lactose malabsorption and intolerance: pathogenesis, diagnosis and clinical management",
+    "zeitschrift": "Gut 68:2080–2091",
+    "link": "https://doi.org/10.1136/gutjnl-2019-318404"
+  },
+  {
+    "id": "efsa2010",
+    "autoren": "EFSA Panel on Dietetic Products, Nutrition and Allergies",
+    "jahr": 2010,
+    "titel": "Scientific Opinion on lactose thresholds in lactose intolerance and galactosaemia",
+    "zeitschrift": "EFSA Journal 8:1777",
+    "link": "https://doi.org/10.2903/j.efsa.2010.1777"
+  },
+  {
+    "id": "altoma2019",
+    "autoren": "Al-Toma A., Volta U., Auricchio R., Castillejo G., Sanders D.S., Cellier C., Mulder C.J., Lundin K.E.A.",
+    "jahr": 2019,
+    "titel": "European Society for the Study of Coeliac Disease (ESsCD) guideline for coeliac disease and other gluten-related disorders",
+    "zeitschrift": "United European Gastroenterology Journal 7:583–613",
+    "link": "https://doi.org/10.1177/2050640619844125"
+  },
+  {
+    "id": "skodje2018",
+    "autoren": "Skodje G.I., Sarna V.K., Minelle I.H., Rolfsen K.L., Muir J.G., Gibson P.R., Veierød M.B., Henriksen C., Lundin K.E.A.",
+    "jahr": 2018,
+    "titel": "Fructan, Rather Than Gluten, Induces Symptoms in Patients With Self-Reported Non-Celiac Gluten Sensitivity",
+    "zeitschrift": "Gastroenterology 154:529–539.e2",
+    "link": "https://doi.org/10.1053/j.gastro.2017.10.040"
+  },
+  {
     "id": "bls2025",
     "autoren": "Max Rubner-Institut",
     "jahr": 2025,

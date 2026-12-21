@@ -8,10 +8,13 @@ import { jetztAktualisieren, useUpdate } from './app/update';
 import { BottomNav, type Reiter } from './components/BottomNav';
 import { Fehlerschutz } from './components/Fehlerschutz';
 import { Starthinweise } from './components/Starthinweise';
+import { ModusWahl } from './components/ModusWahl';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
+import { modusWahl } from './domain/modus';
 import { motivFuer } from './domain/motiv';
 import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
+import type { Modus } from './domain/types';
 import { CheckTab } from './features/check/CheckTab';
 import { GerichtDetail } from './features/check/GerichtDetail';
 import { KategorieListe } from './features/check/KategorieListe';
@@ -86,8 +89,8 @@ function reiterFuer(route: string[]): Reiter {
 
 /** Einmal nach jedem Update: was diese Version Neues bringt. */
 function NeuInDieserVersion({ onZu }: { onZu: () => void }) {
-  const { profil } = useNutzerdaten();
-  const punkte = wasIstNeu(zuletztGesehen() ?? { ...alsBekannt(DIESER_STAND), nr: 0 }, DIESER_STAND, !!profil.ninaAn);
+  const { modus } = useNutzerdaten();
+  const punkte = wasIstNeu(zuletztGesehen() ?? { ...alsBekannt(DIESER_STAND), nr: 0 }, DIESER_STAND, modus);
   const leer = punkte.length === 0;
   useEffect(() => {
     if (!leer) return;
@@ -118,10 +121,10 @@ function NeuInDieserVersion({ onZu }: { onZu: () => void }) {
 }
 
 function UpdateHinweis() {
-  const { profil } = useNutzerdaten();
+  const { modus } = useNutzerdaten();
   const update = useUpdate();
   if (!update) return null;
-  const punkte = update.stand ? wasIstNeu(alsBekannt(DIESER_STAND), update.stand, !!profil.ninaAn) : [];
+  const punkte = update.stand ? wasIstNeu(alsBekannt(DIESER_STAND), update.stand, modus) : [];
   return (
     <button type="button" onClick={jetztAktualisieren} className="mx-3 mb-2 rounded-lg bg-teal-800 px-3 py-2 text-left text-sm text-white shadow-lg">
       <span className="font-medium">{punkte.length > 0 ? 'Update verfügbar:' : 'Neue Version verfügbar'}</span>
@@ -139,12 +142,13 @@ function UpdateHinweis() {
 }
 
 function Hinweis() {
+  const [modus, setModus] = useState<Modus>();
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
-      <div className="max-w-md space-y-3 rounded-2xl bg-flaeche p-5 shadow-xl">
+      <div className="max-h-full w-full max-w-md space-y-3 overflow-y-auto rounded-2xl bg-flaeche p-5 shadow-xl">
         <h2 className="text-lg font-semibold">Willkommen!</h2>
         <p className="text-sm leading-relaxed text-stone-700">
-          Diese App hilft dir, histaminarm und bauchfreundlich zu kochen. Sie zeigt, welche Zutaten und Gerichte meist gut
+          Diese App hilft dir, verträglich und bauchfreundlich zu kochen. Sie zeigt, welche Zutaten und Gerichte meist gut
           verträglich sind, und lernt aus deinen Bewertungen.
         </p>
         <p className="text-sm leading-relaxed text-stone-700">
@@ -154,13 +158,16 @@ function Hinweis() {
         <p className="text-sm leading-relaxed text-stone-700">
           Eine kurze Anleitung findest du jederzeit im Reiter <b>Wissen</b>.
         </p>
+        <h3 className="pt-1 font-semibold">Worauf soll die App achten?</h3>
+        <ModusWahl wert={modus} onWahl={setModus} />
         <Knopf
+          disabled={!modus}
           onClick={() => {
             merkeStand(); // Neu installiert: nichts als „neu“ melden
-            void speichereProfil({ hinweisGelesen: true });
+            if (modus) void speichereProfil({ hinweisGelesen: true, ...modusWahl(modus) });
           }}
         >
-          Verstanden
+          {modus ? 'Los geht’s' : 'Bitte oben wählen'}
         </Knopf>
       </div>
     </div>

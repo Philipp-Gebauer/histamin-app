@@ -9,8 +9,9 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 
 ## Grundsatzentscheidungen
 
-- Hauptkriterium **Histamin** (Stufen 0–3). **FODMAP** ist Zusatz, im Profil
-  standardmäßig AUS, per Schalter zuschaltbar.
+- Drei Modi (`src/domain/modus.ts`, Wahl beim ersten Start und im Profil): **Noah** = Histamin, dazu FODMAP (einzeln abschaltbar);
+  **Hannah** = Fructose/Sorbit, Lactose, glutenarm (`src/domain/hannah.ts`); **Nina** = ohne Einschränkungen.
+- Bei Noah ist das Hauptkriterium **Histamin** (Stufen 0–3), **FODMAP** ist Zusatz.
 - Daten: eigene, kuratierte Liste aus Fachliteratur. KEINE Daten aus der
   Monash-App oder der SIGHI-Liste kopieren (urheberrechtlich geschützt).
   Nur die Methodik (Stufen 0–3, Warnmarken) ist übernommen.
@@ -35,7 +36,7 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 
 ```
 src/
-  data/            foods.json, dishes.json, recipes.json, nina-rezepte.json, naehrwerte.json, neuigkeiten.json, sources.json
+  data/            foods.json, dishes.json, recipes.json, nina-rezepte.json, hannah-rezepte.json, naehrwerte.json, zuckerwerte.json, neuigkeiten.json, sources.json
   domain/          types.ts, rating.ts (Bewertungsregeln), pantry.ts (Vorratslogik),
                    learning.ts (Lernen aus Bewertungen), search.ts (Fuse-Suche)
   db/              dexie.ts (Profil, Vorrat, Favoriten, Ausnahmen)
@@ -143,6 +144,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
   gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
 - Nina-Rezepte (`src/data/nina-rezepte.json`, nur im Nina-Modus sichtbar) sind von den Histamin-, Mild- und Erbsen-Regeln ausgenommen.
 - Histaminarme Rezepte aus Ninas Sammlung liegen in `recipes.json`: unverändert Verträgliches mit `histaminarm: true`, Umbauten als eigenes Rezept mit `varianteVon: <id des Originals>` (Links auf der Rezeptseite). In privaten Rezeptdateien macht `histaminarm: true` ein Rezept ohne Nina-Modus sichtbar.
+- Modus Hannah: Stufen aus der Menge pro Portion (Summe über alle Zutaten, Grenzen in `teilstufen`). `passeAn` tauscht Zutaten beim Anzeigen (gleiche Rezept-ID, nie speichern). Nur wo das nicht reicht: eigenes Rezept in `src/data/hannah-rezepte.json` mit `varianteVon`, muss Stufe ≤ 1 haben. Nicht für HFI und Zöliakie geeignet, Hinweise dazu stehen lassen.
 - Rezepte aus gekauften Büchern nie ins Repo: Sie liegen in `*.local.json` (Format `Rezeptpaket`, `src/domain/rezeptpaket.ts`) und werden per „Daten importieren“ übernommen.
 - Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
 
@@ -172,7 +174,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Hinweise beim Öffnen laufen alle über `src/components/Starthinweise.tsx`: höchstens einer je Öffnen.
 - Vorschläge im Wochenplan (`src/domain/planvorschlag.ts`) sind normale Planeinträge mit `vorschlag: true`; von Hand Geplantes nie ändern.
 - Design „Fruit“: Bild und Farben eines Rezepts kommen aus seiner wichtigsten Zutat (`src/domain/motiv.ts`, Werte in `src/motive.css`); neue prägende Zutaten dort einem Motiv zuordnen.
-- Jede neue Zutat braucht einen englischen Namen in `src/data/englisch.json` (Restaurantkarte) und Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
+- Jede neue Zutat braucht Werte in `src/data/zuckerwerte.json` (Modus Hannah: Fructose, Glucose, Saccharose, Sorbit, Mannit, Lactose je 100 g, `gluten` = Anteil glutenhaltiges Getreide, übliche `portion`; Schätzungen mit `geschaetzt`), einen englischen Namen in `src/data/englisch.json` (Restaurantkarte) und Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
 
 ## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)
 

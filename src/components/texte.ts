@@ -12,6 +12,11 @@ export const WARNMARKEN_TEXT: Record<Warnmarke, string> = {
   L: 'Liberator: kann körpereigenes Histamin freisetzen',
   A: 'enthält andere biogene Amine',
   B: 'hemmt den Histaminabbau (DAO)',
+  F: 'enthält Fructose (Fruchtzucker), auch als Teil von Haushaltszucker',
+  S: 'enthält Sorbit oder Mannit, die die Aufnahme von Fructose zusätzlich stören können',
+  M: 'enthält Lactose (Milchzucker)',
+  G: 'enthält Gluten oder Spuren davon – auf „glutenfrei“ achten',
+  K: 'enthält Fruktane oder Galactane: kann zusätzlich blähen',
 };
 
 export const VERTRAEGLICHKEIT_TEXT: Record<Vertraeglichkeit, string> = {

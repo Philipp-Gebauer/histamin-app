@@ -4,13 +4,13 @@ import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { Abschnitt, Chip, Karte, Kopf, Leer, StufenBadge, Warnmarken } from '../../components/ui';
 import { GERICHTE, gerichteSuche, KATEGORIEN, suche, ZUTATEN } from '../../data';
-import { zutatStufe } from '../../domain/rating';
+import { markenVon, zutatStufe } from '../../domain/rating';
 import { ProduktCheck } from './ProduktCheck';
 
 type Modus = 'suche' | 'produkt' | 'restaurant';
 
 export function CheckTab() {
-  const { ausnahmen } = useNutzerdaten();
+  const { ausnahmen, modus: sicht } = useNutzerdaten();
   const [modus, setModus] = useState<Modus>('suche');
   const [text, setText] = useState('');
   const treffer = suche.suche(text, 25);
@@ -55,10 +55,10 @@ export function CheckTab() {
                         <Karte href={href('check', 'zutat', t.zutat.id)}>
                           <div className="flex items-center justify-between gap-2">
                             <span>
-                              {t.zutat.name} <Warnmarken marken={t.zutat.warnmarken} />
+                              {t.zutat.name} <Warnmarken marken={markenVon(t.zutat, sicht)} />
                               <span className="block text-xs text-stone-500">{t.zutat.kategorie}</span>
                             </span>
-                            <StufenBadge stufe={zutatStufe(t.zutat, ausnahmen)} persoenlich={t.zutat.id in ausnahmen} />
+                            <StufenBadge stufe={zutatStufe(t.zutat, ausnahmen, sicht)} persoenlich={t.zutat.id in ausnahmen} />
                           </div>
                         </Karte>
                       </li>
@@ -72,7 +72,7 @@ export function CheckTab() {
                                 {t.gericht.art === 'restaurant' ? 'Restaurant' : 'Fertigprodukt'}
                               </span>
                             </span>
-                            <StufenBadge stufe={bewerteGericht(t.gericht, ausnahmen).stufe} />
+                            <StufenBadge stufe={bewerteGericht(t.gericht, ausnahmen, sicht).stufe} />
                           </div>
                         </Karte>
                       </li>
@@ -108,7 +108,7 @@ export function CheckTab() {
 }
 
 function GerichteListe() {
-  const { ausnahmen } = useNutzerdaten();
+  const { ausnahmen, modus: sicht } = useNutzerdaten();
   const [text, setText] = useState('');
   const sucht = text.trim().length >= 2;
   const treffer = sucht ? gerichteSuche(text) : [];
@@ -151,7 +151,7 @@ function GerichteListe() {
                           {g.art === 'restaurant' ? 'Restaurant' : 'Fertigprodukt'}
                         </span>
                       </span>
-                      <StufenBadge stufe={bewerteGericht(g, ausnahmen).stufe} klein />
+                      <StufenBadge stufe={bewerteGericht(g, ausnahmen, sicht).stufe} klein />
                     </div>
                   </Karte>
                 </li>
@@ -169,7 +169,7 @@ function GerichteListe() {
                     <Karte href={href('check', 'gericht', g.id)}>
                       <div className="flex items-center justify-between gap-2">
                         <span>{g.name}</span>
-                        <StufenBadge stufe={bewerteGericht(g, ausnahmen).stufe} klein />
+                        <StufenBadge stufe={bewerteGericht(g, ausnahmen, sicht).stufe} klein />
                       </div>
                     </Karte>
                   </li>

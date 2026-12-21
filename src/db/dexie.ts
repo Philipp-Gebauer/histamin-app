@@ -6,13 +6,15 @@ import { neuDazu, ordnePackungen, packungSchluessel, setzeGesamt, verbrauche, ty
 import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
 import { istRezept, type PrivatesRezept } from '../domain/rezeptpaket';
 import type { Nachfrage } from '../domain/nachfrage';
-import type { Ausnahme, EigenesRezept, Feedback, Vertraeglichkeit } from '../domain/types';
+import type { Ausnahme, EigenesRezept, Feedback, Modus, Vertraeglichkeit } from '../domain/types';
 
 export interface Profil {
   id: 'ich';
   name?: string;
   fodmapAn: boolean;
-  /** Nina-Modus: zeigt zusätzlich Rezepte ohne Histamin-Fokus. */
+  /** Für wen die App rechnet; fehlt bei älteren Ständen, dann entscheidet ninaAn (modus.ts). */
+  modus?: Modus;
+  /** Nina-Modus älterer App-Stände, wird mit modus mitgeführt. */
   ninaAn?: boolean;
   /** Vom Nutzer gewählte Basics, die zusätzlich zu Salz/Öl/Wasser/Zucker als vorhanden gelten. */
   grundvorrat: string[];

@@ -4,7 +4,7 @@ import { teileText } from '../../app/teilen';
 import { VERTRAEGLICHKEIT_TEXT, datumKurz } from '../../components/texte';
 import { Abschnitt, Chip, Knopf, Kopf, Leer } from '../../components/ui';
 import { gerichtById, zutatById } from '../../data';
-import { arztbericht, berichtAlsText } from '../../domain/arztbericht';
+import { arztbericht, BERICHT_TEXT, berichtAlsText } from '../../domain/arztbericht';
 
 const ZEITRAEUME = [
   { text: '4 Wochen', tage: 28 },
@@ -23,7 +23,9 @@ export function Arzttermin() {
     zutatenVon: daten.zutatenVon,
     titelVon: (f) => (f.ziel === 'rezept' ? daten.rezeptById.get(f.zielId)?.titel : gerichtById.get(f.zielId)?.name) ?? 'Gericht',
     tage,
+    modus: daten.modus,
   });
+  const texte = BERICHT_TEXT[daten.modus];
   const leer = b.anzahl === 0 && b.vertraegtNicht.length === 0;
 
   return (
@@ -44,7 +46,7 @@ export function Arzttermin() {
           {!leer && (
             <div className="flex flex-wrap gap-2">
               <Knopf onClick={() => window.print()}>Drucken oder als PDF</Knopf>
-              <Knopf art="sekundaer" onClick={() => teileText(berichtAlsText(b))}>
+              <Knopf art="sekundaer" onClick={() => teileText(berichtAlsText(b, daten.modus))}>
                 Als Text teilen
               </Knopf>
             </div>
@@ -60,7 +62,7 @@ export function Arzttermin() {
         ) : (
           <article className="space-y-4 rounded-xl border border-stone-200 bg-flaeche p-4 text-sm leading-relaxed">
             <header>
-              <h2 className="text-base font-semibold">Essens-Tagebuch zur Histaminverträglichkeit</h2>
+              <h2 className="text-base font-semibold">{texte.titel}</h2>
               <p className="text-stone-600">
                 {datumKurz(b.von)} bis {datumKurz(b.bis)}
               </p>
@@ -87,7 +89,7 @@ export function Arzttermin() {
               </Teil>
             )}
             {(b.gutVertragen.length > 0 || b.vertraegt.length > 0) && (
-              <Teil titel="Trotz Histamin gut vertragen">
+              <Teil titel={texte.trotzdem}>
                 <p>{[...new Set([...b.vertraegt, ...b.gutVertragen.map((g) => `${g.name} (${g.gut}×)`)])].join(', ')}</p>
               </Teil>
             )}
@@ -105,8 +107,7 @@ export function Arzttermin() {
               </Teil>
             )}
             <p className="text-xs text-stone-500">
-              Eigene Aufzeichnung aus der Histamin-App. „Darin“ nennt Zutaten, die Histamin enthalten oder den Abbau stören können. Die
-              Zählung ist ein Hinweis, keine Diagnose.
+              Eigene Aufzeichnung aus der Histamin-App. {texte.darin} Die Zählung ist ein Hinweis, keine Diagnose.
             </p>
           </article>
         )}

@@ -57,8 +57,8 @@ const HERZHAFT: Motiv[] = [
   { id: 'ei', zutaten: ['ei'], titel: /\bei(er)?\b|\beier|rührei|spiegelei|omelett/ },
   { id: 'tofu', zutaten: ['tofu', 'seidentofu', 'tempeh'], titel: /tofu|tempeh/ },
   { id: 'huelse', zutaten: ['kichererbsen', 'linsen', 'linsen-rot', 'kidneybohnen', 'weisse-bohnen', 'schwarze-bohnen', 'baked-beans'], titel: /kichererbse|linsen|bohnen|hummus|falafel/ },
-  { id: 'kaese', zutaten: ['mozzarella', 'ricotta', 'butterkaese', 'emmentaler', 'feta', 'parmesan', 'camembert', 'raclettekaese', 'burrata', 'veganer-kaese'], titel: /käse|mozzarella|ricotta|feta|raclette/ },
-  { id: 'joghurt', zutaten: ['joghurt', 'joghurt-laktosefrei', 'joghurt-griechisch', 'skyr', 'quark', 'sojajoghurt'], titel: /joghurt|skyr|quark/ },
+  { id: 'kaese', zutaten: ['mozzarella', 'ricotta', 'ricotta-laktosefrei', 'butterkaese', 'emmentaler', 'feta', 'parmesan', 'camembert', 'raclettekaese', 'burrata', 'veganer-kaese'], titel: /käse|mozzarella|ricotta|feta|raclette/ },
+  { id: 'joghurt', zutaten: ['joghurt', 'joghurt-laktosefrei', 'joghurt-griechisch', 'skyr', 'quark', 'skyr-laktosefrei', 'quark-laktosefrei', 'sojajoghurt'], titel: /joghurt|skyr|quark/ },
   { id: 'nuss', zutaten: ['mandel', 'cashew', 'pistazie', 'walnuss', 'haselnuss', 'pekannuss', 'maronen', 'erdnussmus'], titel: /mandel|cashew|pistazie|nuss|nüsse|maronen/ },
   { id: 'kokos', zutaten: ['kokosmilch', 'kokosraspeln', 'kokosmehl'], titel: /kokos/ },
   { id: 'schoko', zutaten: ['schokolade', 'kakao'], titel: /schoko|kakao|brownie/ },
@@ -75,9 +75,9 @@ const GERICHT: Motiv[] = [
   { id: 'getraenk', zutaten: [], titel: /shake|smoothie|punsch|glühwein|glühmost|spritz|bellini|margarita|likör|limonade|\btee\b/ },
   { id: 'nudel', zutaten: ['nudeln', 'nudeln-glutenfrei', 'nudeln-vollkorn', 'nudeln-huelsenfrucht', 'reisnudeln', 'eiernudeln', 'glasnudeln', 'ramen-nudeln', 'udon-nudeln'], titel: /nudel|pasta|spaghetti|tortellini|lasagne|ramen/ },
   { id: 'reis', zutaten: ['reis', 'naturreis', 'milchreis', 'quinoa', 'hirse', 'couscous', 'bulgur'], titel: /reis|risotto|quinoa|hirse|couscous/ },
-  { id: 'brot', zutaten: ['weissbrot', 'roggenbrot', 'dinkel-sauerteigbrot', 'laugengebaeck', 'knaeckebrot'], titel: /brot|brötchen|toast|bruschetta|panini|sandwich/ },
-  { id: 'getreide', zutaten: ['haferflocken', 'hirseflocken', 'weizenmehl', 'dinkelmehl', 'griess', 'tortilla-weizen', 'blaetterteig'], titel: /hafer|porridge|granola|müsli|oats/ },
-  { id: 'milch', zutaten: ['milch', 'milch-laktosefrei', 'sahne', 'haferdrink', 'mandeldrink', 'sojadrink'], titel: /milch|sahne|pudding|panna cotta/ },
+  { id: 'brot', zutaten: ['weissbrot', 'brot-glutenfrei', 'roggenbrot', 'dinkel-sauerteigbrot', 'laugengebaeck', 'knaeckebrot'], titel: /brot|brötchen|toast|bruschetta|panini|sandwich/ },
+  { id: 'getreide', zutaten: ['haferflocken', 'hirseflocken', 'weizenmehl', 'dinkelmehl', 'griess', 'tortilla-weizen', 'blaetterteig', 'mehl-glutenfrei', 'blaetterteig-glutenfrei', 'pizzateig-glutenfrei'], titel: /hafer|porridge|granola|müsli|oats/ },
+  { id: 'milch', zutaten: ['milch', 'milch-laktosefrei', 'sahne', 'sahne-laktosefrei', 'haferdrink', 'mandeldrink', 'sojadrink'], titel: /milch|sahne|pudding|panna cotta/ },
   { id: 'zwiebel', zutaten: ['zwiebel', 'knoblauch', 'lauch'], titel: /zwiebel|knoblauch|lauch/ },
 ];
 

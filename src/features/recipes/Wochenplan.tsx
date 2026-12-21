@@ -89,7 +89,7 @@ const HEUTE_BIS_UHR = 20;
 function useVorschlag(tage: string[], plan: PlanEintrag[]) {
   const daten = useNutzerdaten();
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(new Set());
-  const [mitNina, setMitNina] = useGemerkt('plan-nina', false);
+  const [mitNina, setMitNina] = useGemerkt('plan-nina', true);
   const personen = daten.profil.planPersonen ?? 2;
   const frei = freieTage(tage, plan, daten.rezeptById).filter((t) => t !== tage[0] || new Date().getHours() < HEUTE_BIS_UHR);
 

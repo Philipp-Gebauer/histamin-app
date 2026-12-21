@@ -7434,5 +7434,259 @@
       "biesiekierski2011",
       "gibson2010"
     ]
+  },
+  {
+    "id": "mehl-glutenfrei",
+    "name": "Glutenfreie Mehlmischung",
+    "synonyme": [
+      "Glutenfreies Mehl"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Mischung aus Reis-, Mais- oder Kartoffelmehl; ersetzt Weizenmehl 1 zu 1, der Teig braucht oft etwas mehr Flüssigkeit",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "brot-glutenfrei",
+    "name": "Glutenfreies Brot",
+    "synonyme": [
+      "Glutenfreies Toastbrot"
+    ],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "notiz": "Zutatenliste ansehen: manche Sorten enthalten Milchpulver, Fructosesirup oder Apfelfaser",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "paniermehl-glutenfrei",
+    "name": "Glutenfreies Paniermehl",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "blaetterteig-glutenfrei",
+    "name": "Glutenfreier Blätterteig",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "notiz": "reißt leichter als normaler: vor dem Ausrollen 10 Minuten warm werden lassen",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "pizzateig-glutenfrei",
+    "name": "Glutenfreier Pizzateig",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "gnocchi-glutenfrei",
+    "name": "Glutenfreie Gnocchi",
+    "synonyme": [],
+    "kategorie": "Getreide & Beilagen",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "sanchezperez2021",
+      "biesiekierski2011",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "loeffelbiskuit-glutenfrei",
+    "name": "Glutenfreie Löffelbiskuits",
+    "synonyme": [],
+    "kategorie": "Süßes",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "reese2017",
+      "maintz2007",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "quark-laktosefrei",
+    "name": "Laktosefreier Quark",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "skyr-laktosefrei",
+    "name": "Laktosefreier Skyr",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "frischkaese-laktosefrei",
+    "name": "Laktosefreier Frischkäse",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "huettenkaese-laktosefrei",
+    "name": "Laktosefreier Hüttenkäse",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "saure-sahne-laktosefrei",
+    "name": "Laktosefreie saure Sahne / Schmand",
+    "synonyme": [
+      "Laktosefreie saure Sahne",
+      "Laktosefreier Schmand"
+    ],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 1,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "uneinheitlich",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "mascarpone-laktosefrei",
+    "name": "Laktosefreier Mascarpone",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
+  },
+  {
+    "id": "ricotta-laktosefrei",
+    "name": "Laktosefreier Ricotta",
+    "synonyme": [],
+    "kategorie": "Milchprodukte & Käse",
+    "histamin": 0,
+    "warnmarken": [],
+    "fodmap": {
+      "ampel": "gruen"
+    },
+    "sicherheit": "gut_belegt",
+    "quellen": [
+      "maintz2007",
+      "comasbaste2020",
+      "gibson2010"
+    ]
   }
 ]

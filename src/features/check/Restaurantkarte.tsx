@@ -5,11 +5,11 @@ import { Abschnitt, Chip, Knopf, Kopf } from '../../components/ui';
 import { zutatById } from '../../data';
 import englisch from '../../data/englisch.json';
 import { speichereProfil } from '../../db/dexie';
-import { karteAlsText, restaurantkarte, TEXTE, type Sprache } from '../../domain/restaurantkarte';
+import { karteAlsText, kartenTexte, restaurantkarte, type Sprache } from '../../domain/restaurantkarte';
 
 /** Groß zum Vorzeigen, funktioniert ohne Internet. */
 export function Restaurantkarte() {
-  const { ausnahmen, profil } = useNutzerdaten();
+  const { ausnahmen, profil, modus } = useNutzerdaten();
   const [sprache, setSprache] = useState<Sprache>('de');
   const [anpassen, setAnpassen] = useState(false);
   const ohne = profil.karteOhne ?? [];
@@ -21,8 +21,9 @@ export function Restaurantkarte() {
     abneigungen: new Set(profil.abneigungen),
     fodmapAn: profil.fodmapAn,
     ohne,
+    modus,
   });
-  const t = TEXTE[sprache];
+  const t = kartenTexte(sprache, modus);
   const umschalten = (id: string) => void speichereProfil({ karteOhne: ohne.includes(id) ? ohne.filter((x) => x !== id) : [...ohne, id] });
 
   return (
@@ -79,7 +80,7 @@ export function Restaurantkarte() {
               {t.ausnahmen}: {k.ausnahmen.join(', ')}
             </p>
           )}
-          <p>{t.frisch}</p>
+          {t.frisch && <p>{t.frisch}</p>}
           {k.geht.length > 0 && (
             <p>
               <span className="text-emerald-700" aria-hidden>
@@ -91,7 +92,7 @@ export function Restaurantkarte() {
           <p>{t.danke}</p>
         </article>
         <div className="nicht-drucken mt-3 flex flex-wrap gap-2">
-          <Knopf art="sekundaer" onClick={() => teileText(karteAlsText(k, sprache))}>
+          <Knopf art="sekundaer" onClick={() => teileText(karteAlsText(k, sprache, modus))}>
             Als Text teilen
           </Knopf>
           <Knopf art="leise" onClick={() => window.print()}>
@@ -99,6 +100,7 @@ export function Restaurantkarte() {
           </Knopf>
         </div>
         <p className="nicht-drucken mt-2 text-xs text-stone-500">
+          {modus === 'nina' && k.ausserdem.length === 0 && 'Im Modus Nina ist die Karte leer, bis du etwas markierst. '}
           Was du unter Check als „Vertrage ich“ oder „Vertrage ich nicht“ markierst, steht automatisch auf der Karte.
         </p>
       </Abschnitt>

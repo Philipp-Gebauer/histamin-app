@@ -71,7 +71,7 @@ export function VorratZeile({ id }: { id: string }) {
       <div className="flex min-h-11 items-center gap-2">
         <a href={href('check', 'zutat', id)} className="flex min-w-0 flex-1 items-center gap-1.5">
           <span className="zeile-titel truncate">{zutatName(id)}</span>
-          <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
+          <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen, daten.modus)} klein />
         </a>
         <span className="inline-flex items-center gap-0.5">
           {gesamt !== undefined && (

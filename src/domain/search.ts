@@ -302,6 +302,8 @@ export function erkenneZutat(
   };
   const genau = suche.genau(begriff);
   if (genau?.art === 'zutat') return genau.zutat;
+  // „Aroma“ sagt nichts über die Zutat und ähnelt sonst „Romanasalat“
+  if (/\baroma\b|\baromen\b/i.test(begriff)) return undefined;
   const ganz = passend(begriff);
   if (ganz) return ganz;
   const vorne = suche.praefix(begriff);

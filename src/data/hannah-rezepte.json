@@ -1,0 +1,1501 @@
+[
+  {
+    "id": "hannah-porridge-himbeere",
+    "titel": "Porridge mit Himbeeren und Zimt",
+    "portionen": 1,
+    "minuten": 12,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "haferflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "himbeere",
+        "mengeG": 60
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Haferflocken, Milch und Salz aufkochen und 5 Minuten quellen lassen.",
+      "Himbeeren unterheben (gefrorene kurz mit erwärmen).",
+      "Mit Zimt bestreuen, nach Wunsch mit Reissirup süßen."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "vegetarisch"
+    ],
+    "varianteVon": "porridge-apfel-zimt"
+  },
+  {
+    "id": "hannah-hirsebrei-erdbeere",
+    "titel": "Hirsebrei mit Erdbeeren",
+    "portionen": 1,
+    "minuten": 10,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "hirseflocken",
+        "mengeG": 50
+      },
+      {
+        "id": "reisdrink",
+        "mengeG": 250
+      },
+      {
+        "id": "erdbeere",
+        "mengeG": 80
+      },
+      {
+        "id": "vanille",
+        "mengeG": 1,
+        "optional": true
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 10,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Reisdrink erhitzen, Hirseflocken einrühren und 3 Minuten quellen lassen.",
+      "Erdbeeren klein schneiden und unterheben.",
+      "Nach Wunsch mit Vanille und Reissirup verfeinern."
+    ],
+    "tags": [
+      "mild",
+      "schnell",
+      "glutenfrei",
+      "vegan"
+    ],
+    "varianteVon": "hirsebrei-birne"
+  },
+  {
+    "id": "hannah-kartoffelpuffer-kraeuterquark",
+    "titel": "Kartoffelpuffer mit Kräuterquark",
+    "portionen": 3,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 750
+      },
+      {
+        "id": "ei",
+        "mengeG": 60
+      },
+      {
+        "id": "mehl-glutenfrei",
+        "mengeG": 30
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 60
+      },
+      {
+        "id": "quark-laktosefrei",
+        "mengeG": 300
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Kartoffeln schälen, fein reiben und gut ausdrücken.",
+      "Mit Ei, Mehlmischung und drei Vierteln vom Salz vermengen.",
+      "Quark mit gehackten Kräutern und dem restlichen Salz glatt rühren.",
+      "Kartoffelmasse portionsweise in heißem Öl flach drücken und von beiden Seiten knusprig braten.",
+      "Mit dem Kräuterquark servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "varianteVon": "kartoffelpuffer-apfelmus"
+  },
+  {
+    "id": "hannah-rhabarber-crumble",
+    "titel": "Rhabarber-Crumble",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "rhabarber",
+        "mengeG": 500
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 80
+      },
+      {
+        "id": "mehl-glutenfrei",
+        "mengeG": 60
+      },
+      {
+        "id": "butter",
+        "mengeG": 60
+      },
+      {
+        "id": "traubenzucker",
+        "mengeG": 110
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Ofen auf 180 °C vorheizen. Rhabarber schälen, in Stücke schneiden, mit Zimt und der Hälfte vom Traubenzucker mischen und in eine Form geben.",
+      "Haferflocken, Mehlmischung, restlichen Traubenzucker und kalte Butter zu Streuseln verkneten und darüberstreuen.",
+      "25 Minuten goldbraun backen. Traubenzucker bräunt schnell: nach 20 Minuten nachsehen."
+    ],
+    "tags": [
+      "mild",
+      "suess",
+      "vegetarisch",
+      "backen"
+    ],
+    "varianteVon": "apfel-crumble"
+  },
+  {
+    "id": "hannah-amaranth-heidelbeere",
+    "titel": "Amaranth-Porridge mit Heidelbeeren",
+    "portionen": 2,
+    "minuten": 35,
+    "mahlzeit": "fruehstueck",
+    "zutaten": [
+      {
+        "id": "amaranth",
+        "mengeG": 100
+      },
+      {
+        "id": "wasser",
+        "mengeG": 200
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 150
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "heidelbeere",
+        "mengeG": 80
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 15,
+        "optional": true
+      },
+      {
+        "id": "zimt",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Amaranth in einem Sieb gründlich abspülen, bis das Wasser klar bleibt.",
+      "Mit Wasser und Salz aufkochen und zugedeckt 20–25 Minuten leise köcheln lassen.",
+      "Milch dazugeben und weitere 5 Minuten cremig rühren.",
+      "Heidelbeeren unterheben und nach Wunsch mit Reissirup und Zimt abschmecken."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "varianteVon": "amaranth-porridge-birne"
+  },
+  {
+    "id": "hannah-butternut-kartoffelsuppe",
+    "titel": "Butternut-Kartoffel-Suppe mit Kürbiskernen",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "butternut",
+        "mengeG": 600
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 350
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 30
+      },
+      {
+        "id": "wasser",
+        "mengeG": 800
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 1
+      },
+      {
+        "id": "kuemmel",
+        "mengeG": 1
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 10
+      },
+      {
+        "id": "frischkaese-laktosefrei",
+        "mengeG": 80
+      },
+      {
+        "id": "kuerbiskerne",
+        "mengeG": 20
+      },
+      {
+        "id": "salz",
+        "mengeG": 7
+      }
+    ],
+    "schritte": [
+      "Kürbis und Kartoffeln schälen und würfeln.",
+      "Im Öl 8 Minuten anrösten, Kurkuma und Kümmel kurz mitrösten.",
+      "Wasser und Salz zugeben, 20 Minuten weich kochen und fein pürieren.",
+      "Frischkäse einrühren und mit Zitronensaft abschmecken.",
+      "Mit Zwiebelgrün und Kürbiskernen bestreuen."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "varianteVon": "butternut-suppe-ziegenfrischkaese"
+  },
+  {
+    "id": "hannah-kokossuppe-huhn",
+    "titel": "Milde Kokossuppe mit Huhn und Pastinake",
+    "portionen": 4,
+    "minuten": 40,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 300
+      },
+      {
+        "id": "pastinake",
+        "mengeG": 250
+      },
+      {
+        "id": "karotte",
+        "mengeG": 150
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 250
+      },
+      {
+        "id": "wasser",
+        "mengeG": 700
+      },
+      {
+        "id": "zitronengras",
+        "mengeG": 10
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 2
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 5
+      },
+      {
+        "id": "reis",
+        "mengeG": 100
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 10
+      },
+      {
+        "id": "limette",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 8
+      }
+    ],
+    "schritte": [
+      "Hähnchen klein würfeln und im Öl 4 Minuten anbraten, herausnehmen.",
+      "Pastinake und Karotte würfeln und mit Kurkuma und Ingwer kurz andünsten.",
+      "Wasser, angedrücktes Zitronengras, Reis und Salz zugeben und 15 Minuten köcheln.",
+      "Kokosmilch und Hähnchen zugeben und 6 Minuten sanft köcheln, bis das Fleisch gar ist.",
+      "Zitronengras entfernen und mit Limettensaft abschmecken."
+    ],
+    "tags": [
+      "mild",
+      "glutenfrei"
+    ],
+    "varianteVon": "huehner-mango-suppe-mild"
+  },
+  {
+    "id": "hannah-kokoscurry-zucchini",
+    "titel": "Kokos-Gemüsecurry mit Zucchini und wenig Kichererbsen",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zucchini",
+        "mengeG": 350
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 150
+      },
+      {
+        "id": "karotte",
+        "mengeG": 100
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 100
+      },
+      {
+        "id": "kichererbsen",
+        "mengeG": 150
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 300
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 30
+      },
+      {
+        "id": "ingwer",
+        "mengeG": 8
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 3
+      },
+      {
+        "id": "koriander",
+        "mengeG": 5
+      },
+      {
+        "id": "limette",
+        "mengeG": 5
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "reis",
+        "mengeG": 220
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      }
+    ],
+    "schritte": [
+      "Reis nach Packungsangabe kochen.",
+      "Karotten im Öl 5 Minuten andünsten, Ingwer und Kurkuma zugeben.",
+      "Kokosmilch, Brokkoli, Paprika und Salz zugeben und 8 Minuten köcheln.",
+      "Zucchini und gründlich abgespülte Kichererbsen zugeben und weitere 5 Minuten garen.",
+      "Mit Limettensaft, Zwiebelgrün und Koriander abschmecken und mit Reis servieren."
+    ],
+    "tags": [
+      "mild",
+      "vegan",
+      "glutenfrei"
+    ],
+    "varianteVon": "gemuesecurry-kokos-mild",
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "hannah-gefuellte-zucchini-linsen",
+    "titel": "Gefüllte Zucchini mit Linsen und Mandeln",
+    "portionen": 2,
+    "minuten": 55,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zucchini",
+        "mengeG": 700
+      },
+      {
+        "id": "linsen",
+        "mengeG": 100
+      },
+      {
+        "id": "karotte",
+        "mengeG": 80
+      },
+      {
+        "id": "mandel",
+        "mengeG": 30
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 20
+      },
+      {
+        "id": "thymian",
+        "mengeG": 2
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 5
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 5
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Ofen auf 190 °C vorheizen. Linsen in ungesalzenem Wasser 25 Minuten kochen und abgießen.",
+      "Zucchini längs halbieren, mit einem Löffel aushöhlen, mit etwas Öl bestreichen und 15 Minuten vorbacken.",
+      "Karotte und Zucchinifleisch klein schneiden und im restlichen Öl 6 Minuten dünsten.",
+      "Linsen, Zwiebelgrün, Thymian, gehackte Mandeln, Zitronensaft und Salz untermischen.",
+      "In die Zucchini füllen, 15 Minuten fertig backen und mit Petersilie bestreuen."
+    ],
+    "tags": [
+      "mild",
+      "vegan",
+      "glutenfrei"
+    ],
+    "varianteVon": "gefuellter-kuerbis-linsen-mandeln",
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "hannah-ofenkartoffel-paprikabohnen",
+    "titel": "Ofenkartoffeln mit Paprikabohnen und Kräuterquark",
+    "portionen": 2,
+    "minuten": 60,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 700
+      },
+      {
+        "id": "kidneybohnen",
+        "mengeG": 160
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 180
+      },
+      {
+        "id": "quark-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 8
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 12
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 2
+      },
+      {
+        "id": "wasser",
+        "mengeG": 80
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C vorheizen. Kartoffeln einstechen und etwa 50 Minuten weich backen.",
+      "Paprika klein würfeln und im Öl 8 Minuten weich dünsten.",
+      "Die Hälfte davon mit Wasser und Paprikapulver pürieren und zurück in die Pfanne geben.",
+      "Gründlich abgespülte Bohnen zugeben, 5 Minuten erhitzen und salzen.",
+      "Quark mit Schnittlauch und etwas Salz verrühren. Kartoffeln aufschneiden, mit den Bohnen füllen und den Quark daraufgeben."
+    ],
+    "tags": [
+      "mild",
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "varianteVon": "gefuellte-suesskartoffel-paprikabohnen",
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "hannah-ofengemuese-kartoffel",
+    "titel": "Ofengemüse mit Kartoffeln und Zucchini",
+    "portionen": 4,
+    "minuten": 55,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 600
+      },
+      {
+        "id": "pastinake",
+        "mengeG": 300
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 400
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 200
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 35
+      },
+      {
+        "id": "rosmarin",
+        "mengeG": 2
+      },
+      {
+        "id": "thymian",
+        "mengeG": 2
+      },
+      {
+        "id": "salz",
+        "mengeG": 7
+      }
+    ],
+    "schritte": [
+      "Ofen auf 200 °C Umluft vorheizen.",
+      "Kartoffeln, Pastinaken und Karotten in gleich große Stücke schneiden.",
+      "Mit zwei Dritteln vom Öl, Kräutern und Salz mischen und 20 Minuten rösten.",
+      "Zucchini und Brokkoli im restlichen Öl wenden, dazugeben und weitere 20 Minuten rösten."
+    ],
+    "tags": [
+      "mild",
+      "vegan",
+      "glutenfrei"
+    ],
+    "varianteVon": "ofengemuese-mild",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-himbeer-tiramisu",
+    "titel": "Himbeer-Tiramisu ohne Kaffee und Alkohol",
+    "portionen": 4,
+    "minuten": 85,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "himbeere",
+        "mengeG": 240
+      },
+      {
+        "id": "traubenzucker",
+        "mengeG": 50
+      },
+      {
+        "id": "mascarpone-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "quark-laktosefrei",
+        "mengeG": 250
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 100
+      },
+      {
+        "id": "loeffelbiskuit-glutenfrei",
+        "mengeG": 80
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Himbeeren mit einem Drittel vom Traubenzucker und Zitronensaft verrühren, gefrorene dabei auftauen lassen.",
+      "Mascarpone, Quark, restlichen Traubenzucker und Vanille glatt rühren.",
+      "Löffelbiskuits kurz in die Milch tauchen und eine Schicht in eine Form oder in Gläser legen.",
+      "Creme und Himbeeren abwechselnd mit den restlichen Biskuits schichten, mit Beeren abschließen.",
+      "Mindestens 1 Stunde kühlen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "glutenfrei"
+    ],
+    "varianteVon": "heidelbeer-tiramisu"
+  },
+  {
+    "id": "hannah-raclette",
+    "titel": "Raclette mit Zucchini, Paprika und Austernpilzen",
+    "portionen": 4,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "butterkaese",
+        "mengeG": 400
+      },
+      {
+        "id": "mozzarella",
+        "mengeG": 125
+      },
+      {
+        "id": "kochschinken",
+        "mengeG": 120,
+        "optional": true
+      },
+      {
+        "id": "brokkoli",
+        "mengeG": 200
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 160
+      },
+      {
+        "id": "austernpilz",
+        "mengeG": 150
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 300
+      },
+      {
+        "id": "schnittlauch",
+        "mengeG": 10
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Kartoffeln mit Schale in Salzwasser 25 Minuten kochen.",
+      "Brokkoli in kleine Röschen teilen und 4 Minuten vorkochen.",
+      "Paprika, Austernpilze und Zucchini in dünne Scheiben schneiden.",
+      "Käse in Scheiben auf den Tisch stellen. Gereifter Raclettekäse geht auch, er enthält kaum Milchzucker.",
+      "Pfännchen-Ideen: Kartoffel mit Paprika und Käse, Brokkoli mit Mozzarella, Zucchini mit Austernpilzen.",
+      "Mit Schnittlauch bestreuen und frisch vom Grill essen."
+    ],
+    "tags": [
+      "mild",
+      "festlich",
+      "glutenfrei"
+    ],
+    "varianteVon": "raclette-mild",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-gewuerztee-orange",
+    "titel": "Heißer Gewürztee mit Orange",
+    "portionen": 4,
+    "minuten": 20,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "rooibos",
+        "mengeG": 1000
+      },
+      {
+        "id": "orange",
+        "mengeG": 100
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "nelken",
+        "mengeG": 1
+      },
+      {
+        "id": "sternanis",
+        "mengeG": 1
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 30
+      }
+    ],
+    "schritte": [
+      "Rooibostee mit Zimt, Nelken und Sternanis kurz aufkochen.",
+      "Vom Herd nehmen, Orangenscheiben zugeben und zugedeckt 10 Minuten ziehen lassen.",
+      "Absieben, mit Reissirup süßen und heiß trinken."
+    ],
+    "tags": [
+      "getraenk",
+      "vegan",
+      "glutenfrei"
+    ],
+    "varianteVon": "gluehmost"
+  },
+  {
+    "id": "hannah-paprika-kartoffelsuppe",
+    "titel": "Geröstete Paprika-Kartoffel-Suppe",
+    "portionen": 2,
+    "minuten": 60,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "paprika-rot",
+        "mengeG": 220
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 300
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 200
+      },
+      {
+        "id": "karotte",
+        "mengeG": 60
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 1
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 3
+      },
+      {
+        "id": "salz",
+        "mengeG": 4
+      },
+      {
+        "id": "wasser",
+        "mengeG": 350
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Paprika ganz lassen, das andere Gemüse grob schneiden. Mit Öl und Salz bei 200 °C Umluft etwa 45 Minuten rösten, bis die Paprikahaut dunkel wird.",
+      "Paprika abgedeckt abkühlen lassen, Haut und Kerne entfernen, den Saft auffangen.",
+      "Alles mit dem Wasser pürieren und noch einmal erhitzen.",
+      "Mit Paprikapulver, Salz, nach Wunsch Pfeffer und Basilikum abschmecken."
+    ],
+    "tags": [
+      "mild",
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "varianteVon": "geroestete-paprikasuppe",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-rosenkohl-kartoffel-bowl",
+    "titel": "Rosenkohl-Kartoffel-Bowl mit Mandeldressing",
+    "portionen": 2,
+    "minuten": 45,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 500
+      },
+      {
+        "id": "rosenkohl",
+        "mengeG": 250
+      },
+      {
+        "id": "gruenkohl",
+        "mengeG": 50
+      },
+      {
+        "id": "quinoa",
+        "mengeG": 60
+      },
+      {
+        "id": "pekannuss",
+        "mengeG": 25
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 34
+      },
+      {
+        "id": "mandel",
+        "mengeG": 16
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 20
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 7
+      },
+      {
+        "id": "kuerbiskerne",
+        "mengeG": 9
+      },
+      {
+        "id": "salz",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Kartoffeln würfeln und mit dem halbierten Rosenkohl, etwas Öl und Salz bei 200 °C etwa 30 Minuten rösten, Grünkohl nach der Hälfte zugeben.",
+      "Quinoa kochen, Pekannüsse ohne Fett rösten.",
+      "2 EL Öl mit Mandelmus, Zitronensaft und Reissirup verrühren.",
+      "Alles mit Kernen und Nüssen anrichten."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "varianteVon": "rosenkohl-suesskartoffel-bowl",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-orangen-fenchel-salat",
+    "titel": "Orangen-Fenchel-Salat mit Mozzarella",
+    "portionen": 2,
+    "minuten": 20,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "orange",
+        "mengeG": 200
+      },
+      {
+        "id": "fenchel",
+        "mengeG": 250
+      },
+      {
+        "id": "mozzarella",
+        "mengeG": 125
+      },
+      {
+        "id": "walnuss",
+        "mengeG": 30
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 20
+      },
+      {
+        "id": "weinessig",
+        "mengeG": 8
+      },
+      {
+        "id": "salz",
+        "mengeG": 1
+      },
+      {
+        "id": "basilikum",
+        "mengeG": 3
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 0.5,
+        "optional": true
+      }
+    ],
+    "schritte": [
+      "Fenchel sehr fein hobeln, mit Salz und Essig mischen und 5 Minuten ziehen lassen.",
+      "Orange samt weißer Haut schälen und in Scheiben schneiden.",
+      "Walnüsse ohne Fett rösten.",
+      "Fenchel und Orange anrichten, Mozzarella darüberzupfen, mit Öl beträufeln und mit Walnüssen und Basilikum bestreuen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "schnell",
+      "glutenfrei"
+    ],
+    "varianteVon": "blutorangensalat-burrata",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-tarte-zucchini-camembert",
+    "titel": "Tarte mit Zucchini und Camembert",
+    "portionen": 4,
+    "minuten": 55,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "zucchini",
+        "mengeG": 600
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 50
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 15
+      },
+      {
+        "id": "thymian",
+        "mengeG": 3
+      },
+      {
+        "id": "camembert",
+        "mengeG": 250
+      },
+      {
+        "id": "blaetterteig-glutenfrei",
+        "mengeG": 300
+      },
+      {
+        "id": "salz",
+        "mengeG": 2
+      }
+    ],
+    "schritte": [
+      "Zucchini in dünne Scheiben schneiden, salzen, 10 Minuten ziehen lassen und trocken tupfen.",
+      "Blätterteig auf ein Blech legen, mit Öl bestreichen und mit Zwiebelgrün und Thymian bestreuen, rundum 2 cm Rand lassen.",
+      "Zucchini und Camembertscheiben im Wechsel auflegen, Rand einschlagen.",
+      "Bei 180 °C Umluft etwa 35 Minuten backen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "backen",
+      "glutenfrei"
+    ],
+    "varianteVon": "tarte-apfel-camembert",
+    "vorlage": "ZEITmagazin"
+  },
+  {
+    "id": "hannah-heisse-schokolade",
+    "titel": "Heiße Schokolade mit Zimt, laktosefrei",
+    "portionen": 4,
+    "minuten": 15,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 700
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 10
+      },
+      {
+        "id": "kakao",
+        "mengeG": 40
+      },
+      {
+        "id": "traubenzucker",
+        "mengeG": 55
+      },
+      {
+        "id": "zimt",
+        "mengeG": 2
+      },
+      {
+        "id": "orange",
+        "mengeG": 5
+      },
+      {
+        "id": "schokolade",
+        "mengeG": 40
+      },
+      {
+        "id": "sahne-laktosefrei",
+        "mengeG": 100
+      }
+    ],
+    "schritte": [
+      "Milch mit Stärke, Kakao, Traubenzucker, Zimtstange und Orangenabrieb unter Rühren erwärmen.",
+      "Gehackte dunkle Schokolade einrühren, kurz aufkochen und Zimt entfernen.",
+      "Sahne schlagen und auf die heiße Schokolade geben."
+    ],
+    "tags": [
+      "vegetarisch",
+      "suess",
+      "getraenk"
+    ],
+    "varianteVon": "heisse-schokolade-orange"
+  },
+  {
+    "id": "hannah-gruenkohl",
+    "titel": "Grünkohl mit Kartoffeln und Mettwurst",
+    "portionen": 6,
+    "minuten": 100,
+    "mahlzeit": "mittag",
+    "zutaten": [
+      {
+        "id": "gruenkohl",
+        "mengeG": 1800
+      },
+      {
+        "id": "margarine",
+        "mengeG": 60
+      },
+      {
+        "id": "kasseler",
+        "mengeG": 800
+      },
+      {
+        "id": "speck",
+        "mengeG": 150
+      },
+      {
+        "id": "mettwurst",
+        "mengeG": 600
+      },
+      {
+        "id": "haferflocken",
+        "mengeG": 40
+      },
+      {
+        "id": "senf",
+        "mengeG": 15
+      },
+      {
+        "id": "piment",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 8
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 2
+      },
+      {
+        "id": "kartoffel",
+        "mengeG": 1500
+      }
+    ],
+    "schritte": [
+      "Geputzten Grünkohl in Margarine andünsten, mit so viel Wasser aufgießen, dass er leicht schwimmt, und eine Stunde kochen.",
+      "Mit Senf, Piment, Salz und Pfeffer würzen, Haferflocken einrühren. Kasseler, Speck und Mettwürste darauflegen.",
+      "Etwa 30 Minuten weitergaren, bis das Fleisch durch ist, gelegentlich umrühren.",
+      "Mit Salzkartoffeln servieren. Bei der Wurst auf Sorten ohne Milchzucker achten; Pinkel enthält Zwiebel und oft Gerste."
+    ],
+    "tags": [
+      "festlich"
+    ],
+    "varianteVon": "gruenkohl-pinkel"
+  },
+  {
+    "id": "hannah-pilzgulasch",
+    "titel": "Austernpilz-Gulasch mit Bandnudeln",
+    "portionen": 4,
+    "minuten": 65,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "austernpilz",
+        "mengeG": 500
+      },
+      {
+        "id": "kraeuterseitling",
+        "mengeG": 300
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 36
+      },
+      {
+        "id": "butter",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "karotte",
+        "mengeG": 200
+      },
+      {
+        "id": "staudensellerie",
+        "mengeG": 60
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 30
+      },
+      {
+        "id": "rotwein",
+        "mengeG": 200
+      },
+      {
+        "id": "wasser",
+        "mengeG": 250
+      },
+      {
+        "id": "thymian",
+        "mengeG": 3
+      },
+      {
+        "id": "lorbeer",
+        "mengeG": 1
+      },
+      {
+        "id": "maisstaerke",
+        "mengeG": 8
+      },
+      {
+        "id": "nudeln-glutenfrei",
+        "mengeG": 400
+      },
+      {
+        "id": "petersilie",
+        "mengeG": 15
+      }
+    ],
+    "schritte": [
+      "Pilze in Öl und Butter 8 Minuten kräftig anbraten, salzen und herausnehmen.",
+      "Karotten und Sellerie im selben Topf rösten, Tomatenmark kurz mitbraten.",
+      "Pilze zurückgeben, mit Rotwein und Wasser ablöschen. Thymian und Lorbeer zugeben und zugedeckt 30 Minuten köcheln.",
+      "Mit in Wasser angerührter Stärke binden.",
+      "Nudeln nach Packungsangabe kochen, mit dem Gulasch anrichten und mit Petersilie bestreuen."
+    ],
+    "tags": [
+      "vegetarisch",
+      "glutenfrei"
+    ],
+    "varianteVon": "pilzgulasch-burgunder"
+  },
+  {
+    "id": "hannah-panna-cotta-himbeer",
+    "titel": "Panna Cotta mit Himbeeren",
+    "portionen": 4,
+    "minuten": 30,
+    "mahlzeit": "snack",
+    "zutaten": [
+      {
+        "id": "sahne-laktosefrei",
+        "mengeG": 300
+      },
+      {
+        "id": "milch-laktosefrei",
+        "mengeG": 100
+      },
+      {
+        "id": "traubenzucker",
+        "mengeG": 50
+      },
+      {
+        "id": "gelatine",
+        "mengeG": 6
+      },
+      {
+        "id": "vanille",
+        "mengeG": 2
+      },
+      {
+        "id": "himbeere",
+        "mengeG": 200
+      },
+      {
+        "id": "zitrone",
+        "mengeG": 5
+      }
+    ],
+    "schritte": [
+      "Gelatine in kaltem Wasser einweichen.",
+      "Sahne und Milch mit vier Fünfteln vom Traubenzucker und Vanille 5 Minuten leise köcheln, vom Herd nehmen und die Gelatine darin auflösen.",
+      "In Gläser füllen und mindestens 4 Stunden kalt stellen.",
+      "Himbeeren mit restlichem Traubenzucker und Zitronensaft verrühren und auf die feste Panna Cotta geben."
+    ],
+    "tags": [
+      "suess",
+      "festlich",
+      "glutenfrei"
+    ],
+    "varianteVon": "panna-cotta-orange-dattel"
+  },
+  {
+    "id": "hannah-linsencurry-kartoffel",
+    "titel": "Rotes Linsen-Curry mit Kartoffeln",
+    "portionen": 6,
+    "minuten": 45,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "kartoffel",
+        "mengeG": 1000
+      },
+      {
+        "id": "paprika-rot",
+        "mengeG": 240
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 60
+      },
+      {
+        "id": "olivenoel",
+        "mengeG": 24
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 40
+      },
+      {
+        "id": "curry",
+        "mengeG": 10
+      },
+      {
+        "id": "kurkuma",
+        "mengeG": 10
+      },
+      {
+        "id": "garam-masala",
+        "mengeG": 5
+      },
+      {
+        "id": "linsen-rot",
+        "mengeG": 300
+      },
+      {
+        "id": "kokosmilch",
+        "mengeG": 800
+      },
+      {
+        "id": "wasser",
+        "mengeG": 800
+      },
+      {
+        "id": "salz",
+        "mengeG": 11
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Kartoffeln und Paprika würfeln und im Öl 5 Minuten andünsten.",
+      "Tomatenmark und Gewürze kurz anrösten, abgespülte Linsen unterrühren.",
+      "Mit Kokosmilch und Wasser aufgießen, salzen und etwa 25 Minuten köcheln, bis die Kartoffeln weich sind.",
+      "Mit Zwiebelgrün bestreuen. Lässt sich gut einfrieren."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "varianteVon": "linsen-curry-suesskartoffel",
+    "vorlage": "Chefkoch"
+  },
+  {
+    "id": "hannah-soja-bolognese",
+    "titel": "Soja-Bolognese mit glutenfreien Nudeln",
+    "portionen": 3,
+    "minuten": 30,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 30
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 18
+      },
+      {
+        "id": "sojaschnetzel",
+        "mengeG": 70
+      },
+      {
+        "id": "passata",
+        "mengeG": 400
+      },
+      {
+        "id": "wasser",
+        "mengeG": 250
+      },
+      {
+        "id": "tomatenmark",
+        "mengeG": 20
+      },
+      {
+        "id": "paprikapulver",
+        "mengeG": 3
+      },
+      {
+        "id": "oregano",
+        "mengeG": 1
+      },
+      {
+        "id": "salz",
+        "mengeG": 5
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      },
+      {
+        "id": "nudeln-glutenfrei",
+        "mengeG": 300
+      }
+    ],
+    "schritte": [
+      "Sojagranulat im Öl kurz anbraten.",
+      "Bevor es dunkel wird, mit Passata und Wasser ablöschen.",
+      "Tomatenmark und Gewürze zugeben und etwa 15 Minuten einkochen, bis das Granulat weich ist.",
+      "Mit Zwiebelgrün bestreuen und mit den Nudeln servieren."
+    ],
+    "tags": [
+      "vegan",
+      "glutenfrei",
+      "proteinreich",
+      "vorkochen"
+    ],
+    "varianteVon": "soja-bolognese",
+    "vorlage": "Familienrezept"
+  },
+  {
+    "id": "hannah-haehnchen-ananas",
+    "titel": "Hähnchen-Curry mit wenig Ananas und Reis",
+    "portionen": 4,
+    "minuten": 35,
+    "mahlzeit": "abend",
+    "zutaten": [
+      {
+        "id": "haehnchenbrust",
+        "mengeG": 500
+      },
+      {
+        "id": "ananas",
+        "mengeG": 320
+      },
+      {
+        "id": "zucchini",
+        "mengeG": 300
+      },
+      {
+        "id": "sahne-laktosefrei",
+        "mengeG": 200
+      },
+      {
+        "id": "frischkaese-laktosefrei",
+        "mengeG": 100
+      },
+      {
+        "id": "fruehlingszwiebel-gruen",
+        "mengeG": 50
+      },
+      {
+        "id": "reissirup",
+        "mengeG": 15
+      },
+      {
+        "id": "curry",
+        "mengeG": 10
+      },
+      {
+        "id": "wasser",
+        "mengeG": 150
+      },
+      {
+        "id": "reis",
+        "mengeG": 350
+      },
+      {
+        "id": "rapsoel",
+        "mengeG": 12
+      },
+      {
+        "id": "salz",
+        "mengeG": 6
+      },
+      {
+        "id": "pfeffer",
+        "mengeG": 1
+      }
+    ],
+    "schritte": [
+      "Reis kochen. Hähnchen klein würfeln, in Öl anbraten und den Reissirup zugeben.",
+      "Zucchini, Ananas und Curry nacheinander kurz mitbraten.",
+      "Mit Sahne und Wasser ablöschen, Frischkäse einrühren und 5 Minuten köcheln.",
+      "Mit Salz, Pfeffer und Zwiebelgrün abschmecken und mit Reis servieren."
+    ],
+    "tags": [
+      "glutenfrei",
+      "vorkochen"
+    ],
+    "varianteVon": "haehnchen-ananas-curry",
+    "vorlage": "Chefkoch"
+  }
+]

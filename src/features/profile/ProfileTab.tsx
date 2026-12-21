@@ -4,12 +4,14 @@ import { useNutzerdaten } from '../../app/nutzerdaten';
 import { ARTEN, BEREICHE, geraetKurz, rueckmeldungsText, type Art, type Bereich } from '../../app/rueckmeldung';
 import { href } from '../../app/router';
 import { sichereDaten } from '../../app/sicherung';
+import { ModusWahl } from '../../components/ModusWahl';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { gerichtById, NINA_REZEPTE, REZEPTE, zutatById, zutatName } from '../../data';
 import { allesLoeschen, db, importiere, istExport, setzeAusnahme, speichereProfil, speichereRezeptpaket } from '../../db/dexie';
 import { istRezeptpaket, lesePaket, type Rezeptpaket } from '../../domain/rezeptpaket';
+import { modusWahl } from '../../domain/modus';
 import { vorTagen } from '../../domain/sicherung';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
@@ -22,7 +24,16 @@ export function ProfileTab() {
       <Kopf titel="Profil" />
 
       <Abschnitt titel="Einstellungen">
-        <Karte>
+        <p className="mb-2 text-sm text-stone-600">Für wen ist die App auf diesem Handy?</p>
+        <ModusWahl wert={daten.modus} onWahl={(m) => void speichereProfil(modusWahl(m))} />
+        {daten.modus === 'hannah' && (
+          <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
+            Gedacht für Fructosemalabsorption und Laktoseintoleranz, nicht für die seltene angeborene Fructoseintoleranz (HFI) und nicht
+            streng genug für Zöliakie. Mehr dazu im Reiter <a href={href('wissen')} className="underline">Wissen</a>.
+          </p>
+        )}
+        {daten.modus === 'noah' && (
+        <Karte className="mt-2">
           <label className="flex items-center justify-between gap-3">
             <span>
               <span className="font-medium">FODMAP berücksichtigen</span>
@@ -38,6 +49,7 @@ export function ProfileTab() {
             />
           </label>
         </Karte>
+        )}
         <Karte className="mt-2">
           <label className="flex items-center justify-between gap-3">
             <span>
@@ -50,23 +62,6 @@ export function ProfileTab() {
               type="checkbox"
               checked={!profil.nachfrageAus}
               onChange={(e) => speichereProfil({ nachfrageAus: !e.target.checked })}
-              className="h-6 w-6 accent-teal-700"
-            />
-          </label>
-        </Karte>
-        <Karte className="mt-2">
-          <label className="flex items-center justify-between gap-3">
-            <span>
-              <span className="font-medium">Nina-Modus</span>
-              <span className="block text-xs text-stone-500">
-                Zeigt zusätzlich Rezepte, die nicht histaminarm sind (mit „Nina“ markiert). Sonst bleibt alles gleich.
-                {NINA_REZEPTE.length === 0 && ' Die Rezepte dafür kommen mit einem der nächsten Updates.'}
-              </span>
-            </span>
-            <input
-              type="checkbox"
-              checked={!!profil.ninaAn}
-              onChange={(e) => speichereProfil({ ninaAn: e.target.checked })}
               className="h-6 w-6 accent-teal-700"
             />
           </label>
@@ -131,7 +126,7 @@ function Erkenntnisse() {
       .map(([id]) => id);
     return {
       ausloeser: moeglicheAusloeser(stat, daten.ausnahmen),
-      gut: gutVertragen(stat, zutatById, daten.ausnahmen),
+      gut: gutVertragen(stat, zutatById, daten.ausnahmen, daten.modus),
       lieblinge,
     };
   }, [daten]);
@@ -472,7 +467,7 @@ function AppFeedback() {
 }
 
 function Daten() {
-  const { profil, privateRezepte } = useNutzerdaten();
+  const { modus, profil, privateRezepte } = useNutzerdaten();
   const [meldung, setMeldung] = useState('');
 
   async function rezepteImportieren(p: Rezeptpaket) {
@@ -486,19 +481,23 @@ function Daten() {
     // Histaminarme Rezepte aus der Datei sieht jeder, die übrigen nur im Nina-Modus
     const nurNina = rezepte.filter((r) => r.nina).length;
     const fuerAlle = rezepte.length - nurNina;
-    let ninaAn = !!profil.ninaAn;
+    if (modus === 'hannah') {
+      setMeldung(`${rezepte.length} Rezepte übernommen. Was sich eignet, passt die App für Hannah an und zeigt es im Reiter Rezepte.${ausgelassen > 0 ? ` ${ausgelassen} ausgelassen.` : ''}`);
+      return;
+    }
+    let ninaAn = modus === 'nina';
     if (
       !ninaAn &&
       nurNina > 0 &&
       window.confirm(
-        `${rezepte.length} Rezepte gespeichert. ${nurNina} davon sind nicht auf Histamin ausgerichtet und erscheinen nur im Nina-Modus. Nina-Modus jetzt einschalten?`,
+        `${rezepte.length} Rezepte gespeichert. ${nurNina} davon sind nicht auf Histamin ausgerichtet und erscheinen nur im Modus Nina (ohne Einschränkungen). Jetzt auf Nina umstellen?`,
       )
     ) {
-      await speichereProfil({ ninaAn: true });
+      await speichereProfil(modusWahl('nina'));
       ninaAn = true;
     }
     setMeldung(
-      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : `. ${fuerAlle} histaminarme siehst du sofort im Reiter Rezepte${nurNina > 0 ? `, die übrigen ${nurNina}, wenn du oben den Nina-Modus einschaltest` : ''}.`}` +
+      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : `. ${fuerAlle} histaminarme siehst du sofort im Reiter Rezepte${nurNina > 0 ? `, die übrigen ${nurNina}, wenn du oben den Modus Nina wählst` : ''}.`}` +
         (ausgelassen > 0 ? ` ${ausgelassen} ausgelassen (schon in der App oder die App ist noch nicht aktuell).` : ''),
     );
   }

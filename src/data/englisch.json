@@ -360,5 +360,19 @@
   "feige": "figs",
   "dinkelkorn": "spelt grain",
   "wirsing": "savoy cabbage",
-  "gnocchi": "gnocchi"
+  "gnocchi": "gnocchi",
+  "mehl-glutenfrei": "gluten-free flour mix",
+  "brot-glutenfrei": "gluten-free bread",
+  "paniermehl-glutenfrei": "gluten-free breadcrumbs",
+  "blaetterteig-glutenfrei": "gluten-free puff pastry",
+  "pizzateig-glutenfrei": "gluten-free pizza dough",
+  "gnocchi-glutenfrei": "gluten-free gnocchi",
+  "loeffelbiskuit-glutenfrei": "gluten-free ladyfingers",
+  "quark-laktosefrei": "lactose-free quark",
+  "skyr-laktosefrei": "lactose-free skyr",
+  "frischkaese-laktosefrei": "lactose-free cream cheese",
+  "huettenkaese-laktosefrei": "lactose-free cottage cheese",
+  "saure-sahne-laktosefrei": "lactose-free sour cream",
+  "mascarpone-laktosefrei": "lactose-free mascarpone",
+  "ricotta-laktosefrei": "lactose-free ricotta"
 }

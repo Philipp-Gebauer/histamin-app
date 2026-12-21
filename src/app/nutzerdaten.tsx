@@ -1,6 +1,6 @@
 import { liveQuery } from 'dexie';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { NINA_REZEPTE, REZEPTE, gerichtById, zutatById } from '../data';
+import { HANNAH_REZEPTE, NINA_REZEPTE, REZEPTE, gerichtById, zutatById } from '../data';
 import {
   db,
   packungenVon,
@@ -21,7 +21,9 @@ import type { PlanEintrag } from '../domain/wochenplan';
 import { gruppiereNachZiel, persoenlicheBewertung, type KaufEintrag } from '../domain/learning';
 import type { PrivatesRezept } from '../domain/rezeptpaket';
 import type { VorratKontext } from '../domain/pantry';
-import type { Ausnahmen, EigenesRezept, Feedback, Rezept } from '../domain/types';
+import { passeAn } from '../domain/hannah';
+import { modusVon } from '../domain/modus';
+import type { Ausnahmen, EigenesRezept, Feedback, Modus, Rezept } from '../domain/types';
 
 interface Rohdaten {
   geladen: boolean;
@@ -56,7 +58,9 @@ export type PackungMitFrische = Packung & { schluessel: string; frische: Frische
 export interface Nutzerdaten extends Rohdaten {
   /** Der Speicher ist trotz mehrerer Versuche nicht erreichbar. */
   speicherFehler: boolean;
-  /** Sichtbare Rezepte (Nina-Rezepte nur im Nina-Modus). */
+  /** Für wen die App rechnet; profil.fodmapAn und profil.ninaAn sind schon darauf abgestimmt. */
+  modus: Modus;
+  /** Sichtbare Rezepte: Noah nur histaminarme, Nina alle, Hannah alle und passend umgebaut. */
   alleRezepte: Rezept[];
   /** Alle Rezepte, auch gerade ausgeblendete – damit Plan, Tagebuch und Reste ihre Titel behalten. */
   rezeptById: Map<string, Rezept>;
@@ -182,12 +186,17 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
 
   const wert = useMemo<Nutzerdaten>(() => {
     // Kommt ein privates Rezept später fest in die App, gilt das eingebaute
-    const fest = new Set([...REZEPTE, ...NINA_REZEPTE].map((r) => r.id));
+    const fest = new Set([...REZEPTE, ...NINA_REZEPTE, ...HANNAH_REZEPTE].map((r) => r.id));
     const privat = roh.privateRezepte.filter((r) => !fest.has(r.id));
     const nina = [...NINA_REZEPTE, ...privat.filter((r) => r.nina)];
     const basis = [...REZEPTE, ...privat.filter((r) => !r.nina)];
-    const alleRezepte = [...basis, ...(roh.profil.ninaAn ? nina : []), ...roh.eigeneRezepte];
-    const rezeptById = new Map([...basis, ...nina, ...roh.eigeneRezepte].map((r) => [r.id, r]));
+    const modus = modusVon(roh.profil);
+    const profil: Profil = { ...roh.profil, modus, ninaAn: modus === 'nina', fodmapAn: modus === 'noah' && roh.profil.fodmapAn };
+    // Hannah: gleiche Rezepte, gleiche IDs, nur mit getauschten Zutaten – Plan und Bewertungen bleiben beim Wechsel erhalten
+    const fuerModus = <R extends Rezept>(l: R[]) => (modus === 'hannah' ? l.map((r) => ({ ...passeAn(r, zutatById, roh.ausnahmen), nina: undefined })) : l);
+    const gesamt = fuerModus([...basis, ...nina, ...HANNAH_REZEPTE, ...roh.eigeneRezepte]);
+    const alleRezepte = modus === 'hannah' ? gesamt : [...basis, ...(modus === 'nina' ? nina : []), ...roh.eigeneRezepte];
+    const rezeptById = new Map(gesamt.map((r) => [r.id, r]));
     const feedbackNachZiel = gruppiereNachZiel(roh.feedback);
     const persoenlich = new Map<string, number>();
     for (const r of alleRezepte) {
@@ -235,6 +244,8 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
     ];
     return {
       ...roh,
+      profil,
+      modus,
       ersterEintrag: zeiten.length > 0 ? Math.min(...zeiten) : undefined,
       speicherFehler,
       packungen,
@@ -250,7 +261,8 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
         vorrat: roh.vorrat,
         grundvorrat: new Set(roh.profil.grundvorrat),
         ausnahmen: roh.ausnahmen,
-        fodmapAn: roh.profil.fodmapAn,
+        fodmapAn: profil.fodmapAn,
+        modus,
         abneigungen: new Set(roh.profil.abneigungen),
         mengen: roh.vorratMengen,
       },

@@ -1,6 +1,6 @@
 /** Karte zum Vorzeigen im Restaurant, deutsch und englisch. */
 import { zutatAmpel } from './rating';
-import type { Ausnahmen, Zutat } from './types';
+import type { Ausnahmen, Modus, Zutat } from './types';
 
 export type Sprache = 'de' | 'en';
 
@@ -35,10 +35,23 @@ const FODMAP: Kartengruppe = {
   zutaten: ['zwiebel', 'knoblauch', 'linsen', 'kidneybohnen'],
 };
 
+/** Modus Hannah: Fructose, Lactose, Gluten. */
+export const GRUPPEN_HANNAH: Kartengruppe[] = [
+  { id: 'h-getreide', de: 'Weizen, Roggen, Gerste, Dinkel: Brot, Nudeln, Pizza, Kuchen, Paniertes', en: 'Wheat, rye, barley, spelt: bread, pasta, pizza, cake, breaded food', zutaten: ['weissbrot', 'nudeln', 'pizzateig', 'weizenmehl', 'paniermehl', 'couscous', 'bulgur', 'gnocchi'] },
+  { id: 'h-sosse', de: 'Mit Mehl gebundene Soßen und Suppen', en: 'Sauces and soups thickened with flour', zutaten: ['weizenmehl'] },
+  { id: 'h-milch', de: 'Milch, Sahne, Joghurt, Quark, Frischkäse, Eis', en: 'Milk, cream, yoghurt, quark, cream cheese, ice cream', zutaten: ['milch', 'sahne', 'joghurt', 'quark', 'frischkaese', 'saure-sahne', 'vanilleeis'] },
+  { id: 'h-obst', de: 'Obst, besonders Apfel, Birne, Kirsche, Pflaume, Mango, und Trockenobst', en: 'Fruit, especially apple, pear, cherry, plum, mango, and dried fruit', zutaten: ['apfel', 'birne', 'kirsche', 'pflaume', 'mango', 'rosinen', 'datteln'] },
+  { id: 'h-suess', de: 'Honig, Fruchtsaft, süße Soßen, Chutney, Ketchup, Softdrinks', en: 'Honey, fruit juice, sweet sauces, chutney, ketchup, soft drinks', zutaten: ['honig', 'apfelsaft', 'orangensaft', 'ketchup', 'bbq-sauce', 'marmelade'] },
+  { id: 'h-sorbit', de: 'Süßstoffe Sorbit, Mannit, Xylit („zuckerfrei“)', en: 'Sweeteners sorbitol, mannitol, xylitol (“sugar-free”)', zutaten: [] },
+  { id: 'h-zwiebel', de: 'Viel Zwiebel, Knoblauch oder Lauch', en: 'Large amounts of onion, garlic or leek', zutaten: ['zwiebel', 'knoblauch', 'lauch'] },
+];
+
 /** Einfache Zutaten, die es fast überall gibt. */
 export const GEHT_MEIST = ['reis', 'kartoffel', 'nudeln', 'haehnchenbrust', 'zucchini', 'karotte', 'brokkoli', 'butter', 'olivenoel'];
 
-export const TEXTE = {
+const GEHT_HANNAH = ['reis', 'kartoffel', 'haehnchenbrust', 'rindfleisch', 'weissfisch', 'ei', 'zucchini', 'kopfsalat', 'olivenoel'];
+
+const TEXTE = {
   de: {
     titel: 'Meine Unverträglichkeit',
     einleitung: 'Ich vertrage kein Histamin. Das ist eine Unverträglichkeit, keine Allergie. Bitte bereiten Sie mein Essen ohne diese Zutaten zu:',
@@ -59,6 +72,30 @@ export const TEXTE = {
   },
 } as const;
 
+const TEXTE_HANNAH = {
+  de: {
+    ...TEXTE.de,
+    titel: 'Meine Unverträglichkeiten',
+    einleitung: 'Ich vertrage Fructose (Fruchtzucker) und Lactose (Milchzucker) schlecht und esse glutenarm. Das sind Unverträglichkeiten, keine Allergien. Bitte bereiten Sie mein Essen ohne diese Zutaten zu:',
+    frisch: 'Fertigsoßen, Brühen und Dressings enthalten oft Mehl, Milchpulver oder Zucker. Bitte weglassen oder kurz auf der Packung nachsehen.',
+  },
+  en: {
+    ...TEXTE.en,
+    titel: 'My food intolerances',
+    einleitung: 'I have trouble digesting fructose (fruit sugar) and lactose (milk sugar), and I eat a low-gluten diet. These are intolerances, not allergies. Please prepare my food without these ingredients:',
+    frisch: 'Ready-made sauces, stocks and dressings often contain flour, milk powder or sugar. Please leave them out or check the label.',
+  },
+};
+
+/** Modus Nina: nur, was selbst als „Vertrage ich nicht“ markiert ist. */
+const TEXTE_NINA = {
+  de: { ...TEXTE.de, einleitung: 'Einige Zutaten vertrage ich nicht. Bitte bereiten Sie mein Essen ohne sie zu.', ausserdem: 'Bitte ohne', frisch: '' },
+  en: { ...TEXTE.en, einleitung: 'There are some ingredients I cannot tolerate. Please prepare my food without them.', ausserdem: 'Please leave out', frisch: '' },
+};
+
+const TEXTE_JE_MODUS = { noah: TEXTE, hannah: TEXTE_HANNAH, nina: TEXTE_NINA };
+export const kartenTexte = (sprache: Sprache, modus: Modus = 'noah') => TEXTE_JE_MODUS[modus][sprache];
+
 export interface Restaurantkarte {
   /** Alle Gruppen, die infrage kommen; ausgeblendete bleiben zum Wiedereinblenden dabei. */
   gruppen: { id: string; text: string; aus: boolean }[];
@@ -75,11 +112,12 @@ export function restaurantkarte(k: {
   abneigungen: Set<string>;
   fodmapAn: boolean;
   ohne: string[];
+  modus?: Modus;
 }): Restaurantkarte {
   const name = (id: string) => (k.sprache === 'en' ? k.englisch[id] : undefined) ?? (k.zutatById.get(id)?.name ?? id).replace(/ \(.*\)$/, '');
   // Ganz vertragene Gruppen entfallen von selbst
-  const gruppen = [...GRUPPEN, ...(k.fodmapAn ? [FODMAP] : [])]
-    .filter((g) => !g.zutaten.every((id) => k.ausnahmen[id] === 'vertraegt'))
+  const gruppen = (k.modus === 'nina' ? [] : k.modus === 'hannah' ? GRUPPEN_HANNAH : [...GRUPPEN, ...(k.fodmapAn ? [FODMAP] : [])])
+    .filter((g) => !g.zutaten.length || !g.zutaten.every((id) => k.ausnahmen[id] === 'vertraegt'))
     .map((g) => ({ ...g, text: g[k.sprache], aus: k.ohne.includes(g.id) }));
   const genannt = new Set(gruppen.filter((g) => !g.aus).flatMap((g) => g.zutaten));
   const mit = (a: 'vertraegt' | 'vertraegt_nicht') => Object.keys(k.ausnahmen).filter((id) => k.ausnahmen[id] === a);
@@ -87,22 +125,22 @@ export function restaurantkarte(k: {
     gruppen: gruppen.map(({ id, text, aus }) => ({ id, text, aus })),
     ausserdem: mit('vertraegt_nicht').filter((id) => !genannt.has(id)).map(name),
     ausnahmen: mit('vertraegt').filter((id) => genannt.has(id)).map(name),
-    geht: GEHT_MEIST.filter((id) => {
+    geht: (k.modus === 'nina' ? [] : k.modus === 'hannah' ? GEHT_HANNAH : GEHT_MEIST).filter((id) => {
       const z = k.zutatById.get(id);
       return z && k.ausnahmen[id] !== 'vertraegt_nicht' && !k.abneigungen.has(id) && !(k.fodmapAn && zutatAmpel(z) === 'rot');
     }).map(name),
   };
 }
 
-export function karteAlsText(k: Restaurantkarte, sprache: Sprache): string {
-  const t = TEXTE[sprache];
+export function karteAlsText(k: Restaurantkarte, sprache: Sprache, modus: Modus = 'noah'): string {
+  const t = kartenTexte(sprache, modus);
   return [
     t.einleitung,
     ...k.gruppen.filter((g) => !g.aus).map((g) => `- ${g.text}`),
     ...(k.ausserdem.length > 0 ? [`${t.ausserdem}: ${k.ausserdem.join(', ')}`] : []),
     ...(k.ausnahmen.length > 0 ? [`${t.ausnahmen}: ${k.ausnahmen.join(', ')}`] : []),
     '',
-    t.frisch,
+    ...(t.frisch ? [t.frisch] : []),
     ...(k.geht.length > 0 ? [`${t.geht}: ${k.geht.join(', ')}`] : []),
     t.danke,
   ].join('\n');

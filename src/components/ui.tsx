@@ -18,7 +18,7 @@ export function StufenBadge({ stufe, persoenlich, klein }: { stufe: HistaminStuf
       className={`stufe inline-flex shrink-0 items-center gap-1 rounded-full font-medium ring-1 ${STUFEN_FARBE[stufe]} ${
         klein ? 'px-1.5 py-0 text-[11px]' : 'px-2 py-0.5 text-xs'
       }`}
-      title={`Histamin-Stufe ${stufe}: ${STUFEN_TEXT[stufe]}`}
+      title={`Stufe ${stufe}: ${STUFEN_TEXT[stufe]}`}
     >
       {stufe}
       {!klein && <span>· {STUFEN_TEXT[stufe]}</span>}

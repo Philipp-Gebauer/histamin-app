@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Abschnitt, Kopf, StufenBadge, Warnmarken } from '../../components/ui';
 import { STUFEN_TEXT } from '../../components/texte';
 import { datumKurz } from '../../components/texte';
+import { useNutzerdaten } from '../../app/nutzerdaten';
 import { DIESER_STAND } from '../../app/neuigkeiten';
 import { QUELLEN } from '../../data';
 import { Anleitung } from './Anleitung';
@@ -25,6 +26,8 @@ function Thema({ titel, children, offen }: { titel: string; children: ReactNode;
 }
 
 export function KnowledgeTab() {
+  const { modus } = useNutzerdaten();
+  const hannah = modus === 'hannah';
   return (
     <div>
       <Kopf titel="Anleitung & Wissen" />
@@ -33,7 +36,46 @@ export function KnowledgeTab() {
       </Abschnitt>
       <Abschnitt titel="Wissen">
         <div className="space-y-2">
-          <Thema titel="Was ist Histaminintoleranz?" offen>
+          <Thema titel="Fructose, Lactose und Gluten (Modus Hannah)" offen={hannah}>
+            <p>
+              <b>Fructosemalabsorption:</b> Der Dünndarm nimmt Fruchtzucker nur begrenzt auf. Der Rest wird im Dickdarm vergoren, das
+              macht Blähungen, Bauchschmerzen oder Durchfall. Wichtig ist die Menge pro Mahlzeit. Haushaltszucker besteht zur Hälfte
+              aus Fructose. Zusammen mit Traubenzucker wird Fructose besser aufgenommen.
+            </p>
+            <p>
+              <b>Sorbit und andere Zuckeralkohole</b> (Mannit, Xylit, Maltit) bremsen die Aufnahme von Fructose zusätzlich. Sie stecken in
+              Apfel, Birne, Steinobst, zuckerfreiem Kaugummi, Diätprodukten und manchen Medikamenten.
+            </p>
+            <p>
+              <b>Lactose:</b> Kleine Mengen vertragen die meisten, über den Tag verteilt und zum Essen besser als auf einmal. Butter und
+              gereifter Käse enthalten kaum Lactose. „Laktosefrei“ schmeckt oft süßer, ist aber gleich zu verwenden.
+            </p>
+            <p>
+              <b>Gluten:</b> steckt in Weizen, Dinkel, Roggen und Gerste, versteckt auch in Sojasauce, Brühe, Panaden und Bier. Manche
+              vertragen Weizen wegen der <b>Fruktane</b> schlecht, nicht wegen des Glutens. Fruktane stecken auch in Zwiebel, Knoblauch
+              und Lauch, ähnliche Zucker in Hülsenfrüchten. Die App weist mit einer eigenen Marke darauf hin.
+            </p>
+            <p>
+              <b>So rechnet die App:</b> Sie zählt pro Portion alles zusammen. Bis 6 g Fructose, 0,8 g Sorbit, 2 g Lactose und einem
+              Löffel glutenhaltigem Mehl gilt ein Rezept als passend. Das sind eigene, vorsichtige Richtwerte. Deine Grenze kann höher
+              oder niedriger liegen.
+            </p>
+            <div className="space-y-1 rounded-lg bg-amber-50 p-2 text-amber-900">
+              <p>
+                <b>Angeborene Fructoseintoleranz (HFI):</b> eine seltene, ernste Stoffwechselkrankheit. Dafür ist dieser Modus <b>nicht</b>{' '}
+                geeignet, die Mengen wären zu hoch.
+              </p>
+              <p>
+                <b>Zöliakie:</b> bitte ärztlich abklären lassen, <b>bevor</b> du Gluten weglässt, sonst werden die Tests ungenau. Bei Zöliakie
+                reicht glutenarm nicht: Dann müssen alle Produkte als glutenfrei gekennzeichnet sein, auch Hafer, Brühe und Gewürze.
+              </p>
+              <p>
+                <b>Kein Dauerverzicht auf Verdacht:</b> Üblich sind einige Wochen Pause, danach schrittweises Austesten, am besten mit
+                Ernährungsberatung.
+              </p>
+            </div>
+          </Thema>
+          <Thema titel="Was ist Histaminintoleranz?" offen={!hannah}>
             <p>
               Histamin steckt in vielen Lebensmitteln, besonders in lange gereiften, fermentierten oder nicht mehr frischen.
               Normalerweise baut der Darm es mit dem Enzym DAO (Diaminoxidase) ab. Funktioniert das nur eingeschränkt,
@@ -53,14 +95,15 @@ export function KnowledgeTab() {
               ))}
             </ul>
             <p>
+              {hannah && 'Im Modus Hannah zählt die Menge pro Portion über alle Zutaten. Bei Histamin gilt: '}
               Ein Rezept bekommt immer die Stufe seiner schlechtesten Zutat. Eine einzige Zutat mit Stufe 3 macht also das
               ganze Gericht zu „meiden“. Rezepte ab Stufe 2 blendet die App bei den passenden Rezepten aus.
             </p>
           </Thema>
           <Thema titel="Die Warnmarken">
-            <Warnmarken marken={['H', 'L', 'A', 'B']} lang />
+            <Warnmarken marken={hannah ? ['F', 'S', 'M', 'G', 'K'] : ['H', 'L', 'A', 'B']} lang />
           </Thema>
-          <Thema titel="Frische ist das Wichtigste">
+          <Thema titel="Bei Histamin: Frische ist das Wichtigste">
             <ul className="list-disc space-y-1 pl-5">
               <li>Fleisch und Fisch am Kauftag garen oder direkt einfrieren.</li>
               <li>Fisch nur fangfrisch oder tiefgekühlt; gefroren in die Pfanne geben.</li>
@@ -69,7 +112,7 @@ export function KnowledgeTab() {
               <li>Alkohol hemmt den Abbau von Histamin zusätzlich.</li>
             </ul>
           </Thema>
-          <Thema titel="Was die Forschung sagt">
+          <Thema titel="Was die Forschung zu Histamin sagt">
             <p>Kurz zusammengefasst aus den Quellen unten – und wo die Studienlage dünn ist.</p>
             <ul className="list-disc space-y-1 pl-5">
               <li>
@@ -107,7 +150,7 @@ export function KnowledgeTab() {
               FODMAP sind bestimmte Zucker und Ballaststoffe, die bei Reizdarm Blähungen und Bauchschmerzen auslösen können.
               Die Ampel zeigt grün (meist gut verträglich), gelb (in größeren Mengen kritisch) und rot (eher meiden).
             </p>
-            <p>FODMAP ist ein Zusatz: Im Profil einschalten, dann blendet die App Rezepte mit roter Ampel aus.</p>
+            <p>FODMAP ist ein Zusatz: Im Modus Noah im Profil einschalten, dann blendet die App Rezepte mit roter Ampel aus.</p>
           </Thema>
           <Thema titel="Wie die App von dir lernt">
             <p>

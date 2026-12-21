@@ -1,6 +1,6 @@
 import { zutatById } from '../data';
-import { bewerteZutaten, rezeptAmpel, type Bewertung } from '../domain/rating';
-import type { Ampel, Ausnahmen, Gericht, Rezept, Zutat } from '../domain/types';
+import { bewerteRezeptZutaten, bewerteZutaten, rezeptAmpel, type Bewertung } from '../domain/rating';
+import type { Ampel, Ausnahmen, Gericht, Modus, Rezept, Zutat } from '../domain/types';
 
 export function zutatenAus(ids: string[]): Zutat[] {
   return ids.flatMap((id) => {
@@ -14,13 +14,12 @@ export interface RezeptBewertung extends Bewertung {
 }
 
 /** Bewertung eines Rezepts: Pflichtzutaten zählen für die Stufe, optionale werden einzeln markiert. */
-export function bewerteRezept(rezept: Rezept, ausnahmen: Ausnahmen): RezeptBewertung {
-  const pflicht = zutatenAus(rezept.zutaten.filter((z) => !z.optional).map((z) => z.id));
-  return { ...bewerteZutaten(pflicht, ausnahmen), ampel: rezeptAmpel(rezept, zutatById) };
+export function bewerteRezept(rezept: Rezept, ausnahmen: Ausnahmen, modus: Modus): RezeptBewertung {
+  return { ...bewerteRezeptZutaten(rezept, zutatById, ausnahmen, modus), ampel: rezeptAmpel(rezept, zutatById) };
 }
 
-export function bewerteGericht(gericht: Gericht, ausnahmen: Ausnahmen): Bewertung {
-  return bewerteZutaten(zutatenAus(gericht.zutaten), ausnahmen);
+export function bewerteGericht(gericht: Gericht, ausnahmen: Ausnahmen, modus: Modus): Bewertung {
+  return bewerteZutaten(zutatenAus(gericht.zutaten), ausnahmen, modus);
 }
 
 export const MAHLZEIT_TEXT: Record<Rezept['mahlzeit'], string> = {

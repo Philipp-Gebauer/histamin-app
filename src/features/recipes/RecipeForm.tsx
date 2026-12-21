@@ -7,13 +7,13 @@ import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
 import { zutatById, zutatName } from '../../data';
 import { db } from '../../db/dexie';
-import { bewerteZutaten, zutatStufe } from '../../domain/rating';
+import { bewerteRezeptZutaten, zutatStufe } from '../../domain/rating';
 import type { Mahlzeit, Rezept } from '../../domain/types';
 
 type ZutatZeile = Rezept['zutaten'][number];
 
 export function RecipeForm() {
-  const { ausnahmen } = useNutzerdaten();
+  const { ausnahmen, modus } = useNutzerdaten();
   const [titel, setTitel] = useGemerkt('neu-titel', '');
   const [mahlzeit, setMahlzeit] = useGemerkt<Mahlzeit>('neu-mahlzeit', 'mittag');
   const [minuten, setMinuten] = useGemerkt('neu-minuten', 30);
@@ -21,10 +21,7 @@ export function RecipeForm() {
   const [zutaten, setZutaten] = useGemerkt<ZutatZeile[]>('neu-zutaten', []);
   const [schritte, setSchritte] = useGemerkt('neu-schritte', '');
 
-  const stufe = bewerteZutaten(
-    zutaten.filter((z) => !z.optional).flatMap((z) => zutatById.get(z.id) ?? []),
-    ausnahmen,
-  ).stufe;
+  const stufe = bewerteRezeptZutaten({ zutaten, portionen }, zutatById, ausnahmen, modus).stufe;
   const schrittListe = schritte
     .split('\n')
     .map((s) => s.trim())
@@ -128,7 +125,7 @@ export function RecipeForm() {
                     label={`Menge ${zutatName(z.id)} in Gramm`}
                   />
                   <span className="text-sm text-stone-500">g</span>
-                  <StufenBadge stufe={zutatStufe(zutat, ausnahmen)} klein />
+                  <StufenBadge stufe={zutatStufe(zutat, ausnahmen, modus, z.mengeG / portionen)} klein />
                   <button type="button" onClick={() => setZutaten(zutaten.filter((_, j) => j !== i))} className="px-1 text-stone-400" aria-label="Entfernen">
                     ✕
                   </button>

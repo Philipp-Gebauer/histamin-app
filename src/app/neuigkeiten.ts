@@ -1,4 +1,4 @@
-import { NINA_REZEPTE, REZEPTE } from '../data';
+import { HANNAH_REZEPTE, NINA_REZEPTE, REZEPTE } from '../data';
 import neuigkeitenJson from '../data/neuigkeiten.json';
 import { alsBekannt, type Bekannt, type Stand } from '../domain/neuigkeiten';
 
@@ -7,6 +7,7 @@ export const DIESER_STAND: Stand = {
   eintraege: neuigkeitenJson,
   rezepte: REZEPTE.map((r) => r.id),
   ninaRezepte: NINA_REZEPTE.map((r) => r.id),
+  hannahRezepte: HANNAH_REZEPTE.map((r) => r.id),
 };
 
 const SCHLUESSEL = 'histamin-zuletzt-gesehen';

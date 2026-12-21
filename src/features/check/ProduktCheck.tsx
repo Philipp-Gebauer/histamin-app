@@ -8,11 +8,12 @@ import { zutatenSuche } from '../../data';
 import { bewerteZutaten, zutatStufe } from '../../domain/rating';
 import { erkenneCode, type Produktinfo } from '../../domain/produkt';
 import { erkenneZutat, zerlegeZutatenliste } from '../../domain/search';
-import type { Zutat } from '../../domain/types';
+import { pruefeBegriff } from '../../domain/hannah';
+import type { HistaminStufe, Warnmarke, Zutat } from '../../domain/types';
 
 /** Prüft ein Produkt: per Barcode (Zutatenliste von Open Food Facts) oder abgetippte Zutatenliste. */
 export function ProduktCheck() {
-  const { ausnahmen } = useNutzerdaten();
+  const { ausnahmen, modus } = useNutzerdaten();
   const [text, setText] = useState('');
   const [geprueft, setGeprueft] = useState('');
   const [scannen, setScannen] = useState(false);
@@ -62,11 +63,17 @@ export function ProduktCheck() {
   }
 
   const ergebnisse = zerlegeZutatenliste(geprueft).map((begriff) => {
-    return { begriff, zutat: erkenneZutat(zutatenSuche, begriff) };
+    // Im Modus Hannah zählen auch Stoffe, die keine Zutat der App sind (Sorbit, Molke, Gerstenmalz …)
+    return { begriff, zutat: erkenneZutat(zutatenSuche, begriff), versteckt: modus === 'hannah' ? pruefeBegriff(begriff) : undefined };
   });
+  const versteckt = ergebnisse.flatMap((e) => e.versteckt ?? []);
   const erkannt = ergebnisse.flatMap((e) => (e.zutat ? [e.zutat] : [])) as Zutat[];
-  const gesamt = bewerteZutaten(erkannt, ausnahmen);
-  const unbekannt = ergebnisse.filter((e) => !e.zutat);
+  const bekannt = bewerteZutaten(erkannt, ausnahmen, modus);
+  const gesamt = {
+    stufe: Math.max(bekannt.stufe, ...versteckt.map((v) => v.stufe)) as HistaminStufe,
+    warnmarken: [...new Set<Warnmarke>([...bekannt.warnmarken, ...versteckt.flatMap((v) => v.marken)])],
+  };
+  const unbekannt = ergebnisse.filter((e) => !e.zutat && !e.versteckt);
 
   return (
     <>
@@ -120,7 +127,7 @@ export function ProduktCheck() {
       </Abschnitt>
       {geprueft && (
         <Abschnitt titel="Ergebnis">
-          {erkannt.length === 0 ? (
+          {erkannt.length === 0 && versteckt.length === 0 ? (
             <Leer>Keine Zutat erkannt.</Leer>
           ) : (
             <div className="mb-3 flex items-center gap-2">
@@ -132,7 +139,14 @@ export function ProduktCheck() {
           <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {ergebnisse.map((e, i) => (
               <li key={i} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
-                {e.zutat ? (
+                {e.versteckt ? (
+                  <>
+                    <span>
+                      {e.begriff} <Warnmarken marken={e.versteckt.marken} />
+                    </span>
+                    <StufenBadge stufe={Math.max(e.versteckt.stufe, e.zutat ? zutatStufe(e.zutat, ausnahmen, modus) : 0) as HistaminStufe} klein />
+                  </>
+                ) : e.zutat ? (
                   <>
                     <a href={href('check', 'zutat', e.zutat.id)}>
                       {e.begriff}
@@ -140,7 +154,7 @@ export function ProduktCheck() {
                         <span className="text-stone-400"> → {e.zutat.name}</span>
                       )}
                     </a>
-                    <StufenBadge stufe={zutatStufe(e.zutat, ausnahmen)} klein />
+                    <StufenBadge stufe={zutatStufe(e.zutat, ausnahmen, modus)} klein />
                   </>
                 ) : (
                   <>
@@ -153,7 +167,7 @@ export function ProduktCheck() {
           </ul>
           {unbekannt.length > 0 && (
             <p className="mt-2 text-xs text-stone-500">
-              Nicht erkannte Zutaten sind nicht bewertet. Bei Zusatzstoffen, Aromen und Hefeextrakt lieber vorsichtig sein.
+              Nicht erkannte Zutaten sind nicht bewertet. {modus === 'hannah' ? 'Die Mengen stehen nicht auf der Liste: Was weit vorn steht, ist am meisten drin.' : 'Bei Zusatzstoffen, Aromen und Hefeextrakt lieber vorsichtig sein.'}
             </p>
           )}
         </Abschnitt>

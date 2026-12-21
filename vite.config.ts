@@ -27,6 +27,7 @@ function neuigkeiten(): Plugin {
           eintraege: lies('neuigkeiten.json'),
           rezepte: ids('recipes.json'),
           ninaRezepte: ids('nina-rezepte.json'),
+          hannahRezepte: ids('hannah-rezepte.json'),
         }),
       });
     },
