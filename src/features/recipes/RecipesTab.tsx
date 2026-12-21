@@ -9,6 +9,7 @@ import { Wochenplan } from './Wochenplan';
 import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne, Zeitlinie } from '../../components/ui';
 import { NAEHRWERTE, zutatById, zutatName } from '../../data';
 import { statistik } from '../../domain/learning';
+import { motivFuer } from '../../domain/motiv';
 import { kurzText, naehrwerteProPortion } from '../../domain/naehrwerte';
 import { gleicheAb, passtZumProfil, sortiereAbgleiche, type RezeptAbgleich } from '../../domain/pantry';
 import { filterOptionen, rezeptInfo, sortiereNach, SORTIERUNGEN, type Sortierung } from '../../domain/rezeptfilter';
@@ -246,7 +247,7 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
                   Mit Ersatz: {a.ersatz.map((e) => `${zutatName(e.durch)} statt ${zutatName(e.fuer)}`).join(', ')}
                 </p>
               )}
-              <Zeitlinie anteil={r.minuten / 120} />
+              <Zeitlinie anteil={r.minuten / 120} motiv={motivFuer(r)} />
             </Karte>
           </li>
         );

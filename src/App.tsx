@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
-import { setzeDarstellung, setzeReiter } from './app/darstellung';
+import { setzeDarstellung, setzeSeite } from './app/darstellung';
 import { useMeldung } from './app/meldung';
 import { DIESER_STAND, merkeStand, zuletztGesehen } from './app/neuigkeiten';
 import { navigiere, useRoute } from './app/router';
@@ -11,6 +11,7 @@ import { BottomNav, type Reiter } from './components/BottomNav';
 import { Fehlerschutz } from './components/Fehlerschutz';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
+import { motivFuer } from './domain/motiv';
 import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
 import { CheckTab } from './features/check/CheckTab';
 import { GerichtDetail } from './features/check/GerichtDetail';
@@ -225,7 +226,9 @@ function Rahmen() {
     if (daten.geladen) setzeDarstellung(design, farbschema);
   }, [daten.geladen, design, farbschema]);
   const reiter = reiterFuer(route);
-  useLayoutEffect(() => setzeReiter(reiter), [reiter]);
+  const rezept = route[0] === 'rezept' || route[0] === 'kochen' ? daten.rezeptById.get(route[1]) : undefined;
+  const motiv = rezept && motivFuer(rezept);
+  useLayoutEffect(() => setzeSeite(reiter, motiv), [reiter, motiv]);
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   const main = useRef<HTMLElement>(null);
   const [neuesZu, setNeuesZu] = useState(false);

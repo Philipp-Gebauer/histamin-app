@@ -1,5 +1,13 @@
 [
   {
+    "nr": 12,
+    "datum": "2026-12-21",
+    "punkte": [
+      "Design „Fruit“: Jedes Rezept zeigt seine wichtigste Zutat und nimmt beim Kochen deren Farben an",
+      "Kochmodus: Eine Linie zeigt, wie weit du schon bist (in allen Designs)"
+    ]
+  },
+  {
     "nr": 11,
     "datum": "2026-12-21",
     "punkte": ["Neues Design „Fruit“: jeder Reiter in der Farbe einer Frucht, auszuwählen unter Profil › Darstellung"]

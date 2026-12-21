@@ -197,8 +197,8 @@ export function Chip({ children, aktiv, onClick }: { children: ReactNode; aktiv?
 }
 
 /** Zeit als Linie: Länge = Kochzeit oder Resthaltbarkeit (dann färbt `art`). Die Zahl steht immer auch als Text daneben. */
-export function Zeitlinie({ anteil, art = 'zeit' }: { anteil: number; art?: string }) {
-  return <span className="zeitlinie" data-art={art} style={{ '--anteil': Math.min(1, Math.max(0.02, anteil)) } as CSSProperties} aria-hidden />;
+export function Zeitlinie({ anteil, art = 'zeit', motiv }: { anteil: number; art?: string; /** Bild am Ende der Linie, nur im Design „Fruit“ */ motiv?: string }) {
+  return <span className="zeitlinie" data-art={art} data-motiv={motiv} style={{ '--anteil': Math.min(1, Math.max(0.02, anteil)) } as CSSProperties} aria-hidden />;
 }
 
 /** Farberklärung der Haltbarkeitslinien. */

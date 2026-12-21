@@ -15,18 +15,10 @@ const LEISTE: Record<Design, [string, string]> = {
   fruit: ['#ff7a8c', '#9c2741'],
 };
 
-/** Im Design „Fruit“ hat jeder Reiter die Farbe seiner Frucht (gleiche Werte wie --fleisch in index.css). */
-const FRUCHT: Record<Reiter, [string, string]> = {
-  rezepte: ['#ff7a8c', '#9c2741'],
-  check: ['#bfe35a', '#4b6b16'],
-  vorrat: ['#9aa6ff', '#39419a'],
-  profil: ['#ffab5c', '#93450f'],
-  wissen: ['#ffdc58', '#7a5f06'],
-};
-
 const SCHLUESSEL = 'histamin-darstellung';
 const systemDunkel = window.matchMedia('(prefers-color-scheme: dark)');
 let reiter: Reiter = 'rezepte';
+let motiv: string | undefined;
 let aktuell: { design: Design; farbschema: Farbschema } = { design: 'klassisch', farbschema: 'system' };
 try {
   // Letzte Wahl gleich übernehmen, sonst blitzt bis zum Laden des Profils das klassische Design auf
@@ -41,15 +33,23 @@ function anwenden() {
   html.dataset.design = aktuell.design;
   html.dataset.dunkel = String(dunkel);
   html.dataset.reiter = reiter;
-  const farbe = (aktuell.design === 'fruit' ? FRUCHT[reiter] : (LEISTE[aktuell.design] ?? LEISTE.klassisch))[dunkel ? 1 : 0];
+  if (motiv) html.dataset.motiv = motiv;
+  else delete html.dataset.motiv;
+  let farbe = (LEISTE[aktuell.design] ?? LEISTE.klassisch)[dunkel ? 1 : 0];
+  if (aktuell.design === 'fruit') {
+    // Kopffarbe des Reiters bzw. Rezepts aus dem CSS; im Dunkeln ist sie beim Rezept gemischt, dann der Grundton
+    const kopf = getComputedStyle(html).getPropertyValue(motiv && !dunkel ? '--m-kopf' : '--fleisch').trim();
+    farbe = kopf.startsWith('#') ? kopf : dunkel ? '#1b1321' : farbe;
+  }
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', farbe);
 }
 
 systemDunkel.addEventListener('change', anwenden);
 
-/** Aktiver Reiter, für die Fruchtfarben. */
-export function setzeReiter(neu: Reiter): void {
+/** Aktiver Reiter und, auf Rezeptseiten und im Kochmodus, das Motiv des Rezepts (für das Design „Fruit“). */
+export function setzeSeite(neu: Reiter, neuesMotiv?: string): void {
   reiter = neu;
+  motiv = neuesMotiv;
   anwenden();
 }
 

@@ -358,6 +358,7 @@ function Darstellung() {
       {design === 'fruit' && (
         <p className="mt-1 text-xs text-stone-500">
           Jeder Reiter ist eine gut verträgliche Frucht: Wassermelone, Apfel, Heidelbeere, Aprikose und Honigmelone.
+          Rezepte zeigen beim Kochen ihre wichtigste Zutat.
         </p>
       )}
       {design === 'zeitlinie' && (

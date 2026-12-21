@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { menge } from '../../app/bewertung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href, navigiere } from '../../app/router';
-import { Knopf, Kopf, Leer } from '../../components/ui';
+import { Knopf, Kopf, Leer, Zeitlinie } from '../../components/ui';
 import { zutatName } from '../../data';
 import { minutenAusSchritt, zeitText } from '../../domain/kochen';
 
@@ -148,9 +148,12 @@ export function Kochmodus({ id, portionen }: { id: string; portionen?: string })
           </ul>
         )}
 
-        <p className="text-sm font-medium text-stone-500">
-          Schritt {schritt + 1} von {rezept.schritte.length}
-        </p>
+        <div>
+          <p className="text-sm font-medium text-stone-500">
+            Schritt {schritt + 1} von {rezept.schritte.length}
+          </p>
+          <Zeitlinie anteil={(schritt + 1) / rezept.schritte.length} />
+        </div>
         <p className="min-h-40 text-2xl leading-snug">{text}</p>
 
         {minuten !== undefined && !timer && (

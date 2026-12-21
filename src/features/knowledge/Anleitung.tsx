@@ -43,7 +43,7 @@ export function Anleitung() {
           </li>
           <li>
             <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“, „Zeitlinie“ (Heidelbeere und Kohlrabi) oder „Fruit“ (jeder
-            Reiter eine bunte Frucht), hell, dunkel oder wie das Handy.
+            Reiter eine bunte Frucht, jedes Rezept in den Farben seiner wichtigsten Zutat), hell, dunkel oder wie das Handy.
           </li>
         </ul>
       </Punkt>

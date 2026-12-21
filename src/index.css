@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './motive.css';
 
 /* Fläche für Karten, Felder und Listen (statt bg-white, damit der Dunkelmodus sie umfärben kann). */
 @theme {
@@ -88,6 +89,7 @@ body {
   --color-red-800: #f6b4b4;
   --color-red-900: #f9caca;
 
+  --color-sky-50: #10273a;
   --color-sky-700: #8cc8f0;
   --color-sky-900: #c3e2f7;
   --color-violet-700: #cdb4ff;
@@ -600,8 +602,7 @@ body {
   left: calc((100% - 1.5rem) * var(--anteil));
   width: 1.5rem;
   height: 1.5rem;
-  background: var(--obst-rezepte) center / contain no-repeat;
-  transform: rotate(-14deg);
+  background: var(--bild, var(--obst-rezepte)) center / contain no-repeat;
 }
 
 /* Leiste unten: gezeichnete Früchte, der aktive Reiter in seiner Fruchtfarbe */
@@ -627,7 +628,7 @@ body {
   background: center / contain no-repeat;
 }
 :root[data-design='fruit'] .nav a:nth-child(1) .nav-icon {
-  background-image: var(--obst-rezepte);
+  background-image: var(--bild, var(--obst-rezepte));
 }
 :root[data-design='fruit'] .nav a:nth-child(2) .nav-icon {
   background-image: var(--obst-check);
@@ -647,4 +648,45 @@ body {
 }
 :root[data-design='fruit'] .kopf .text-stone-300 {
   opacity: 0.3;
+}
+
+/* Rezeptseite und Kochmodus: Farben und Bild der wichtigsten Zutat (data-motiv, Werte in motive.css).
+   Nur drei Farben je Motiv, alles Übrige ist gemischt. */
+:root[data-design='fruit'][data-motiv][data-reiter] {
+  --fleisch: var(--m-kopf);
+  --schale: var(--m-schale);
+  --zeit: var(--m-schale);
+  --kerne: none;
+  --color-teal-700: var(--m-akzent);
+  --color-teal-800: color-mix(in srgb, var(--m-akzent) 82%, black);
+  --color-teal-900: var(--color-teal-800);
+}
+:root[data-design='fruit'][data-motiv][data-reiter]:not([data-dunkel='true']) {
+  --color-stone-50: color-mix(in srgb, var(--m-kopf) 10%, white);
+  --color-teal-50: color-mix(in srgb, var(--m-kopf) 28%, white);
+}
+:root[data-design='fruit'][data-motiv][data-reiter][data-dunkel='true'] {
+  --fleisch: color-mix(in srgb, var(--m-schale) 55%, #1b1321);
+  --akzent-hell: color-mix(in srgb, var(--m-kopf) 75%, white);
+  --color-teal-900: var(--akzent-hell);
+  --zeit: var(--akzent-hell);
+}
+:root[data-design='fruit'] .zeitlinie[data-motiv] {
+  --zeit: var(--m-schale);
+}
+/* Die Zutat liegt mitten auf der Schale */
+:root[data-design='fruit'][data-motiv] .kopf {
+  margin-bottom: 1.5rem;
+}
+:root[data-design='fruit'][data-motiv] .kopf::after {
+  position: absolute;
+  bottom: -1.375rem;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  background: var(--bild) center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgb(43 24 51 / 0.25));
+  transform: translateX(-50%);
+  content: '';
+  pointer-events: none;
 }
