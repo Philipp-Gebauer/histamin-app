@@ -57,6 +57,10 @@ export function Anleitung() {
             im Rezept).
           </li>
           <li>
+            Das <b>Filter-Symbol</b> neben der Suche grenzt weiter ein: Kochdauer, Histamin-Stufe, Ernährung, Eiweiß und
+            Kalorien, vorzukochen, nicht scharf oder ohne Alkohol. Aktive Filter stehen unter der Suche, Antippen entfernt sie.
+          </li>
+          <li>
             Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
           </li>
           <li>

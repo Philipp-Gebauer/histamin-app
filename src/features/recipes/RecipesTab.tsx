@@ -1,29 +1,42 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { bewerteRezept, MAHLZEIT_TEXT, TAG_TEXT } from '../../app/bewertung';
+import { useGemerkt } from '../../app/gemerkt';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
+import { FilterAuswahl, FilterKnopf } from './FilterAuswahl';
 import { Wochenplan } from './Wochenplan';
 import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne } from '../../components/ui';
-import { NAEHRWERTE, zutatName } from '../../data';
+import { NAEHRWERTE, zutatById, zutatName } from '../../data';
 import { statistik } from '../../domain/learning';
 import { kurzText, naehrwerteProPortion } from '../../domain/naehrwerte';
 import { gleicheAb, passtZumProfil, sortiereAbgleiche, type RezeptAbgleich } from '../../domain/pantry';
+import { filterOptionen, rezeptInfo } from '../../domain/rezeptfilter';
 import { normalisiere } from '../../domain/search';
-import type { Mahlzeit } from '../../domain/types';
+import type { Mahlzeit, Rezept } from '../../domain/types';
 
 const MAHLZEITEN: (Mahlzeit | 'alle')[] = ['alle', 'fruehstueck', 'mittag', 'abend', 'snack'];
 
 export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'wochenplan' }) {
   const daten = useNutzerdaten();
-  const [mahlzeit, setMahlzeit] = useState<Mahlzeit | 'alle'>('alle');
-  const [text, setText] = useState('');
+  const [mahlzeit, setMahlzeit] = useGemerkt<Mahlzeit | 'alle'>('rezepte-mahlzeit', 'alle');
+  const [text, setText] = useGemerkt('rezepte-text', '');
+  const [filter, setFilter] = useGemerkt<string[]>('rezepte-filter', []);
+  const [filterOffen, setFilterOffen] = useState(false);
+  const filterZu = useCallback(() => setFilterOffen(false), []);
+  const aktiveFilter = filterOptionen(filter);
   const [unpassendZeigen, setUnpassendZeigen] = useState(false);
-  const [nurFavoriten, setNurFavoriten] = useState(false);
-  const [ninaChip, setNinaChip] = useState(false);
+  const [nurFavoriten, setNurFavoriten] = useGemerkt('rezepte-favoriten', false);
+  const [ninaChip, setNinaChip] = useGemerkt('rezepte-nina', false);
   const nurNina = ninaChip && !!daten.profil.ninaAn;
 
   const { kochbar, fast, weitere, unpassend } = useMemo(() => {
     const q = normalisiere(text);
+    const optionen = filterOptionen(filter);
+    const passtZumFilter = (r: Rezept) => {
+      if (optionen.length === 0) return true;
+      const info = rezeptInfo(r, zutatById, NAEHRWERTE, daten.ausnahmen);
+      return optionen.every((o) => o.passt(info));
+    };
     const gefiltert = daten.alleRezepte.filter(
       (r) =>
         (mahlzeit === 'alle' || r.mahlzeit === mahlzeit) &&
@@ -32,7 +45,8 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
         (!q ||
           normalisiere(r.titel).includes(q) ||
           r.tags.some((t) => normalisiere(TAG_TEXT[t] ?? t).startsWith(q)) ||
-          r.zutaten.some((z) => normalisiere(zutatName(z.id)).includes(q))),
+          r.zutaten.some((z) => normalisiere(zutatName(z.id)).includes(q))) &&
+        passtZumFilter(r),
     );
     const passend: RezeptAbgleich[] = [];
     const unpassend: RezeptAbgleich[] = [];
@@ -47,7 +61,9 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       weitere: sortiert.filter((a) => a.status === 'fehlt'),
       unpassend: sortiereAbgleiche(unpassend, info),
     };
-  }, [daten, mahlzeit, text, nurFavoriten, nurNina]);
+  }, [daten, mahlzeit, text, nurFavoriten, nurNina, filter]);
+
+  const treffer = kochbar.length + fast.length + weitere.length;
 
   const vorratLeer = daten.vorrat.size === 0;
 
@@ -74,6 +90,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       ) : (
         <>
       <div className="space-y-2 px-4 pt-3">
+        <div className="flex gap-2">
         <input
           type="search"
           value={text}
@@ -81,6 +98,8 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
           placeholder="Rezept, Zutat oder z. B. „vegan“ …"
           className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
         />
+        <FilterKnopf anzahl={aktiveFilter.length} onClick={() => setFilterOffen(true)} />
+        </div>
         <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
           {MAHLZEITEN.map((m) => (
             <Chip key={m} aktiv={mahlzeit === m} onClick={() => setMahlzeit(m)}>
@@ -99,7 +118,17 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
             <Chip>⏳ Aufbrauchen</Chip>
           </a>
         </div>
+        {aktiveFilter.length > 0 && (
+          <div className="flex flex-wrap gap-x-3 text-sm text-teal-800" aria-label="Aktive Filter">
+            {aktiveFilter.map((o) => (
+              <button key={o.id} type="button" className="min-h-9" onClick={() => setFilter(filter.filter((f) => f !== o.id))} aria-label={`Filter ${o.text} entfernen`}>
+                {o.text} ✕
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+      {filterOffen && <FilterAuswahl aktiv={filter} treffer={treffer} onAendern={setFilter} onZu={filterZu} />}
 
       {vorratLeer && (
         <Abschnitt>
@@ -127,9 +156,9 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
           <Liste abgleiche={weitere} />
         </Abschnitt>
       )}
-      {kochbar.length + fast.length + weitere.length === 0 && (
+      {treffer === 0 && (
         <Abschnitt>
-          <Leer>Keine passenden Rezepte gefunden.</Leer>
+          <Leer>Keine passenden Rezepte gefunden.{aktiveFilter.length > 0 && ' Nimm einen Filter weg, dann werden es mehr.'}</Leer>
         </Abschnitt>
       )}
 
