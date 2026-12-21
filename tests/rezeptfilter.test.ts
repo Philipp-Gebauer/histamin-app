@@ -3,7 +3,7 @@ import foodsJson from '../src/data/foods.json';
 import naehrwerteJson from '../src/data/naehrwerte.json';
 import ninaJson from '../src/data/nina-rezepte.json';
 import recipesJson from '../src/data/recipes.json';
-import { FILTER_GRUPPEN, filterOptionen, filterUmschalten, rezeptInfo } from '../src/domain/rezeptfilter';
+import { FILTER_GRUPPEN, filterOptionen, filterUmschalten, rezeptInfo, sortiereNach } from '../src/domain/rezeptfilter';
 import type { Rezept, Zutat } from '../src/domain/types';
 
 const zutatById = new Map((foodsJson as Zutat[]).map((z) => [z.id, z]));
@@ -18,7 +18,7 @@ const passt = (filter: string, r: Rezept) => filterOptionen([filter])[0].passt(r
 
 describe('Rezeptfilter', () => {
   it('jede Option findet etwas, aber nicht alles', () => {
-    for (const o of FILTER_GRUPPEN.flatMap((g) => g.optionen)) {
+    for (const o of FILTER_GRUPPEN.flatMap((g) => g.optionen).filter((o) => o.id !== 'neu')) {
       expect(finde(o.id).length, o.id).toBeGreaterThan(0);
       expect(finde(o.id).length, o.id).toBeLessThan(alle.length);
     }
@@ -45,5 +45,23 @@ describe('Rezeptfilter', () => {
   it('achtet auf Zutaten, nicht nur auf die Angabe am Rezept', () => {
     expect(passt('nicht-scharf', eigenes('reis', 'chili'))).toBe(false);
     expect(passt('ohne-alkohol', eigenes('reis', 'weisswein'))).toBe(false);
+  });
+});
+
+describe('Sortieren und „noch nie gekocht“', () => {
+  const info = (r: Rezept) => rezeptInfo(r, zutatById, naehrwerteJson, {});
+  it('sortiert nach Dauer, Eiweiß und Kalorien', () => {
+    const zeit = sortiereNach(alle, 'zeit', info).map((r) => r.minuten);
+    expect(zeit).toEqual([...zeit].sort((a, b) => a - b));
+    const eiweiss = sortiereNach(alle, 'eiweiss', info).map((r) => info(r).eiweiss);
+    expect(eiweiss[0]).toBe(Math.max(...eiweiss));
+    const kcal = sortiereNach(alle, 'kcal', info).map((r) => info(r).kcal);
+    expect(kcal[0]).toBe(Math.min(...kcal));
+    expect(sortiereNach(alle, 'empfohlen', info)).toBe(alle);
+  });
+  it('blendet Gekochtes aus', () => {
+    const [neu] = filterOptionen(['neu']);
+    expect(neu.passt(rezeptInfo(alle[0], zutatById, naehrwerteJson, {}, true))).toBe(false);
+    expect(neu.passt(info(alle[0]))).toBe(true);
   });
 });

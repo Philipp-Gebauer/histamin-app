@@ -9,6 +9,8 @@ export interface RezeptInfo {
   stufe: number;
   kcal: number;
   eiweiss: number;
+  /** Schon bewertet oder im Wochenplan als gekocht abgehakt. */
+  gekocht: boolean;
 }
 
 export function rezeptInfo(
@@ -16,10 +18,11 @@ export function rezeptInfo(
   zutatById: Map<string, Zutat>,
   naehrwerte: Record<string, ZutatNaehrwerte>,
   ausnahmen: Ausnahmen,
+  gekocht = false,
 ): RezeptInfo {
   const pflicht = rezept.zutaten.flatMap((z) => (z.optional ? [] : (zutatById.get(z.id) ?? [])));
   const { kcal, eiweiss } = naehrwerteProPortion(rezept, naehrwerte);
-  return { rezept, pflicht, stufe: Math.max(0, ...pflicht.map((z) => zutatStufe(z, ausnahmen))), kcal, eiweiss };
+  return { rezept, pflicht, stufe: Math.max(0, ...pflicht.map((z) => zutatStufe(z, ausnahmen))), kcal, eiweiss, gekocht };
 }
 
 const FLEISCH_FISCH = new Set(['Fleisch', 'Fisch & Meeresfrüchte']);
@@ -98,6 +101,7 @@ export const FILTER_GRUPPEN: Filtergruppe[] = [
   {
     titel: 'Außerdem',
     optionen: [
+      { id: 'neu', text: 'noch nie gekocht', passt: (i) => !i.gekocht },
       { id: 'vorkochen', text: 'gut vorzukochen', passt: hatTag('vorkochen') },
       { id: 'suess', text: 'Süßes & Backen', passt: hatTag('suess', 'backen') },
       { id: 'nicht-scharf', text: 'nicht scharf', passt: ohne('scharf', SCHARF) },
@@ -105,6 +109,28 @@ export const FILTER_GRUPPEN: Filtergruppe[] = [
     ],
   },
 ];
+
+export type Sortierung = 'empfohlen' | 'zeit' | 'eiweiss' | 'kcal';
+
+export const SORTIERUNGEN: { id: Sortierung; text: string }[] = [
+  { id: 'empfohlen', text: 'Empfohlen' },
+  { id: 'zeit', text: 'Schnellste' },
+  { id: 'eiweiss', text: 'Meistes Eiweiß' },
+  { id: 'kcal', text: 'Wenigste Kalorien' },
+];
+
+/** Sortiert nach Wahl; bei Gleichstand (und bei „Empfohlen“) bleibt die bisherige Reihenfolge. */
+export function sortiereNach<T>(liste: T[], art: Sortierung, info: (t: T) => Pick<RezeptInfo, 'rezept' | 'kcal' | 'eiweiss'>): T[] {
+  if (art === 'empfohlen') return liste;
+  const wert = (t: T) => {
+    const i = info(t);
+    return art === 'zeit' ? i.rezept.minuten : art === 'kcal' ? i.kcal : -i.eiweiss;
+  };
+  return liste
+    .map((t) => ({ t, w: wert(t) }))
+    .sort((a, b) => a.w - b.w)
+    .map((x) => x.t);
+}
 
 const OPTIONEN = new Map(FILTER_GRUPPEN.flatMap((g) => g.optionen.map((o) => [o.id, o] as const)));
 

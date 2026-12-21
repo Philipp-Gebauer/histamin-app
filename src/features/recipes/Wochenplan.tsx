@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
+import { sucheRezepte } from '../../app/rezeptsuche';
 import { href } from '../../app/router';
 import { Abschnitt, Knopf, Leer } from '../../components/ui';
 import { NAEHRWERTE, zutatName } from '../../data';
@@ -8,7 +9,6 @@ import { aufEinkaufsliste, db, planHinzufuegen } from '../../db/dexie';
 import { mengeText } from '../../domain/mengen';
 import { kurzText, naehrwerteProPortion, summiere } from '../../domain/naehrwerte';
 import { passtZumProfil } from '../../domain/pantry';
-import { normalisiere } from '../../domain/search';
 import type { Rezept } from '../../domain/types';
 import { naechsteTage, tagText, wochenBedarf } from '../../domain/wochenplan';
 
@@ -22,8 +22,7 @@ function RezeptWahl({ tag, auswahl, favoriten }: { tag: string; auswahl: Rezept[
         + Rezept planen
       </button>
     );
-  const q = normalisiere(text);
-  const treffer = (q ? auswahl.filter((r) => normalisiere(r.titel).includes(q)) : [...auswahl].sort((a, b) => Number(favoriten.has(b.id)) - Number(favoriten.has(a.id)))).slice(0, 8);
+  const treffer = (text.trim() ? sucheRezepte(auswahl, text) : [...auswahl].sort((a, b) => Number(favoriten.has(b.id)) - Number(favoriten.has(a.id)))).slice(0, 8);
   const schliessen = () => {
     setOffen(false);
     setText('');

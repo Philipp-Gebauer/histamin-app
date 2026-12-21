@@ -43,6 +43,10 @@ export interface Rezept {
   tags: string[];
   /** Nur im Nina-Modus sichtbar: nicht auf Histamin ausgerichtet. */
   nina?: true;
+  /** Aus Ninas Sammlung, aber histaminarm: für alle sichtbar, erscheint auch unter „Nur Nina“. */
+  histaminarm?: true;
+  /** ID des Rezepts, von dem dies eine histaminarme Variante ist. */
+  varianteVon?: string;
   /** Woher die Idee stammt, z. B. „ZEITmagazin“. */
   vorlage?: string;
 }

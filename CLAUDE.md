@@ -140,6 +140,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Tortellini: Warnung, gekaufte Füllungen enthalten oft Rohschinken oder
   gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
 - Nina-Rezepte (`src/data/nina-rezepte.json`, nur im Nina-Modus sichtbar) sind von den Histamin-, Mild- und Erbsen-Regeln ausgenommen.
+- Histaminarme Rezepte aus Ninas Sammlung liegen in `recipes.json`: unverändert Verträgliches mit `histaminarm: true`, Umbauten als eigenes Rezept mit `varianteVon: <id des Originals>` (Links auf der Rezeptseite). In privaten Rezeptdateien macht `histaminarm: true` ein Rezept ohne Nina-Modus sichtbar.
 - Rezepte aus gekauften Büchern nie ins Repo: Sie liegen in `*.local.json` (Format `Rezeptpaket`, `src/domain/rezeptpaket.ts`) und werden per „Daten importieren“ übernommen.
 - Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
 
@@ -165,6 +166,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
   oder geänderten Feature im selben Commit mit aktualisieren.
 - Bei jedem Update mit sichtbarer Änderung oben in `src/data/neuigkeiten.json` einen Eintrag mit der nächsten `nr`
   ergänzen (kurz, für die Familie verständlich). Neue Rezepte NICHT eintragen, die App zählt sie selbst.
+- Zutaten heißen so, wie man sie im Alltag nennt („Ei“ statt „Hühnerei“); weitere Suchwörter und Oberbegriffe stehen in `src/data/suchbegriffe.json`.
 - Jede neue Zutat braucht Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
 
 ## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)

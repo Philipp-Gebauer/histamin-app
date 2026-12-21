@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Chip, Knopf } from '../../components/ui';
-import { FILTER_GRUPPEN, filterUmschalten } from '../../domain/rezeptfilter';
+import { FILTER_GRUPPEN, filterUmschalten, SORTIERUNGEN, type Sortierung } from '../../domain/rezeptfilter';
 
 export function FilterKnopf({ anzahl, onClick }: { anzahl: number; onClick: () => void }) {
   return (
@@ -30,11 +30,15 @@ export function FilterKnopf({ anzahl, onClick }: { anzahl: number; onClick: () =
 export function FilterAuswahl({
   aktiv,
   treffer,
+  sortierung,
+  onSortierung,
   onAendern,
   onZu,
 }: {
   aktiv: string[];
   treffer: number;
+  sortierung: Sortierung;
+  onSortierung: (neu: Sortierung) => void;
   onAendern: (neu: string[]) => void;
   onZu: () => void;
 }) {
@@ -49,17 +53,27 @@ export function FilterAuswahl({
       <div
         role="dialog"
         aria-modal="true"
-        aria-label="Rezepte filtern"
+        aria-label="Rezepte sortieren und filtern"
         className="flex max-h-[85%] w-full max-w-lg flex-col rounded-t-2xl bg-flaeche shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 pt-4">
-          <h2 className="text-lg font-semibold">Filter</h2>
+          <h2 className="text-lg font-semibold">Sortieren & filtern</h2>
           <button type="button" onClick={onZu} className="h-10 w-10 text-stone-500" aria-label="Schließen">
             ✕
           </button>
         </div>
         <div className="space-y-4 overflow-y-auto px-4 py-2">
+          <div role="group" aria-label="Sortieren">
+            <p className="mb-2 text-sm font-medium text-stone-600">Sortieren</p>
+            <div className="flex flex-wrap gap-2">
+              {SORTIERUNGEN.map((s) => (
+                <Chip key={s.id} aktiv={sortierung === s.id} onClick={() => onSortierung(s.id)}>
+                  {s.text}
+                </Chip>
+              ))}
+            </div>
+          </div>
           {FILTER_GRUPPEN.map((g) => (
             <div key={g.titel} role="group" aria-label={g.titel}>
               <p className="mb-2 text-sm font-medium text-stone-600">{g.titel}</p>
@@ -74,7 +88,12 @@ export function FilterAuswahl({
           ))}
         </div>
         <div className="flex items-center gap-2 border-t border-stone-200 px-4 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3">
-          <Knopf art="leise" disabled={aktiv.length === 0} onClick={() => onAendern([])}>
+          <Knopf art="leise" disabled={aktiv.length === 0 && sortierung === 'empfohlen'}
+            onClick={() => {
+              onAendern([]);
+              onSortierung('empfohlen');
+            }}
+         >
             Zurücksetzen
           </Knopf>
           <Knopf className="flex-1" onClick={onZu}>

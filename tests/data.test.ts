@@ -177,6 +177,15 @@ describe('dishes.json', () => {
     }
   });
 
+  it('verknüpft histaminarme Varianten mit einem vorhandenen Original', () => {
+    const varianten = recipes.filter((r) => r.varianteVon);
+    expect(varianten.length).toBeGreaterThan(40);
+    const originale = new Set(nina.map((r) => r.id));
+    for (const r of varianten) expect(originale.has(r.varianteVon!), `${r.id} → ${r.varianteVon}`).toBe(true);
+    for (const r of recipes) expect(r.nina, r.id).toBeUndefined();
+    for (const r of nina) expect(r.histaminarm, r.id).toBeUndefined();
+  });
+
   it('verweist bei Alternativen nur auf vorhandene Rezepte oder Gerichte', () => {
     for (const g of dishes) {
       for (const a of g.alternativen) {

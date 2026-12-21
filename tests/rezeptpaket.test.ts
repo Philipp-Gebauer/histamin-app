@@ -30,6 +30,12 @@ describe('Rezeptpaket', () => {
     for (const x of [null, 1, [], {}]) expect(istRezeptpaket(x)).toBe(false);
   });
 
+  it('zeigt nur als histaminarm markierte Rezepte auch ohne Nina-Modus', () => {
+    const { rezepte } = lese([rezept('buch1'), rezept('buch2', { histaminarm: true, varianteVon: 'buch1' })]);
+    expect(rezepte.map((r) => r.nina)).toEqual([true, undefined]);
+    expect(rezepte[1].varianteVon).toBe('buch1');
+  });
+
   it('lässt Eingebautes, Unbekanntes und Kaputtes aus', () => {
     const r = lese([
       rezept('gut'),

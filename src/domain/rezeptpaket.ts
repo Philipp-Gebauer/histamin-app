@@ -2,7 +2,8 @@ import type { Rezept } from './types';
 
 /**
  * Private Rezeptdatei (z. B. aus gekauften Kochbüchern): wird von Hand weitergegeben und importiert,
- * weil App und Code öffentlich sind. Erscheint im Nina-Modus wie die eingebauten Nina-Rezepte.
+ * weil App und Code öffentlich sind. Erscheint im Nina-Modus wie die eingebauten Nina-Rezepte;
+ * als `histaminarm` markierte Rezepte sind immer sichtbar.
  */
 export interface Rezeptpaket {
   app: 'histamin-app';
@@ -14,7 +15,6 @@ export interface Rezeptpaket {
 }
 
 export interface PrivatesRezept extends Rezept {
-  nina: true;
   paket: string;
 }
 
@@ -53,6 +53,6 @@ export function lesePaket(
 ): { rezepte: PrivatesRezept[]; ausgelassen: number } {
   const rezepte = p.rezepte
     .filter((r) => istRezept(r) && !rezeptEingebaut(r.id) && r.zutaten.every((z) => zutatBekannt(z.id)))
-    .map((r) => ({ ...r, nina: true as const, paket: p.paket }));
+    .map((r) => ({ ...r, nina: r.histaminarm ? undefined : (true as const), paket: p.paket }));
   return { rezepte, ausgelassen: p.rezepte.length - rezepte.length };
 }

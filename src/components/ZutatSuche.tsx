@@ -15,7 +15,7 @@ interface Props {
 export function ZutatSuche({ onWahl, platzhalter = 'Zutat suchen …', ausnahmen = {}, ausblenden }: Props) {
   const [text, setText] = useState('');
   const treffer = zutatenSuche
-    .suche(text, 8)
+    .suche(text, 12)
     .flatMap((t) => (t.art === 'zutat' ? [t.zutat] : []))
     .filter((z) => !ausblenden?.has(z.id));
 
@@ -29,6 +29,11 @@ export function ZutatSuche({ onWahl, platzhalter = 'Zutat suchen …', ausnahmen
         className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base outline-none focus:border-teal-600"
         enterKeyHint="search"
       />
+      {treffer.length === 0 && text.trim().length >= 3 && (
+        <p className="absolute inset-x-0 top-full z-20 mt-1 rounded-lg border border-stone-200 bg-flaeche px-3 py-2 text-sm text-stone-600 shadow-lg">
+          Nichts Passendes gefunden. Versuch ein allgemeineres Wort, z. B. „Käse“ oder „Nüsse“.
+        </p>
+      )}
       {treffer.length > 0 && (
         <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-lg border border-stone-200 bg-flaeche shadow-lg">
           {treffer.map((z) => (

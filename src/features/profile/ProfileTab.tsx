@@ -470,13 +470,22 @@ function Daten() {
       return;
     }
     await speichereRezeptpaket(p.paket, rezepte);
+    // Histaminarme Rezepte aus der Datei sieht jeder, die übrigen nur im Nina-Modus
+    const nurNina = rezepte.filter((r) => r.nina).length;
+    const fuerAlle = rezepte.length - nurNina;
     let ninaAn = !!profil.ninaAn;
-    if (!ninaAn && window.confirm(`${rezepte.length} Rezepte gespeichert. Sie erscheinen nur im Nina-Modus und sind nicht auf Histamin ausgerichtet. Nina-Modus jetzt einschalten?`)) {
+    if (
+      !ninaAn &&
+      nurNina > 0 &&
+      window.confirm(
+        `${rezepte.length} Rezepte gespeichert. ${nurNina} davon sind nicht auf Histamin ausgerichtet und erscheinen nur im Nina-Modus. Nina-Modus jetzt einschalten?`,
+      )
+    ) {
       await speichereProfil({ ninaAn: true });
       ninaAn = true;
     }
     setMeldung(
-      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : '. Sichtbar werden sie, wenn du oben den Nina-Modus einschaltest.'}` +
+      `${rezepte.length} Rezepte übernommen${ninaAn ? ', du findest sie im Reiter Rezepte unter „Nur Nina“.' : `. ${fuerAlle} histaminarme siehst du sofort im Reiter Rezepte${nurNina > 0 ? `, die übrigen ${nurNina}, wenn du oben den Nina-Modus einschaltest` : ''}.`}` +
         (ausgelassen > 0 ? ` ${ausgelassen} ausgelassen (schon in der App oder die App ist noch nicht aktuell).` : ''),
     );
   }

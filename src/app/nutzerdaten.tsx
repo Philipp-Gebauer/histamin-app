@@ -159,9 +159,12 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
 
   const wert = useMemo<Nutzerdaten>(() => {
     // Kommt ein privates Rezept später fest in die App, gilt das eingebaute
-    const nina = [...NINA_REZEPTE, ...roh.privateRezepte.filter((r) => !NINA_REZEPTE.some((n) => n.id === r.id))];
-    const alleRezepte = [...REZEPTE, ...(roh.profil.ninaAn ? nina : []), ...roh.eigeneRezepte];
-    const rezeptById = new Map([...REZEPTE, ...nina, ...roh.eigeneRezepte].map((r) => [r.id, r]));
+    const fest = new Set([...REZEPTE, ...NINA_REZEPTE].map((r) => r.id));
+    const privat = roh.privateRezepte.filter((r) => !fest.has(r.id));
+    const nina = [...NINA_REZEPTE, ...privat.filter((r) => r.nina)];
+    const basis = [...REZEPTE, ...privat.filter((r) => !r.nina)];
+    const alleRezepte = [...basis, ...(roh.profil.ninaAn ? nina : []), ...roh.eigeneRezepte];
+    const rezeptById = new Map([...basis, ...nina, ...roh.eigeneRezepte].map((r) => [r.id, r]));
     const feedbackNachZiel = gruppiereNachZiel(roh.feedback);
     const persoenlich = new Map<string, number>();
     for (const r of alleRezepte) {

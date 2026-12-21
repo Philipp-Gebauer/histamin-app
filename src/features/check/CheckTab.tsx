@@ -41,12 +41,12 @@ export function CheckTab() {
               className="w-full rounded-lg border border-stone-300 bg-flaeche px-3 py-2 text-base"
               autoFocus
             />
-            <p className="mt-1 text-xs text-stone-500">Tippfehler und andere Namen (Möhre, Topfen …) werden erkannt.</p>
+            <p className="mt-1 text-xs text-stone-500">Einfach so eingeben, wie du es nennst: auch Mehrzahl, andere Namen, Oberbegriffe („Nüsse“) und Tippfehler.</p>
           </Abschnitt>
           {text.trim().length >= 2 ? (
             <Abschnitt titel="Ergebnisse">
               {treffer.length === 0 ? (
-                <Leer>Nichts gefunden. Probier einen anderen Namen.</Leer>
+                <Leer>Nichts gefunden. Versuch ein allgemeineres Wort, z. B. „Käse“ oder „Nüsse“.</Leer>
               ) : (
                 <ul className="space-y-2">
                   {treffer.map((t) =>

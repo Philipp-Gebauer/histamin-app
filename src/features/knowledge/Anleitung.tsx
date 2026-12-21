@@ -39,7 +39,7 @@ export function Anleitung() {
           <li>
             <b>Nina-Modus:</b> zeigt zusätzlich Rezepte, die nicht histaminarm sind. Sie tragen die Markierung „Nina“; alles
             andere in der App bleibt gleich. Mit „Nur Nina“ im Reiter Rezepte siehst du nur diese. Wer auf Histamin achten
-            muss, lässt ihn aus.
+            muss, lässt ihn aus. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
           </li>
           <li>
             <b>Darstellung:</b> Design „Klassisch“ oder „Frisch &amp; ruhig“, hell, dunkel oder wie das Handy.
@@ -53,12 +53,13 @@ export function Anleitung() {
             Reiter <b>Rezepte</b>: oben „Jetzt kochbar“ (alles im Vorrat), darunter „Fast kochbar“ (1–2 Zutaten fehlen).
           </li>
           <li>
-            Suche nach Rezept, Zutat oder Art (z. B. „vegan“, „schnell“, „backen“), Filter nach Mahlzeit und Favoriten (Stern
+            Suche nach Rezept, Zutat oder Art, auch mit mehreren Wörtern (z. B. „Reis Huhn“, „vegan backen“), Filter nach Mahlzeit und Favoriten (Stern
             im Rezept).
           </li>
           <li>
             Das <b>Filter-Symbol</b> neben der Suche grenzt weiter ein: Kochdauer, Histamin-Stufe, Ernährung, Eiweiß und
-            Kalorien, vorzukochen, nicht scharf oder ohne Alkohol. Aktive Filter stehen unter der Suche, Antippen entfernt sie.
+            Kalorien, vorzukochen, nicht scharf, ohne Alkohol oder <b>noch nie gekocht</b>. Dort stellst du auch die{' '}
+            <b>Reihenfolge</b> ein: Schnellste, meistes Eiweiß oder wenigste Kalorien zuerst. Aktive Filter stehen unter der Suche, Antippen entfernt sie.
           </li>
           <li>
             Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
@@ -171,8 +172,8 @@ export function Anleitung() {
           </li>
           <li>
             <b>Rezeptdatei bekommen?</b> Auf dem Handy speichern (iPhone: Teilen › „In Dateien sichern“), dann Profil ›
-            „Daten importieren“ und die Datei auswählen. Deine eigenen Angaben bleiben unverändert, die Rezepte erscheinen
-            im Nina-Modus. Bitte nicht öffentlich weitergeben.
+            „Daten importieren“ und die Datei auswählen. Deine eigenen Angaben bleiben unverändert. Histaminarme
+            Rezepte erscheinen sofort, die übrigen im Nina-Modus. Eine neuere Datei ersetzt die alte. Bitte nicht öffentlich weitergeben.
           </li>
         </ul>
       </Punkt>

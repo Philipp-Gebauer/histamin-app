@@ -58,6 +58,9 @@ export function RecipeDetail({
   const ersatzFuer = new Map(abgleich.ersatz.map((e) => [e.fuer, e.durch]));
   const tkIds = new Set(daten.tiefkuehl.flatMap((t) => (t.zutatId ? [t.zutatId] : [])));
   const imTiefkuehler = rezept.zutaten.filter((z) => !daten.vorrat.has(z.id) && tkIds.has(z.id)).map((z) => z.id);
+  // Histaminarme Variante ↔ Original, nur wenn das jeweils andere gerade sichtbar ist
+  const original = daten.alleRezepte.find((r) => r.id === rezept.varianteVon);
+  const varianten = daten.alleRezepte.filter((r) => r.varianteVon === rezept.id);
   const abneigungen = rezept.zutaten.filter((z) => !z.optional && daten.kontext.abneigungen.has(z.id));
 
   async function fehlendeAufListe() {
@@ -111,6 +114,19 @@ export function RecipeDetail({
         {rezept.nina && (
           <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
             Nina-Rezept: nicht auf Histamin ausgerichtet. Die Stufe oben und an den Zutaten zeigt, was problematisch sein kann.
+          </p>
+        )}
+        {varianten.map((v) => (
+          <a key={v.id} href={href('rezepte', v.id)} className="mt-2 block rounded-lg bg-emerald-50 p-2 text-sm text-emerald-900">
+            Histaminarme Variante: <b>{v.titel}</b> ›
+          </a>
+        ))}
+        {original && (
+          <p className="mt-2 text-sm text-stone-600">
+            Histaminarme Variante von{' '}
+            <a href={href('rezepte', original.id)} className="underline">
+              {original.titel}
+            </a>
           </p>
         )}
         {frische && <p className="mt-2 rounded-lg bg-sky-50 p-2 text-sm text-sky-900">❄️ {FRISCHE_HINWEIS}</p>}

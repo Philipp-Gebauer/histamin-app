@@ -89,9 +89,9 @@
   },
   {
     "id": "gurke",
-    "name": "Salatgurke",
+    "name": "Gurke",
     "synonyme": [
-      "Gurke"
+      "Salatgurke"
     ],
     "kategorie": "Gemüse",
     "histamin": 0,
@@ -2992,9 +2992,9 @@
   },
   {
     "id": "milch",
-    "name": "Kuhmilch",
+    "name": "Milch",
     "synonyme": [
-      "Milch",
+      "Kuhmilch",
       "Vollmilch",
       "fettarme Milch"
     ],
@@ -3564,9 +3564,9 @@
   },
   {
     "id": "ei",
-    "name": "Hühnerei",
+    "name": "Ei",
     "synonyme": [
-      "Ei",
+      "Hühnerei",
       "Eier",
       "Vollei",
       "Eipulver"
