@@ -19,13 +19,16 @@ export function istVorhanden(id: string, k: Pick<VorratKontext, 'vorrat' | 'grun
   return GRUNDVORRAT_IMMER.includes(id) || k.grundvorrat.has(id) || k.vorrat.has(id);
 }
 
-/** Regel 2: Rezept passt zum Profil (Stufe < 2, keine Unverträglichkeit, keine Abneigung, FODMAP). */
+/**
+ * Regel 2: Rezept passt zum Profil (Stufe < 2, keine Unverträglichkeit, keine Abneigung, FODMAP).
+ * Nina-Rezepte: die Standardstufe zählt nicht, alles Persönliche gilt weiter.
+ */
 export function passtZumProfil(rezept: Rezept, k: VorratKontext): boolean {
   for (const z of rezept.zutaten) {
     const zutat = k.zutatById.get(z.id);
     if (!zutat) return false;
     if (z.optional) continue;
-    if (zutatStufe(zutat, k.ausnahmen) >= 2) return false;
+    if (rezept.nina ? k.ausnahmen[z.id] === 'vertraegt_nicht' : zutatStufe(zutat, k.ausnahmen) >= 2) return false;
     if (k.abneigungen.has(z.id)) return false;
   }
   if (k.fodmapAn && rezeptAmpel(rezept, k.zutatById) === 'rot') return false;

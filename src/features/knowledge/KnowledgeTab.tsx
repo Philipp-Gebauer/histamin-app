@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { Abschnitt, Kopf, StufenBadge, Warnmarken } from '../../components/ui';
 import { STUFEN_TEXT } from '../../components/texte';
+import { datumKurz } from '../../components/texte';
+import { DIESER_STAND } from '../../app/neuigkeiten';
 import { QUELLEN } from '../../data';
 import { Anleitung } from './Anleitung';
 import type { HistaminStufe } from '../../domain/types';
@@ -113,6 +115,20 @@ export function KnowledgeTab() {
               aber individuell. Bei anhaltenden oder starken Beschwerden bitte ärztlich abklären lassen.
             </p>
           </Thema>
+        </div>
+      </Abschnitt>
+
+      <Abschnitt titel="Was ist neu?">
+        <div className="space-y-2">
+          {DIESER_STAND.eintraege.map((e, i) => (
+            <Thema key={e.nr} titel={`Update vom ${datumKurz(new Date(e.datum).getTime())}`} offen={i === 0}>
+              <ul className="list-disc space-y-1 pl-5">
+                {e.punkte.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </Thema>
+          ))}
         </div>
       </Abschnitt>
 

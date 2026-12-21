@@ -37,6 +37,10 @@ export function Anleitung() {
             <b>Mag ich nicht:</b> Rezepte mit diesen Zutaten werden ausgeblendet.
           </li>
           <li>
+            <b>Nina-Modus:</b> zeigt zusätzlich Rezepte, die nicht histaminarm sind. Sie tragen die Markierung „Nina“; alles
+            andere in der App bleibt gleich. Wer auf Histamin achten muss, lässt ihn aus.
+          </li>
+          <li>
             <b>Darstellung:</b> Design „Klassisch“ oder „Frisch &amp; ruhig“, hell, dunkel oder wie das Handy.
           </li>
         </ul>
@@ -50,6 +54,10 @@ export function Anleitung() {
           <li>Suche nach Rezept oder Zutat, Filter nach Mahlzeit und Favoriten (Stern im Rezept).</li>
           <li>
             Im Rezept: Portionen ändern, Austausch-Ideen ansehen, <b>Fehlende auf die Einkaufsliste</b> setzen.
+          </li>
+          <li>
+            <b>Nährwerte:</b> Kalorien und Eiweiß pro Portion stehen schon in der Liste, im Rezept auch Fett, Kohlenhydrate,
+            Ballaststoffe und Salz. Es sind Richtwerte ohne die optionalen Zutaten. Der Wochenplan zählt sie pro Tag zusammen.
           </li>
           <li>
             <b>Kochmodus starten:</b> große Schritte, der Bildschirm bleibt an. Steht eine Zeit im Schritt („10 Minuten“),
@@ -157,8 +165,9 @@ export function Anleitung() {
       <Punkt titel="Offline und Updates">
         <p>
           Nach dem ersten Öffnen funktioniert die App auch ohne Internet (nur Produktsuche per Barcode braucht Netz). Neue
-          Versionen werden im Hintergrund geladen und gelten beim nächsten Start – oder sofort über den Hinweis „Neue Version
-          verfügbar“.
+          Versionen werden im Hintergrund geladen und gelten beim nächsten Start – oder sofort über den Hinweis „Update
+          verfügbar“. Dort steht auch, was neu ist, zum Beispiel wie viele Rezepte dazugekommen sind. Nach dem Update zeigt
+          die App die Neuerungen einmal an; nachlesen kannst du sie unten unter „Was ist neu?“.
         </p>
       </Punkt>
     </div>

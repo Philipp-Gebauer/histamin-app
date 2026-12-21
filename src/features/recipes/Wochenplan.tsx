@@ -2,9 +2,10 @@ import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { Abschnitt, Knopf, Leer } from '../../components/ui';
-import { zutatName } from '../../data';
+import { NAEHRWERTE, zutatName } from '../../data';
 import { aufEinkaufsliste, db, planHinzufuegen } from '../../db/dexie';
 import { mengeText } from '../../domain/mengen';
+import { kurzText, naehrwerteProPortion, summiere } from '../../domain/naehrwerte';
 import { passtZumProfil } from '../../domain/pantry';
 import { naechsteTage, tagText, wochenBedarf } from '../../domain/wochenplan';
 
@@ -35,6 +36,7 @@ export function Wochenplan() {
         <ul className="space-y-2">
           {tage.map((tag) => {
             const eintraege = plan.filter((p) => p.datum === tag);
+            const rezepte = eintraege.flatMap((p) => daten.rezeptById.get(p.rezeptId) ?? []);
             return (
               <li key={tag} className="rounded-xl border border-stone-200 bg-flaeche p-3">
                 <p className="mb-1 text-sm font-semibold">{tagText(tag)}</p>
@@ -56,6 +58,12 @@ export function Wochenplan() {
                       );
                     })}
                   </ul>
+                )}
+                {rezepte.length > 0 && (
+                  <p className="mb-2 text-xs text-stone-500">
+                    Pro Person ca. {kurzText(summiere(rezepte.map((r) => naehrwerteProPortion(r, NAEHRWERTE))))}
+                    {rezepte.length > 1 && ' (je eine Portion)'}
+                  </p>
                 )}
                 <select
                   aria-label={`Rezept für ${tagText(tag)} planen`}

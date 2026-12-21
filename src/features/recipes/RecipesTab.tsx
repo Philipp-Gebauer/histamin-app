@@ -4,8 +4,9 @@ import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
 import { Wochenplan } from './Wochenplan';
 import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne } from '../../components/ui';
-import { zutatName } from '../../data';
+import { NAEHRWERTE, zutatName } from '../../data';
 import { statistik } from '../../domain/learning';
+import { kurzText, naehrwerteProPortion } from '../../domain/naehrwerte';
 import { gleicheAb, passtZumProfil, sortiereAbgleiche, type RezeptAbgleich } from '../../domain/pantry';
 import { normalisiere } from '../../domain/search';
 import type { Mahlzeit } from '../../domain/types';
@@ -168,6 +169,8 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
               <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500">
                 <span>{r.minuten} Min.</span>
                 <span>{MAHLZEIT_TEXT[r.mahlzeit]}</span>
+                <span>{kurzText(naehrwerteProPortion(r, NAEHRWERTE))}</span>
+                {r.nina && <span className="font-medium text-violet-700">Nina</span>}
                 {daten.profil.fodmapAn && <FodmapAmpel ampel={b.ampel} />}
                 {stat.geschmackSchnitt !== undefined && <Sterne wert={stat.geschmackSchnitt} groesse="text-xs" />}
                 {stat.schlecht > 0 && <span className="text-red-600">{stat.schlecht}× Beschwerden</span>}

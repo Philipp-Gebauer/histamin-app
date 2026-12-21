@@ -1,12 +1,18 @@
 import { erstelleGerichteSuche, erstelleSuche } from '../domain/search';
+import type { ZutatNaehrwerte } from '../domain/naehrwerte';
 import type { Gericht, Quelle, Rezept, Zutat } from '../domain/types';
 import dishesJson from './dishes.json';
 import foodsJson from './foods.json';
+import naehrwerteJson from './naehrwerte.json';
+import ninaJson from './nina-rezepte.json';
 import recipesJson from './recipes.json';
 import sourcesJson from './sources.json';
 
 export const ZUTATEN = foodsJson as Zutat[];
 export const REZEPTE = recipesJson as Rezept[];
+/** Rezepte ohne Histamin-Fokus, nur im Nina-Modus sichtbar. */
+export const NINA_REZEPTE: Rezept[] = (ninaJson as Rezept[]).map((r) => ({ ...r, nina: true }));
+export const NAEHRWERTE: Record<string, ZutatNaehrwerte> = naehrwerteJson;
 export const GERICHTE = dishesJson as Gericht[];
 export const QUELLEN = sourcesJson as Quelle[];
 

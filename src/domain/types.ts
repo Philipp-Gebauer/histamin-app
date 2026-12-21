@@ -41,6 +41,8 @@ export interface Rezept {
   zutaten: { id: string; mengeG: number; optional?: boolean }[];
   schritte: string[];
   tags: string[];
+  /** Nur im Nina-Modus sichtbar: nicht auf Histamin ausgerichtet. */
+  nina?: true;
 }
 
 export interface Quelle {

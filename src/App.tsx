@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
 import { setzeDarstellung } from './app/darstellung';
 import { useMeldung } from './app/meldung';
+import { DIESER_STAND, merkeStand, zuletztGesehen } from './app/neuigkeiten';
 import { navigiere, useRoute } from './app/router';
 import { FRISCHE_FARBE } from './components/texte';
 import { zutatName } from './data';
-import { jetztAktualisieren, useUpdateBereit } from './app/update';
+import { jetztAktualisieren, useUpdate } from './app/update';
 import { BottomNav, type Reiter } from './components/BottomNav';
 import { Knopf } from './components/ui';
 import { speichereProfil } from './db/dexie';
+import { alsBekannt, wasIstNeu } from './domain/neuigkeiten';
 import { CheckTab } from './features/check/CheckTab';
 import { GerichtDetail } from './features/check/GerichtDetail';
 import { KategorieListe } from './features/check/KategorieListe';
@@ -131,6 +133,60 @@ function FrischeHinweis() {
   );
 }
 
+/** Einmal nach jedem Update: was diese Version Neues bringt. */
+function NeuInDieserVersion({ onZu }: { onZu: () => void }) {
+  const { profil } = useNutzerdaten();
+  const punkte = wasIstNeu(zuletztGesehen() ?? { ...alsBekannt(DIESER_STAND), nr: 0 }, DIESER_STAND, !!profil.ninaAn);
+  const leer = punkte.length === 0;
+  useEffect(() => {
+    if (!leer) return;
+    merkeStand();
+    onZu();
+  }, [leer, onZu]);
+  if (leer) return null;
+  return (
+    <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-4 sm:items-center" role="dialog" aria-label="Neu in dieser Version">
+      <div className="max-h-full w-full max-w-md space-y-3 overflow-y-auto rounded-2xl bg-flaeche p-5 shadow-xl">
+        <h2 className="text-lg font-semibold">Neu in dieser Version</h2>
+        <ul className="list-disc space-y-1 pl-5 text-sm text-stone-700">
+          {punkte.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <Knopf
+          onClick={() => {
+            merkeStand();
+            onZu();
+          }}
+        >
+          Alles klar
+        </Knopf>
+      </div>
+    </div>
+  );
+}
+
+function UpdateHinweis() {
+  const { profil } = useNutzerdaten();
+  const update = useUpdate();
+  if (!update) return null;
+  const punkte = update.stand ? wasIstNeu(alsBekannt(DIESER_STAND), update.stand, !!profil.ninaAn) : [];
+  return (
+    <button type="button" onClick={jetztAktualisieren} className="mx-3 mb-2 rounded-lg bg-teal-800 px-3 py-2 text-left text-sm text-white shadow-lg">
+      <span className="font-medium">{punkte.length > 0 ? 'Update verfügbar:' : 'Neue Version verfügbar'}</span>
+      {punkte.length > 0 && (
+        <ul className="my-1 list-disc space-y-0.5 pl-5">
+          {punkte.slice(0, 4).map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+          {punkte.length > 4 && <li>… und {punkte.length - 4} weitere</li>}
+        </ul>
+      )}
+      <span className="block text-xs opacity-90">Tippen zum Aktualisieren (sonst beim nächsten Start)</span>
+    </button>
+  );
+}
+
 function Hinweis() {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
@@ -147,7 +203,14 @@ function Hinweis() {
         <p className="text-sm leading-relaxed text-stone-700">
           Eine kurze Anleitung findest du jederzeit im Reiter <b>Wissen</b>.
         </p>
-        <Knopf onClick={() => speichereProfil({ hinweisGelesen: true })}>Verstanden</Knopf>
+        <Knopf
+          onClick={() => {
+            merkeStand(); // Neu installiert: nichts als „neu“ melden
+            void speichereProfil({ hinweisGelesen: true });
+          }}
+        >
+          Verstanden
+        </Knopf>
       </div>
     </div>
   );
@@ -162,7 +225,8 @@ function Rahmen() {
   }, [daten.geladen, design, farbschema]);
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   const main = useRef<HTMLElement>(null);
-  const updateBereit = useUpdateBereit();
+  const [neuesZu, setNeuesZu] = useState(false);
+  const schliesseNeues = useCallback(() => setNeuesZu(true), []);
   const meldung = useMeldung();
   const pfad = route.join('/');
   useEffect(() => {
@@ -176,15 +240,7 @@ function Rahmen() {
           Ersetzt keine ärztliche Beratung. Verträglichkeit ist individuell.
         </p>
       </main>
-      {updateBereit && (
-        <button
-          type="button"
-          onClick={jetztAktualisieren}
-          className="mx-3 mb-2 rounded-lg bg-teal-800 px-3 py-2 text-left text-sm text-white shadow-lg"
-        >
-          Neue Version verfügbar – tippen zum Aktualisieren (sonst beim nächsten Start)
-        </button>
-      )}
+      <UpdateHinweis />
       {meldung && (
         <p role="status" className="pointer-events-none mx-3 mb-2 rounded-lg bg-stone-800 px-3 py-2 text-center text-sm text-stone-50 shadow-lg">
           {meldung}
@@ -192,7 +248,7 @@ function Rahmen() {
       )}
       <BottomNav aktiv={reiterFuer(route)} einkaufOffen={offen} baldWeg={daten.baldWeg.filter((b) => b.frische.tage <= 1).length} />
       {daten.geladen && !daten.profil.hinweisGelesen && <Hinweis />}
-      {daten.geladen && daten.profil.hinweisGelesen && <FrischeHinweis />}
+      {daten.geladen && daten.profil.hinweisGelesen && (neuesZu ? <FrischeHinweis /> : <NeuInDieserVersion onZu={schliesseNeues} />)}
     </div>
   );
 }

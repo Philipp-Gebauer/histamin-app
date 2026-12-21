@@ -70,5 +70,13 @@
     "titel": "A Diet Low in FODMAPs Reduces Symptoms of Irritable Bowel Syndrome",
     "zeitschrift": "Gastroenterology 146:67–75",
     "link": "https://doi.org/10.1053/j.gastro.2013.09.046"
+  },
+  {
+    "id": "bls2025",
+    "autoren": "Max Rubner-Institut",
+    "jahr": 2025,
+    "titel": "Bundeslebensmittelschlüssel (BLS), Version 4.0 – Deutsche Nährstoffdatenbank (Nährwerte, CC BY 4.0, gerundet)",
+    "zeitschrift": "Karlsruhe",
+    "link": "https://doi.org/10.25826/Data20251217-134202-0"
   }
 ]

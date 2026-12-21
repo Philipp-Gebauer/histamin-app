@@ -1,6 +1,6 @@
 import { liveQuery } from 'dexie';
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { REZEPTE, gerichtById, zutatById } from '../data';
+import { NINA_REZEPTE, REZEPTE, gerichtById, zutatById } from '../data';
 import {
   db,
   STANDARD_PROFIL,
@@ -39,7 +39,9 @@ interface Rohdaten {
 export type BaldWeg = { frische: Frische } & ({ art: 'zutat'; zutatId: string } | { art: 'rest'; rest: Rest });
 
 export interface Nutzerdaten extends Rohdaten {
+  /** Sichtbare Rezepte (Nina-Rezepte nur im Nina-Modus). */
   alleRezepte: Rezept[];
+  /** Alle Rezepte, auch gerade ausgeblendete – damit Plan, Tagebuch und Reste ihre Titel behalten. */
   rezeptById: Map<string, Rezept>;
   kontext: VorratKontext;
   feedbackNachZiel: Map<string, Feedback[]>;
@@ -115,8 +117,8 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const wert = useMemo<Nutzerdaten>(() => {
-    const alleRezepte = [...REZEPTE, ...roh.eigeneRezepte];
-    const rezeptById = new Map(alleRezepte.map((r) => [r.id, r]));
+    const alleRezepte = [...REZEPTE, ...(roh.profil.ninaAn ? NINA_REZEPTE : []), ...roh.eigeneRezepte];
+    const rezeptById = new Map([...REZEPTE, ...NINA_REZEPTE, ...roh.eigeneRezepte].map((r) => [r.id, r]));
     const feedbackNachZiel = gruppiereNachZiel(roh.feedback);
     const persoenlich = new Map<string, number>();
     for (const r of alleRezepte) {

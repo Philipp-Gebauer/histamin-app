@@ -5,8 +5,9 @@ import { href } from '../../app/router';
 import { QuellenListe } from '../../components/QuellenListe';
 import { Abschnitt, Chip, FodmapAmpel, Karte, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Warnmarken } from '../../components/ui';
 import { STUFEN_TEXT } from '../../components/texte';
-import { ZUTATEN, zutatById } from '../../data';
+import { NAEHRWERTE, ZUTATEN, zutatById } from '../../data';
 import { aufEinkaufsliste, db, setzeAusnahme, speichereProfil, zumVorrat } from '../../db/dexie';
+import { gramm, kurzText } from '../../domain/naehrwerte';
 import { zutatStufe } from '../../domain/rating';
 import type { Ausnahme } from '../../domain/types';
 
@@ -57,6 +58,9 @@ export function ZutatDetail({ id }: { id: string }) {
         <p className="mt-2 text-sm text-stone-600">
           {zutat.kategorie}
           {zutat.synonyme.length > 0 && ` · auch: ${zutat.synonyme.join(', ')}`}
+        </p>
+        <p className="mt-1 text-xs text-stone-500">
+          Pro 100 g{NAEHRWERTE[id].ungefaehr && ' ungefähr'}: {kurzText(NAEHRWERTE[id])} · {gramm(NAEHRWERTE[id].kh)} Kohlenhydrate · {gramm(NAEHRWERTE[id].fett)} Fett
         </p>
         {zutat.notiz && <p className="mt-2 rounded-lg bg-stone-100 p-2 text-sm">{zutat.notiz}</p>}
         <div className="mt-2">

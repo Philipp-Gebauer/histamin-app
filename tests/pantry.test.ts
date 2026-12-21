@@ -34,6 +34,18 @@ const reisHuhn = rezept('reis-huhn', [
   { id: 'petersilie', mengeG: 5, optional: true },
 ]);
 
+describe('Nina-Rezepte', () => {
+  const nina = rezept('n', [{ id: 'tomate', mengeG: 100 }], { nina: true });
+  it('passen trotz hoher Standardstufe', () => {
+    expect(passtZumProfil(nina, kontext())).toBe(true);
+  });
+  it('beachten weiter Unverträglichkeit, Abneigung und FODMAP', () => {
+    expect(passtZumProfil(nina, kontext({ ausnahmen: { tomate: 'vertraegt_nicht' } }))).toBe(false);
+    expect(passtZumProfil(nina, kontext({ abneigungen: new Set(['tomate']) }))).toBe(false);
+    expect(passtZumProfil(rezept('a', [{ id: 'apfel', mengeG: 100 }], { nina: true }), kontext({ fodmapAn: true }))).toBe(false);
+  });
+});
+
 describe('passtZumProfil', () => {
   it('schließt Rezepte ab Stufe 2 aus', () => {
     expect(passtZumProfil(rezept('t', [{ id: 'tomate', mengeG: 100 }]), kontext())).toBe(false);

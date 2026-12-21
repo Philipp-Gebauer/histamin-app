@@ -35,7 +35,7 @@ https://claude.ai/artifact/DLEmNZM5aZTBjJCu7HArxU
 
 ```
 src/
-  data/            foods.json, dishes.json, recipes.json, sources.json
+  data/            foods.json, dishes.json, recipes.json, nina-rezepte.json, naehrwerte.json, neuigkeiten.json, sources.json
   domain/          types.ts, rating.ts (Bewertungsregeln), pantry.ts (Vorratslogik),
                    learning.ts (Lernen aus Bewertungen), search.ts (Fuse-Suche)
   db/              dexie.ts (Profil, Vorrat, Favoriten, Ausnahmen)
@@ -139,6 +139,7 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Schwerpunkte: Reis mit Hühnchen, Nudeln (z. B. Tortellini), Kartoffelgerichte, Porridge.
 - Tortellini: Warnung, gekaufte Füllungen enthalten oft Rohschinken oder
   gereiften Käse; selbstgemachte Füllung als Alternative anbieten.
+- Nina-Rezepte (`src/data/nina-rezepte.json`, nur im Nina-Modus sichtbar) sind von den Histamin-, Mild- und Erbsen-Regeln ausgenommen.
 - Persönliche Angaben zur Zielperson stehen in CLAUDE.local.md (nicht im Repo).
 
 ## Fahrplan
@@ -161,6 +162,9 @@ Alles lokal, ohne KI im Betrieb. Vorschläge werden nie automatisch übernommen.
 - Keine neuen Abhängigkeiten ohne Rückfrage.
 - Anleitung in der App (`src/features/knowledge/Anleitung.tsx`, Reiter Wissen) bei jedem neuen
   oder geänderten Feature im selben Commit mit aktualisieren.
+- Bei jedem Update mit sichtbarer Änderung oben in `src/data/neuigkeiten.json` einen Eintrag mit der nächsten `nr`
+  ergänzen (kurz, für die Familie verständlich). Neue Rezepte NICHT eintragen, die App zählt sie selbst.
+- Jede neue Zutat braucht Nährwerte in `src/data/naehrwerte.json` (BLS 4.0, je 100 g, mit BLS-Schlüssel).
 
 ## Wissenschaftliche Grundlage (für Wissen & Quellen und sources.json)
 

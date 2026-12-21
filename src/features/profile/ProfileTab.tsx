@@ -6,7 +6,7 @@ import { href } from '../../app/router';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
-import { gerichtById, zutatById, zutatName } from '../../data';
+import { gerichtById, NINA_REZEPTE, zutatById, zutatName } from '../../data';
 import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil } from '../../db/dexie';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
@@ -31,6 +31,23 @@ export function ProfileTab() {
               type="checkbox"
               checked={profil.fodmapAn}
               onChange={(e) => speichereProfil({ fodmapAn: e.target.checked })}
+              className="h-6 w-6 accent-teal-700"
+            />
+          </label>
+        </Karte>
+        <Karte className="mt-2">
+          <label className="flex items-center justify-between gap-3">
+            <span>
+              <span className="font-medium">Nina-Modus</span>
+              <span className="block text-xs text-stone-500">
+                Zeigt zusätzlich Rezepte, die nicht histaminarm sind (mit „Nina“ markiert). Sonst bleibt alles gleich.
+                {NINA_REZEPTE.length === 0 && ' Die Rezepte dafür kommen mit einem der nächsten Updates.'}
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              checked={!!profil.ninaAn}
+              onChange={(e) => speichereProfil({ ninaAn: e.target.checked })}
               className="h-6 w-6 accent-teal-700"
             />
           </label>

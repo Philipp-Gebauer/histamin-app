@@ -9,6 +9,8 @@ export interface Profil {
   id: 'ich';
   name?: string;
   fodmapAn: boolean;
+  /** Nina-Modus: zeigt zusätzlich Rezepte ohne Histamin-Fokus. */
+  ninaAn?: boolean;
   /** Vom Nutzer gewählte Basics, die zusätzlich zu Salz/Öl/Wasser/Zucker als vorhanden gelten. */
   grundvorrat: string[];
   /** Zutaten, die die Person nicht mag (Rezepte damit werden ausgeblendet). */

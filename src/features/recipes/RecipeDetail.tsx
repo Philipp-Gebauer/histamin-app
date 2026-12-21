@@ -3,6 +3,7 @@ import { bewerteRezept, MAHLZEIT_TEXT, menge, TAG_TEXT, zutatenAus } from '../..
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href, navigiere } from '../../app/router';
 import { FeedbackForm } from '../../components/FeedbackForm';
+import { NaehrwertTabelle } from './NaehrwertTabelle';
 import { VorratAbziehen } from './VorratAbziehen';
 import { QuellenListe } from '../../components/QuellenListe';
 import { Abschnitt, Chip, FodmapAmpel, Knopf, Kopf, Leer, SicherheitHinweis, StufenBadge, Sterne, Warnmarken } from '../../components/ui';
@@ -97,6 +98,11 @@ export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekocht
             {abneigungen.length > 0 && ` (enthält ${abneigungen.map((z) => zutatName(z.id)).join(', ')})`}.
           </p>
         )}
+        {rezept.nina && (
+          <p className="mt-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">
+            Nina-Rezept: nicht auf Histamin ausgerichtet. Die Stufe oben und an den Zutaten zeigt, was problematisch sein kann.
+          </p>
+        )}
         {frische && <p className="mt-2 rounded-lg bg-sky-50 p-2 text-sm text-sky-900">❄️ {FRISCHE_HINWEIS}</p>}
       </Abschnitt>
 
@@ -179,6 +185,8 @@ export function RecipeDetail({ id, gekochtStart = false }: { id: string; gekocht
           </div>
         )}
       </Abschnitt>
+
+      <NaehrwertTabelle rezept={rezept} />
 
       <Abschnitt titel="Zubereitung">
         <ol className="space-y-3">
