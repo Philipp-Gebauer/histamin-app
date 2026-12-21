@@ -186,8 +186,9 @@ export function Anleitung() {
             Profil › <b>Rezeptwünsche</b>: Daraus entstehen neue Rezepte.
           </li>
           <li>
-            Profil › <b>Daten exportieren / importieren</b>: zum Sichern oder für ein neues Handy. Achtung: Wer das App-Symbol
-            löscht, löscht auch alle Einträge.
+            Profil › <b>Daten sichern / importieren</b>: Alles liegt nur auf deinem Handy, und wer das App-Symbol löscht, löscht auch
+            alle Einträge. Die App erinnert dich deshalb etwa einmal im Monat ans Sichern. Mit der Datei holst du alles zurück,
+            auch auf ein neues Handy.
           </li>
           <li>
             <b>Rezeptdatei bekommen?</b> Auf dem Handy speichern (iPhone: Teilen › „In Dateien sichern“), dann Profil ›
@@ -202,7 +203,7 @@ export function Anleitung() {
           Nach dem ersten Öffnen funktioniert die App auch ohne Internet (nur Produktsuche per Barcode braucht Netz). Neue
           Versionen werden im Hintergrund geladen und gelten beim nächsten Start – oder sofort über den Hinweis „Update
           verfügbar“. Dort steht auch, was neu ist, zum Beispiel wie viele Rezepte dazugekommen sind. Nach dem Update zeigt
-          die App die Neuerungen einmal an; nachlesen kannst du sie unten unter „Was ist neu?“.
+          die App die Neuerungen einmal an; nachlesen kannst du sie unten unter „Was ist neu?“ im Update-Verlauf.
         </p>
       </Punkt>
     </div>

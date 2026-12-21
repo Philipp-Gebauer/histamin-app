@@ -70,6 +70,8 @@ export interface Nutzerdaten extends Rohdaten {
   verlauf: Map<string, Kochverlauf>;
   /** Alles, was bald verbraucht werden sollte (Stufe bald/heute/abgelaufen), dringendstes zuerst. */
   baldWeg: BaldWeg[];
+  /** Zeitpunkt des ältesten eigenen Eintrags; undefined = noch nichts eingetragen. */
+  ersterEintrag?: number;
 }
 
 const LEER: Rohdaten = {
@@ -225,8 +227,15 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
     ]
       .filter((b) => b.frische.stufe !== 'ok')
       .sort((a, b) => a.frische.tage - b.frische.tage);
+    const zeiten = [
+      ...roh.feedback.map((f) => f.datum),
+      ...roh.gekocht.map((g) => g.am),
+      ...roh.eigeneRezepte.map((r) => r.erstelltAm),
+      ...roh.vorratListe.map((v) => v.hinzugefuegtAm),
+    ];
     return {
       ...roh,
+      ersterEintrag: zeiten.length > 0 ? Math.min(...zeiten) : undefined,
       speicherFehler,
       packungen,
       verlauf,

@@ -22,6 +22,9 @@ export interface Profil {
   /** Aussehen der App. */
   design?: 'klassisch' | 'frisch' | 'zeitlinie' | 'fruit';
   farbschema?: 'system' | 'hell' | 'dunkel';
+  /** Letzte Datensicherung und wie lange die Erinnerung daran ruht. */
+  gesichertAm?: number;
+  sicherungSpaeterBis?: number;
 }
 
 /** Die Felder selbst beschreiben die Packung, die zuerst abläuft; ältere App-Stände kennen nur diese eine. */
@@ -392,7 +395,9 @@ export function istExport(x: unknown): x is ExportDaten {
  */
 export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
   return db.transaction('rw', db.tables, async () => {
-    await db.profil.put({ ...STANDARD_PROFIL, ...d.profil, id: 'ich' });
+    // Die Datei selbst ist eine Sicherung
+    const gesichertAm = Date.parse(d.exportiertAm) || undefined;
+    await db.profil.put({ ...STANDARD_PROFIL, ...d.profil, ...(gesichertAm && { gesichertAm }), id: 'ich' });
     await db.ausnahmen.bulkPut(d.ausnahmen ?? []);
     await db.favoriten.bulkPut((d.favoriten ?? []).map((rezeptId) => ({ rezeptId })));
     const eigene = (d.eigeneRezepte ?? []).filter(istRezept);

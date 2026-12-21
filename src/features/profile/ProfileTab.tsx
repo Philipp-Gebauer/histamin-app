@@ -3,12 +3,14 @@ import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { ARTEN, BEREICHE, geraetKurz, rueckmeldungsText, type Art, type Bereich } from '../../app/rueckmeldung';
 import { href } from '../../app/router';
+import { sichereDaten } from '../../app/sicherung';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, Sterne } from '../../components/ui';
 import { datumKurz, VERTRAEGLICHKEIT_TEXT } from '../../components/texte';
 import { gerichtById, NINA_REZEPTE, REZEPTE, zutatById, zutatName } from '../../data';
-import { allesLoeschen, db, exportiere, importiere, istExport, setzeAusnahme, speichereProfil, speichereRezeptpaket } from '../../db/dexie';
+import { allesLoeschen, db, importiere, istExport, setzeAusnahme, speichereProfil, speichereRezeptpaket } from '../../db/dexie';
 import { istRezeptpaket, lesePaket, type Rezeptpaket } from '../../domain/rezeptpaket';
+import { vorTagen } from '../../domain/sicherung';
 import { gutVertragen, moeglicheAusloeser, statistik, zutatStatistik } from '../../domain/learning';
 
 export function ProfileTab() {
@@ -453,28 +455,6 @@ function Daten() {
   const { profil, privateRezepte } = useNutzerdaten();
   const [meldung, setMeldung] = useState('');
 
-  async function exportieren() {
-    const daten = await exportiere();
-    const blob = new Blob([JSON.stringify(daten, null, 2)], { type: 'application/json' });
-    const name = `histamin-app-export-${new Date().toISOString().slice(0, 10)}.json`;
-    // Handy: Teilen-Menü (Dateien, WhatsApp, Mail). Auf dem iPhone geht das Herunterladen in der installierten App oft nicht.
-    const datei = new File([blob], name, { type: 'application/json' });
-    if (matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [datei] })) {
-      try {
-        await navigator.share({ files: [datei] });
-        return;
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') return; // abgebrochen
-      }
-    }
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  }
-
   async function rezepteImportieren(p: Rezeptpaket) {
     const eingebaut = new Set([...REZEPTE, ...NINA_REZEPTE].map((r) => r.id));
     const { rezepte, ausgelassen } = lesePaket(p, (id) => zutatById.has(id), (id) => eingebaut.has(id));
@@ -528,14 +508,17 @@ function Daten() {
 
   return (
     <Abschnitt titel="Daten">
+      <p className="mb-2 text-sm">
+        Zuletzt gesichert: <b>{profil.gesichertAm ? vorTagen(profil.gesichertAm) : 'noch nie'}</b>
+      </p>
       <p className="mb-2 text-xs text-stone-500">
         Alle Angaben bleiben auf diesem Gerät. Der Export enthält Bewertungen, Wünsche, eigene Rezepte und den Vorrat – schick
         ihn an die Person, die die App betreut, damit neue passende Rezepte in die App kommen. Mit „Daten importieren“
         holst du alles auf ein neues Handy oder übernimmst eine Rezeptdatei, die dir jemand geschickt hat.
       </p>
       <div className="flex flex-wrap gap-2">
-        <Knopf art="sekundaer" onClick={exportieren}>
-          Daten exportieren
+        <Knopf art="sekundaer" onClick={async () => (await sichereDaten()) && setMeldung('Daten gesichert.')}>
+          Daten sichern (exportieren)
         </Knopf>
         <label className="cursor-pointer rounded-lg bg-flaeche px-3 py-2 text-sm font-medium text-teal-800 ring-1 ring-teal-700/40 active:bg-teal-50">
           Daten importieren
