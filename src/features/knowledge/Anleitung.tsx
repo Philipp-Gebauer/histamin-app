@@ -42,7 +42,8 @@ export function Anleitung() {
             muss, lässt ihn aus. Gibt es zu einem Nina-Rezept eine <b>histaminarme Variante</b>, steht sie als Link im Rezept.
           </li>
           <li>
-            <b>Darstellung:</b> Design „Klassisch“ oder „Frisch &amp; ruhig“, hell, dunkel oder wie das Handy.
+            <b>Darstellung:</b> Design „Klassisch“, „Frisch &amp; ruhig“ oder zum Ausprobieren „Zeitlinie“ (die Linie zeigt Kochzeit
+            bzw. Haltbarkeit), hell, dunkel oder wie das Handy.
           </li>
         </ul>
       </Punkt>
@@ -51,6 +52,11 @@ export function Anleitung() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             Reiter <b>Rezepte</b>: oben „Jetzt kochbar“ (alles im Vorrat), darunter „Fast kochbar“ (1–2 Zutaten fehlen).
+          </li>
+          <li>
+            <b>Mehr Abwechslung:</b> Oben stehen Rezepte, die du gut bewertet oder noch nie bzw. selten gekocht hast. Was du gerade
+            gekocht hast, rutscht für etwa drei Wochen nach unten. Unter drei Sternen oder mit Beschwerden steht es ganz am Ende.
+            Die Reihenfolge mischt sich jeden Tag etwas neu.
           </li>
           <li>
             Suche nach Rezept, Zutat oder Art, auch mit mehreren Wörtern (z. B. „Reis Huhn“, „vegan backen“), Filter nach Mahlzeit und Favoriten (Stern
@@ -114,7 +120,14 @@ export function Anleitung() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             <b>Vorrat:</b> Zutaten über die Suche hinzufügen. Mit <b>− / +</b> die Menge zählen (z. B. „10 Stk.“ Eier), auf
-            die Zahl tippen für eine genaue Eingabe. Unter jeder Zutat steht, wie lange sie noch hält.
+            die Zahl tippen für eine genaue Eingabe. Unter jeder Zutat steht, wie lange sie noch hält. Antippen ändert Menge
+            und Datum.
+          </li>
+          <li>
+            <b>Nachgekauft, obwohl noch etwas da ist?</b> Tippe bei der Zutat auf „+ Neu gekauft“ und gib Menge und Datum ein. So
+            behalten z. B. 5 alte Eier (bis 24.12.) und 10 neue (bis 7.1.) ihr eigenes Datum. Beim Kochen und mit „−“ zählt die App
+            zuerst von den älteren ab. Über Einkaufsliste und Scannen passiert das von selbst; das Datum trägst du beim Prüfen des
+            Einkaufs über die Menge oder später im Vorrat ein.
           </li>
           <li>
             <b>Bald weg:</b> was heute oder bald verbraucht werden sollte, auch gekochte Reste. Von dort: Rezepte damit,

@@ -1,37 +1,18 @@
+import { useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten, type BaldWeg as BaldWegEintrag } from '../../app/nutzerdaten';
 import { href } from '../../app/router';
-import { FRISCHE_FARBE } from '../../components/texte';
+import { FRISCHE_FARBE, tagMonat } from '../../components/texte';
 import { Abschnitt, Knopf, Leer } from '../../components/ui';
 import { zutatName } from '../../data';
-import { db, einfrieren, resteEinfrieren, setzeHaltbarBis } from '../../db/dexie';
+import { db, einfrieren, entfernePackung, resteEinfrieren } from '../../db/dexie';
 import { einfrierbar, frischeText } from '../../domain/frische';
 import { mengeText } from '../../domain/mengen';
-
-/** „Hält länger“: Datum von der Packung eintragen (TT.MM. oder TT.MM.JJJJ). */
-function datumAbfragen(id: string) {
-  const antwort = window.prompt(`Bis wann hält ${zutatName(id)}? (z. B. 12.12.)`);
-  if (!antwort) return;
-  const m = antwort.trim().match(/^(\d{1,2})\.(\d{1,2})\.?(\d{4}|\d{2})?$/);
-  if (!m) {
-    zeigeMeldung('Bitte als Datum eingeben, z. B. 12.12.');
-    return;
-  }
-  const heute = new Date();
-  const jahr = m[3] ? Number(m[3].length === 2 ? `20${m[3]}` : m[3]) : heute.getFullYear();
-  const d = new Date(jahr, Number(m[2]) - 1, Number(m[1]), 12);
-  if (d.getDate() !== Number(m[1]) || d.getMonth() !== Number(m[2]) - 1) {
-    zeigeMeldung('Dieses Datum gibt es nicht. Bitte noch einmal eingeben.');
-    return;
-  }
-  // Ohne Jahr und schon vorbei (z. B. im Dezember „05.01.“): nächstes Jahr
-  if (!m[3] && d.getTime() < heute.getTime() - 86400000) d.setFullYear(jahr + 1);
-  void setzeHaltbarBis(id, d.getTime());
-  zeigeMeldung(`${zutatName(id)} hält bis ${d.toLocaleDateString('de-DE')}`);
-}
+import { PackungAendern } from './VorratZeile';
 
 function Eintrag({ b }: { b: BaldWegEintrag }) {
-  const { rezeptById, vorratMengen } = useNutzerdaten();
+  const { rezeptById } = useNutzerdaten();
+  const [aendern, setAendern] = useState(false);
   const farbe = FRISCHE_FARBE[b.frische.stufe];
 
   if (b.art === 'rest') {
@@ -67,29 +48,33 @@ function Eintrag({ b }: { b: BaldWegEintrag }) {
   }
 
   const id = b.zutatId;
-  const menge = vorratMengen.get(id);
+  const p = b.packung;
   return (
     <li className="space-y-2 px-3 py-3">
       <div>
         <p className="font-medium">
           {zutatName(id)}
-          {menge !== undefined && <span className="font-normal text-stone-500"> · {mengeText(id, menge)}</span>}
+          {p.mengeG !== undefined && <span className="font-normal text-stone-500"> · {mengeText(id, p.mengeG)}</span>}
         </p>
-        <p className={`text-xs ${farbe}`}>{frischeText(b.frische)}</p>
+        <p className={`text-xs ${farbe}`}>
+          {frischeText(b.frische)}, bis {tagMonat(b.frische.bis)}
+        </p>
+        {b.weitere > 0 && <p className="text-xs text-stone-500">Dazu im Vorrat: {b.weitere === 1 ? 'eine Packung, die länger hält' : `${b.weitere} Packungen, die länger halten`}</p>}
       </div>
+      {aendern && <PackungAendern id={id} p={p} onZu={() => setAendern(false)} />}
       <div className="flex flex-wrap gap-2">
         <a href={href('aufbrauchen', id)} className="rounded-lg bg-teal-700 px-3 py-2 text-sm font-medium text-white">
           Rezepte damit
         </a>
         {einfrierbar(id) && (
-          <Knopf art="sekundaer" onClick={() => void einfrieren(id).then(() => zeigeMeldung(`${zutatName(id)} eingefroren`))}>
+          <Knopf art="sekundaer" onClick={() => void einfrieren(id, p.schluessel).then(() => zeigeMeldung(`${zutatName(id)} eingefroren`))}>
             Einfrieren
           </Knopf>
         )}
-        <Knopf art="sekundaer" onClick={() => datumAbfragen(id)}>
+        <Knopf art="sekundaer" onClick={() => setAendern(true)}>
           Hält länger
         </Knopf>
-        <Knopf art="leise" onClick={() => void db.vorrat.delete(id)}>
+        <Knopf art="leise" onClick={() => entfernePackung(id, p.schluessel)}>
           Verbraucht / weg
         </Knopf>
       </div>
@@ -99,7 +84,7 @@ function Eintrag({ b }: { b: BaldWegEintrag }) {
 
 export function BaldWeg() {
   const { baldWeg } = useNutzerdaten();
-  const zutatIds = baldWeg.flatMap((b) => (b.art === 'zutat' ? [b.zutatId] : []));
+  const zutatIds = [...new Set(baldWeg.flatMap((b) => (b.art === 'zutat' ? [b.zutatId] : [])))];
   return (
     <Abschnitt>
       <p className="mb-2 text-sm text-stone-600">
@@ -116,7 +101,7 @@ export function BaldWeg() {
           )}
           <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
             {baldWeg.map((b) => (
-              <Eintrag key={b.art === 'rest' ? `r${b.rest.id}` : b.zutatId} b={b} />
+              <Eintrag key={b.art === 'rest' ? `r${b.rest.id}` : b.zutatId + b.packung.schluessel} b={b} />
             ))}
           </ul>
         </>

@@ -7,7 +7,7 @@ import {
   exportiere,
   importiere,
   istExport,
-  setzeHaltbarBis,
+  packungenHinzufuegen,
   setzeMenge,
   speichereProfil,
   toggleFavorit,
@@ -68,8 +68,7 @@ describe('Import', () => {
 
 describe('Stabilität', () => {
   it('behält das eigene Haltbarkeitsdatum beim Ändern der Menge', async () => {
-    await zumVorrat(['milch'], { milch: 500 });
-    await setzeHaltbarBis('milch', 1234);
+    await packungenHinzufuegen([{ zutatId: 'milch', mengeG: 500, haltbarBis: 1234 }]);
     await setzeMenge('milch', 300);
     expect(await db.vorrat.get('milch')).toMatchObject({ mengeG: 300, haltbarBis: 1234 });
     await setzeMenge('milch', undefined);

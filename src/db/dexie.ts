@@ -1,7 +1,8 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { KaufEintrag } from '../domain/learning';
-import { nachVerbrauch } from '../domain/mengen';
-import { TAG_MS } from '../domain/frische';
+import { zutatById } from '../data';
+import { haltbarkeitTage, TAG_MS } from '../domain/frische';
+import { neuDazu, ordnePackungen, packungSchluessel, setzeGesamt, verbrauche, type Packung } from '../domain/packungen';
 import { datumSchluessel, type PlanEintrag } from '../domain/wochenplan';
 import { istRezept, type PrivatesRezept } from '../domain/rezeptpaket';
 import type { Ausnahme, EigenesRezept, Feedback } from '../domain/types';
@@ -19,17 +20,22 @@ export interface Profil {
   /** Hinweis „ersetzt keine ärztliche Beratung“ bestätigt. */
   hinweisGelesen?: boolean;
   /** Aussehen der App. */
-  design?: 'klassisch' | 'frisch';
+  design?: 'klassisch' | 'frisch' | 'zeitlinie';
   farbschema?: 'system' | 'hell' | 'dunkel';
 }
 
-export interface VorratEintrag {
+/** Die Felder selbst beschreiben die Packung, die zuerst abläuft; ältere App-Stände kennen nur diese eine. */
+export interface VorratEintrag extends Packung {
   zutatId: string;
-  hinzugefuegtAm: number;
-  /** Menge in Gramm (Flüssigkeit ≈ ml); fehlt = Menge unbekannt. */
-  mengeG?: number;
-  /** Eigenes Haltbarkeitsdatum (ms), überschreibt den Richtwert. */
-  haltbarBis?: number;
+  /** Weitere Packungen derselben Zutat mit eigener Haltbarkeit. */
+  weitere?: Packung[];
+}
+
+/** Ein Rezept wurde gekocht (Knopf „Gekocht!“). */
+export interface GekochtEintrag {
+  id?: number;
+  rezeptId: string;
+  am: number;
 }
 
 /** Gekochte Reste im Kühlschrank (nach 1 Tag essen oder einfrieren). */
@@ -87,6 +93,7 @@ export class HistaminDB extends Dexie {
   tiefkuehl!: EntityTable<TiefkuehlEintrag, 'id'>;
   plan!: EntityTable<PlanEintrag, 'id'>;
   privateRezepte!: EntityTable<PrivatesRezept, 'id'>;
+  gekocht!: EntityTable<GekochtEintrag, 'id'>;
 
   constructor(name = 'histamin-app') {
     super(name);
@@ -109,6 +116,7 @@ export class HistaminDB extends Dexie {
       plan: '++id, datum, rezeptId',
     });
     this.version(4).stores({ privateRezepte: 'id, paket' });
+    this.version(5).stores({ gekocht: '++id, rezeptId' });
   }
 }
 
@@ -135,41 +143,69 @@ export async function speichereProfil(teil: Partial<Omit<Profil, 'id'>>): Promis
   });
 }
 
-/** Fügt Zutaten hinzu. Mit Menge wird sie zu einer vorhandenen Menge addiert, ohne Menge bleibt eine bekannte Menge stehen. */
-export async function zumVorrat(ids: string[], mengen: Record<string, number | undefined> = {}): Promise<void> {
+const richtwert = (zutatId: string) => haltbarkeitTage(zutatById.get(zutatId));
+
+/** Alle Packungen eines Eintrags, was zuerst abläuft zuerst. */
+export function packungenVon(e: VorratEintrag | undefined): Packung[] {
+  if (!e) return [];
+  return ordnePackungen([e, ...(Array.isArray(e.weitere) ? e.weitere : [])], richtwert(e.zutatId));
+}
+
+/** Speichert die Packungen einer Zutat; ohne Packung verschwindet sie aus dem Vorrat. */
+async function speicherePackungen(zutatId: string, liste: Packung[]): Promise<void> {
+  const [erste, ...weitere] = ordnePackungen(liste, richtwert(zutatId));
+  if (!erste) await db.vorrat.delete(zutatId);
+  else await db.vorrat.put({ zutatId, ...erste, ...(weitere.length > 0 && { weitere }) });
+}
+
+async function aenderePackungen(zutatId: string, f: (liste: Packung[]) => Packung[]): Promise<void> {
+  await db.transaction('rw', db.vorrat, async () => {
+    const da = await db.vorrat.get(zutatId);
+    if (da) await speicherePackungen(zutatId, f(packungenVon(da)));
+  });
+}
+
+/** Neu Gekauftes in den Vorrat legen. Was schon da ist, behält sein eigenes Haltbarkeitsdatum. */
+export async function packungenHinzufuegen(neu: { zutatId: string; mengeG?: number; haltbarBis?: number }[]): Promise<void> {
   const jetzt = Date.now();
   await db.transaction('rw', db.vorrat, async () => {
-    for (const zutatId of ids) {
-      const da = await db.vorrat.get(zutatId);
-      const neu = mengen[zutatId];
-      const mengeG = neu === undefined ? da?.mengeG : (da?.mengeG ?? 0) + neu;
-      await db.vorrat.put({ zutatId, hinzugefuegtAm: jetzt, ...(mengeG !== undefined && { mengeG }) });
+    for (const { zutatId, mengeG, haltbarBis } of neu) {
+      const da = packungenVon(await db.vorrat.get(zutatId));
+      await speicherePackungen(zutatId, neuDazu(da, { hinzugefuegtAm: jetzt, mengeG, haltbarBis }, richtwert(zutatId)));
     }
   });
 }
 
-/** Setzt die Menge direkt (undefined = unbekannt). */
-export async function setzeMenge(zutatId: string, mengeG: number | undefined): Promise<void> {
-  const da = await db.vorrat.get(zutatId);
-  if (!da) return;
-  const eintrag: VorratEintrag = { ...da };
-  delete eintrag.mengeG;
-  if (mengeG !== undefined && mengeG > 0) eintrag.mengeG = Math.round(mengeG);
-  await db.vorrat.put(eintrag);
+export async function zumVorrat(ids: string[], mengen: Record<string, number | undefined> = {}): Promise<void> {
+  await packungenHinzufuegen(ids.map((zutatId) => ({ zutatId, mengeG: mengen[zutatId] })));
 }
 
-/** Nach dem Kochen: Mengen abziehen, Aufgebrauchtes entfernen. */
+/** Setzt die Gesamtmenge (undefined = unbekannt). Weniger geht von der ältesten Packung ab, mehr kommt zur neuesten. */
+export async function setzeMenge(zutatId: string, mengeG: number | undefined): Promise<void> {
+  await aenderePackungen(zutatId, (l) => setzeGesamt(l, mengeG));
+}
+
+/** Menge und Datum einer einzelnen Packung ändern. */
+export async function aenderePackung(zutatId: string, schluessel: string, neu: { mengeG?: number; haltbarBis?: number }): Promise<void> {
+  await aenderePackungen(zutatId, (l) =>
+    l.map((p) => (packungSchluessel(p) === schluessel ? { hinzugefuegtAm: p.hinzugefuegtAm, ...neu } : p)),
+  );
+}
+
+export async function entfernePackung(zutatId: string, schluessel: string): Promise<void> {
+  await aenderePackungen(zutatId, (l) => l.filter((p) => packungSchluessel(p) !== schluessel));
+}
+
+/** Nach dem Kochen: Mengen abziehen (älteste Packung zuerst), Aufgebrauchtes entfernen. */
 export async function vorratAbziehen(posten: { id: string; g: number; aufgebraucht: boolean }[]): Promise<number> {
   return db.transaction('rw', db.vorrat, async () => {
     let geaendert = 0;
     for (const p of posten) {
-      const da = await db.vorrat.get(p.id);
-      if (!da) continue;
-      const neu = nachVerbrauch(da.mengeG, p.g, p.aufgebraucht);
-      if (neu === 'unveraendert') continue;
+      const da = packungenVon(await db.vorrat.get(p.id));
+      const neu = verbrauche(da, p.g, p.aufgebraucht);
+      if (JSON.stringify(neu) === JSON.stringify(da)) continue;
       geaendert++;
-      if (neu === undefined) await db.vorrat.delete(p.id);
-      else await db.vorrat.put({ ...da, mengeG: Math.round(neu) });
+      await speicherePackungen(p.id, neu);
     }
     return geaendert;
   });
@@ -199,21 +235,13 @@ export async function setzeEinkaufMenge(zutatId: string, mengeG: number | undefi
   await db.einkauf.put(eintrag);
 }
 
-export async function setzeHaltbarBis(zutatId: string, bis: number | undefined): Promise<void> {
-  const da = await db.vorrat.get(zutatId);
-  if (!da) return;
-  const kopie: VorratEintrag = { ...da };
-  if (bis === undefined) delete kopie.haltbarBis;
-  else kopie.haltbarBis = bis;
-  await db.vorrat.put(kopie);
-}
-
-/** Zutat aus dem Vorrat in den Tiefkühler. */
-export async function einfrieren(zutatId: string): Promise<void> {
+/** Eine Packung aus dem Vorrat in den Tiefkühler. */
+export async function einfrieren(zutatId: string, schluessel: string): Promise<void> {
   await db.transaction('rw', db.vorrat, db.tiefkuehl, async () => {
-    const da = await db.vorrat.get(zutatId);
-    await db.tiefkuehl.add({ zutatId, eingefrorenAm: Date.now(), ...(da?.mengeG !== undefined && { mengeG: da.mengeG }) });
-    await db.vorrat.delete(zutatId);
+    const p = packungenVon(await db.vorrat.get(zutatId)).find((x) => packungSchluessel(x) === schluessel);
+    if (!p) return;
+    await db.tiefkuehl.add({ zutatId, eingefrorenAm: Date.now(), ...(p.mengeG !== undefined && { mengeG: p.mengeG }) });
+    await entfernePackung(zutatId, schluessel);
   });
 }
 
@@ -239,9 +267,7 @@ export async function auftauen(id: number): Promise<void> {
     if (!t) return;
     const jetzt = Date.now();
     if (t.zutatId) {
-      const da = await db.vorrat.get(t.zutatId);
-      const mengeG = t.mengeG === undefined ? undefined : (da?.mengeG ?? 0) + t.mengeG;
-      await db.vorrat.put({ zutatId: t.zutatId, hinzugefuegtAm: jetzt, haltbarBis: jetzt + TAG_MS, ...(mengeG !== undefined && { mengeG }) });
+      await packungenHinzufuegen([{ zutatId: t.zutatId, mengeG: t.mengeG, haltbarBis: jetzt + TAG_MS }]);
     } else if (t.rezeptId) {
       await db.reste.add({ rezeptId: t.rezeptId, portionen: t.portionen ?? 1, erstelltAm: jetzt });
     }
@@ -253,8 +279,9 @@ export async function planHinzufuegen(rezeptId: string, datum: string, portionen
   await db.plan.add({ rezeptId, datum, portionen });
 }
 
-/** Nach „Gekocht!“: den frühesten offenen Planeintrag dieses Rezepts (bis heute) abhaken. */
-export async function planGekocht(rezeptId: string): Promise<void> {
+/** Nach „Gekocht!“: merken (für Abwechslung bei den Vorschlägen) und den frühesten offenen Planeintrag bis heute abhaken. */
+export async function alsGekochtMerken(rezeptId: string): Promise<void> {
+  await db.gekocht.add({ rezeptId, am: Date.now() });
   const heute = datumSchluessel(new Date());
   const offen = (await db.plan.where('rezeptId').equals(rezeptId).toArray())
     .filter((p) => !p.gekocht && p.datum <= heute)
@@ -268,10 +295,7 @@ export async function einkaufAbschliessen(): Promise<number> {
     const erledigt = await db.einkauf.filter((e) => e.erledigt).toArray();
     const jetzt = Date.now();
     for (const e of erledigt) {
-      // Mit eingetragener Kaufmenge wird addiert; ohne ist die Gesamtmenge unbekannt
-      const da = await db.vorrat.get(e.zutatId);
-      const mengeG = e.mengeG === undefined ? undefined : (da?.mengeG ?? 0) + e.mengeG;
-      await db.vorrat.put({ zutatId: e.zutatId, hinzugefuegtAm: jetzt, ...(mengeG !== undefined && { mengeG }) });
+      await packungenHinzufuegen([{ zutatId: e.zutatId, mengeG: e.mengeG }]);
       const h = await db.kaufHistorie.get(e.zutatId);
       await db.kaufHistorie.put({ zutatId: e.zutatId, anzahl: (h?.anzahl ?? 0) + 1, zuletzt: jetzt });
     }
@@ -316,6 +340,7 @@ export interface ExportDaten {
   tiefkuehl?: TiefkuehlEintrag[];
   plan?: PlanEintrag[];
   privateRezepte?: PrivatesRezept[];
+  gekocht?: GekochtEintrag[];
 }
 
 export async function exportiere(): Promise<ExportDaten> {
@@ -336,6 +361,7 @@ export async function exportiere(): Promise<ExportDaten> {
     tiefkuehl: await db.tiefkuehl.toArray(),
     plan: await db.plan.toArray(),
     privateRezepte: await db.privateRezepte.toArray(),
+    gekocht: await db.gekocht.toArray(),
   };
 }
 
@@ -377,6 +403,7 @@ export async function importiere(d: ExportDaten): Promise<ImportErgebnis> {
     // Reste, Tiefkühler und Plan: auf dem neuen Gerät übernehmen, wenn dort noch leer
     if ((await db.reste.count()) === 0) await db.reste.bulkAdd((d.reste ?? []).map(ohneId));
     if ((await db.tiefkuehl.count()) === 0) await db.tiefkuehl.bulkAdd((d.tiefkuehl ?? []).map(ohneId));
+    if ((await db.gekocht.count()) === 0) await db.gekocht.bulkAdd((d.gekocht ?? []).map(ohneId));
     if ((await db.plan.count()) === 0) await db.plan.bulkAdd((d.plan ?? []).map(ohneId));
 
     const fbSchluessel = (f: Feedback) => `${f.ziel}|${f.zielId}|${f.datum}`;

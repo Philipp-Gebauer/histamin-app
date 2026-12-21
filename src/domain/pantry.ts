@@ -1,5 +1,6 @@
 import { rezeptAmpel, zutatStufe } from './rating';
 import type { Ausnahmen, Rezept, Zutat } from './types';
+import { empfehlungswert, type Kochverlauf } from './vielfalt';
 
 /** Regel 1: gilt immer als vorhanden. */
 export const GRUNDVORRAT_IMMER = ['salz', 'wasser', 'zucker', 'rapsoel', 'olivenoel', 'sonnenblumenoel'];
@@ -117,19 +118,22 @@ export interface SortierInfo {
   favoriten: Set<string>;
   /** Persönliche Bewertung je Rezept (höher = besser), siehe learning.ts. */
   persoenlich: Map<string, number>;
+  /** Wie oft und wann zuletzt gekocht, siehe vielfalt.ts. */
+  verlauf: Map<string, Kochverlauf>;
 }
 
-/** Regel 4: Favorit, persönliche Bewertung, Zeit, verbrauchter Vorrat. */
-export function sortiereAbgleiche(liste: RezeptAbgleich[], info: SortierInfo): RezeptAbgleich[] {
-  return [...liste].sort((a, b) => {
-    const fav = Number(info.favoriten.has(b.rezept.id)) - Number(info.favoriten.has(a.rezept.id));
-    if (fav !== 0) return fav;
-    const pers = (info.persoenlich.get(b.rezept.id) ?? 0) - (info.persoenlich.get(a.rezept.id) ?? 0);
-    if (pers !== 0) return pers;
-    const zeit = a.rezept.minuten - b.rezept.minuten;
-    if (zeit !== 0) return zeit;
-    return b.verbrauchterVorrat - a.verbrauchterVorrat;
-  });
+/** Regel 4: Beliebtes und selten Gekochtes zuerst, gerade Gekochtes macht Pause, schlecht Bewertetes ans Ende. */
+export function sortiereAbgleiche(liste: RezeptAbgleich[], info: SortierInfo, jetzt = Date.now()): RezeptAbgleich[] {
+  return liste
+    .map((a) => {
+      const id = a.rezept.id;
+      return {
+        a,
+        wert: empfehlungswert(id, { favorit: info.favoriten.has(id), persoenlich: info.persoenlich.get(id), verlauf: info.verlauf.get(id) }, jetzt),
+      };
+    })
+    .sort((x, y) => y.wert - x.wert)
+    .map((x) => x.a);
 }
 
 export interface Einkaufstipp {

@@ -6,7 +6,7 @@ import { sucheRezepte } from '../../app/rezeptsuche';
 import { href } from '../../app/router';
 import { FilterAuswahl, FilterKnopf } from './FilterAuswahl';
 import { Wochenplan } from './Wochenplan';
-import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne } from '../../components/ui';
+import { Abschnitt, Chip, FodmapAmpel, Karte, Kopf, Leer, StufenBadge, Sterne, Zeitlinie } from '../../components/ui';
 import { NAEHRWERTE, zutatById, zutatName } from '../../data';
 import { statistik } from '../../domain/learning';
 import { kurzText, naehrwerteProPortion } from '../../domain/naehrwerte';
@@ -32,13 +32,9 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
 
   const { kochbar, fast, weitere, unpassend } = useMemo(() => {
     const optionen = filterOptionen(filter);
-    const gekocht = new Set([
-      ...daten.feedback.flatMap((f) => (f.ziel === 'rezept' ? [f.zielId] : [])),
-      ...daten.plan.flatMap((p) => (p.gekocht ? [p.rezeptId] : [])),
-    ]);
     const passtZumFilter = (r: Rezept) => {
       if (optionen.length === 0) return true;
-      const info = rezeptInfo(r, zutatById, NAEHRWERTE, daten.ausnahmen, gekocht.has(r.id));
+      const info = rezeptInfo(r, zutatById, NAEHRWERTE, daten.ausnahmen, daten.verlauf.has(r.id));
       return optionen.every((o) => o.passt(info));
     };
     const gefiltert = sucheRezepte(daten.alleRezepte, text).filter(
@@ -53,7 +49,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
     for (const r of gefiltert) {
       (passtZumProfil(r, daten.kontext) ? passend : unpassend).push(gleicheAb(r, daten.kontext));
     }
-    const info = { favoriten: daten.favoriten, persoenlich: daten.persoenlich };
+    const info = { favoriten: daten.favoriten, persoenlich: daten.persoenlich, verlauf: daten.verlauf };
     const wieGewuenscht = (l: RezeptAbgleich[]) =>
       sortiereNach(sortiereAbgleiche(l, info), sortierung, (a) => ({ rezept: a.rezept, ...naehrwerteProPortion(a.rezept, NAEHRWERTE) }));
     const sortiert = wieGewuenscht(passend);
@@ -137,6 +133,7 @@ export function RecipesTab({ ansicht = 'rezepte' }: { ansicht?: 'rezepte' | 'woc
       </div>
       {filterOffen && <FilterAuswahl aktiv={filter} treffer={treffer} sortierung={sortierung} onSortierung={setSortierung} onAendern={setFilter} onZu={filterZu} />}
 
+      {treffer > 0 && <p className="nur-zeitlinie px-4 pt-2 text-xs text-stone-500">Linie = Kochzeit, ganze Breite ab 2 Stunden</p>}
       {vorratLeer && (
         <Abschnitt>
           <Karte className="border-teal-200 bg-teal-50">
@@ -223,9 +220,9 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
         const stat = statistik(daten.feedbackNachZiel.get(`rezept:${r.id}`) ?? []);
         return (
           <li key={r.id}>
-            <Karte href={href('rezept', r.id)}>
+            <Karte href={href('rezept', r.id)} className="rezept-zeile">
               <div className="flex items-start justify-between gap-2">
-                <p className="font-medium leading-snug">
+                <p className="zeile-titel font-medium leading-snug">
                   {daten.favoriten.has(r.id) && <span className="text-amber-500">★ </span>}
                   {r.titel}
                 </p>
@@ -249,6 +246,7 @@ function Liste({ abgleiche, fehlendZeigen }: { abgleiche: RezeptAbgleich[]; fehl
                   Mit Ersatz: {a.ersatz.map((e) => `${zutatName(e.durch)} statt ${zutatName(e.fuer)}`).join(', ')}
                 </p>
               )}
+              <Zeitlinie anteil={r.minuten / 120} />
             </Karte>
           </li>
         );

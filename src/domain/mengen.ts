@@ -87,10 +87,3 @@ export function verbrauchFuer(rezept: Rezept, portionen: number, grundvorrat: Se
     .filter((z) => !z.optional && !GRUNDVORRAT_IMMER.includes(z.id) && !grundvorrat.has(z.id))
     .map((z) => ({ id: z.id, g: z.mengeG * faktor }));
 }
-
-/** Neue Menge nach dem Kochen; `undefined` = Eintrag entfernen (aufgebraucht). */
-export function nachVerbrauch(altG: number | undefined, verbrauchtG: number, aufgebraucht: boolean): number | undefined | 'unveraendert' {
-  if (altG === undefined) return aufgebraucht ? undefined : 'unveraendert';
-  const rest = altG - verbrauchtG;
-  return rest <= 0.5 || aufgebraucht ? undefined : rest;
-}

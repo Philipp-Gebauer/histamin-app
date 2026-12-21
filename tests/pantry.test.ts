@@ -107,12 +107,10 @@ describe('sortiereAbgleiche und einkaufstipps', () => {
   const r3 = rezept('r3', [{ id: 'zucchini', mengeG: 1 }, { id: 'karotte', mengeG: 1 }]);
   const abgleiche = [r1, r2, r3].map((r) => gleicheAb(r, k));
 
-  it('sortiert Favorit vor persönlicher Bewertung vor Zeit', () => {
-    const ids = (favs: string[], pers: [string, number][]) =>
-      sortiereAbgleiche(abgleiche, { favoriten: new Set(favs), persoenlich: new Map(pers) }).map((a) => a.rezept.id);
-    expect(ids([], [])).toEqual(['r2', 'r3', 'r1']);
-    expect(ids([], [['r1', 1]])).toEqual(['r1', 'r2', 'r3']);
-    expect(ids(['r3'], [['r1', 1]])).toEqual(['r3', 'r1', 'r2']);
+  it('sortiert Beliebtes vor Neues und schlecht Bewertetes ans Ende', () => {
+    const verlauf = new Map([['r1', { anzahl: 1, zuletzt: 0 }], ['r3', { anzahl: 1, zuletzt: 0 }]]);
+    const ids = sortiereAbgleiche(abgleiche, { favoriten: new Set(['r1']), persoenlich: new Map([['r1', 2], ['r3', -1]]), verlauf }).map((a) => a.rezept.id);
+    expect(ids).toEqual(['r1', 'r2', 'r3']);
   });
 
   it('zählt, wie viele Rezepte eine fehlende Zutat freischaltet', () => {

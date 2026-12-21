@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
+import { tagMonat } from '../../components/texte';
 import { Knopf } from '../../components/ui';
 import { zutatName } from '../../data';
-import { planGekocht, resteSpeichern, vorratAbziehen } from '../../db/dexie';
+import { alsGekochtMerken, resteSpeichern, vorratAbziehen } from '../../db/dexie';
 import { mengeText, verbrauchFuer } from '../../domain/mengen';
 import { gleicheAb } from '../../domain/pantry';
 import type { Rezept } from '../../domain/types';
@@ -56,7 +57,7 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
 
   async function nachDemKochen() {
     await resteSpeichern(rezept.id, reste, resteEinfrieren);
-    await planGekocht(rezept.id);
+    await alsGekochtMerken(rezept.id);
   }
 
   const umschalten = (menge: Set<string>, setzen: (s: Set<string>) => void, id: string) => {
@@ -101,6 +102,7 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
         {posten.map((p) => {
           const alt = daten.vorratMengen.get(p.id);
           const an = !abwahl.has(p.id);
+          const packungen = daten.packungen.get(p.id) ?? [];
           return (
             <li key={p.id} className="py-1">
               <label className="flex min-h-11 cursor-pointer items-center gap-3">
@@ -112,6 +114,9 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
                       ? `− ${mengeText(p.id, p.g)} · bleibt ${alt - p.g > 0.5 ? mengeText(p.id, alt - p.g) : 'nichts (wird entfernt)'}`
                       : `Menge nicht eingetragen (${mengeText(p.id, p.g)} verbraucht)`}
                   </span>
+                  {packungen.length > 1 && (
+                    <span className="block text-xs text-stone-500">zuerst die Packung bis {tagMonat(packungen[0].frische.bis)}</span>
+                  )}
                 </span>
               </label>
               {an && alt === undefined && (
@@ -122,7 +127,7 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
                     onChange={() => umschalten(aufgebraucht, setAufgebraucht, p.id)}
                     className="h-4 w-4 accent-teal-700"
                   />
-                  aufgebraucht – aus dem Vorrat nehmen
+                  {packungen.length > 1 ? 'ältere Packung aufgebraucht – aus dem Vorrat nehmen' : 'aufgebraucht – aus dem Vorrat nehmen'}
                 </label>
               )}
             </li>
@@ -132,7 +137,13 @@ export function VorratAbziehen({ rezept, portionen, onFertig }: { rezept: Rezept
       {resteBlock}
       <div className="mt-2 flex flex-wrap gap-2">
         <Knopf onClick={abziehen}>Abziehen und bewerten</Knopf>
-        <Knopf art="leise" onClick={onFertig}>
+        <Knopf
+          art="leise"
+          onClick={async () => {
+            await alsGekochtMerken(rezept.id);
+            onFertig();
+          }}
+        >
           Überspringen
         </Knopf>
       </div>

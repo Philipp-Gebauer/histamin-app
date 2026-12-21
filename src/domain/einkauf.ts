@@ -8,6 +8,8 @@ export interface Posten {
   zutatId?: string;
   /** Gesamtmenge aller Exemplare */
   mengeG?: number;
+  /** Haltbarkeitsdatum von der Packung (ms) */
+  haltbarBis?: number;
   /** Wie oft dasselbe Produkt gescannt wurde (fehlt = 1) */
   anzahl?: number;
   an: boolean;
@@ -37,21 +39,15 @@ export function offenePosten(posten: Posten[]): Posten[] {
   return posten.filter((p) => p.code && !p.zutatId);
 }
 
-/** Was in den Vorrat kommt und was als offen übrig bleibt. */
+/** Was in den Vorrat kommt (je Produkt eine Packung) und was als offen übrig bleibt. */
 export function einkaufAufteilen(posten: Posten[]): {
-  ids: string[];
-  mengen: Record<string, number | undefined>;
+  packungen: { zutatId: string; mengeG?: number; haltbarBis?: number }[];
   rest: Posten[];
 } {
-  const mengen: Record<string, number | undefined> = {};
-  for (const p of posten) {
-    if (!p.an || !p.zutatId) continue;
-    const id = p.zutatId;
-    // Bekannte Mengen addieren; ist eine unbekannt, bleibt die Summe unbekannt
-    if (!(id in mengen)) mengen[id] = p.mengeG;
-    else mengen[id] = mengen[id] === undefined || p.mengeG === undefined ? undefined : mengen[id] + p.mengeG;
-  }
-  return { ids: Object.keys(mengen), mengen, rest: offenePosten(posten) };
+  return {
+    packungen: posten.flatMap((p) => (p.an && p.zutatId ? [{ zutatId: p.zutatId, mengeG: p.mengeG, haltbarBis: p.haltbarBis }] : [])),
+    rest: offenePosten(posten),
+  };
 }
 
 const STATUS = ['laden', 'ok', 'unbekannt', 'offline'];

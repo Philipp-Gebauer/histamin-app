@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react';
+import { useRef, type CSSProperties, type ReactNode } from 'react';
 import { zurueck } from '../app/router';
 import type { Ampel, HistaminStufe, Sicherheit, Warnmarke } from '../domain/types';
 import { STUFEN_TEXT, WARNMARKEN_TEXT } from './texte';
@@ -14,7 +14,8 @@ const STUFEN_FARBE: Record<HistaminStufe, string> = {
 export function StufenBadge({ stufe, persoenlich, klein }: { stufe: HistaminStufe; persoenlich?: boolean; klein?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center gap-1 rounded-full font-medium ring-1 ${STUFEN_FARBE[stufe]} ${
+      data-stufe={stufe}
+      className={`stufe inline-flex shrink-0 items-center gap-1 rounded-full font-medium ring-1 ${STUFEN_FARBE[stufe]} ${
         klein ? 'px-1.5 py-0 text-[11px]' : 'px-2 py-0.5 text-xs'
       }`}
       title={`Histamin-Stufe ${stufe}: ${STUFEN_TEXT[stufe]}`}
@@ -97,7 +98,7 @@ export function Sterne({ wert, onWahl, groesse = 'text-lg' }: { wert?: number; o
 
 export function Kopf({ titel, zurueckNach, rechts }: { titel: string; zurueckNach?: string[]; rechts?: ReactNode }) {
   return (
-    <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-stone-200 bg-stone-50/95 px-3 py-2 backdrop-blur">
+    <header className="kopf sticky top-0 z-10 flex items-center gap-2 border-b border-stone-200 bg-stone-50/95 px-3 py-2 backdrop-blur">
       {zurueckNach && (
         <button
           type="button"
@@ -119,7 +120,7 @@ export function Abschnitt({ titel, children, rechts }: { titel?: string; childre
     <section className="px-4 py-3">
       {titel && (
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-500">{titel}</h2>
+          <h2 className="abschnitt-titel text-sm font-semibold uppercase tracking-wide text-stone-500">{titel}</h2>
           {rechts}
         </div>
       )}
@@ -193,6 +194,11 @@ export function Chip({ children, aktiv, onClick }: { children: ReactNode; aktiv?
       {children}
     </button>
   );
+}
+
+/** Zeit als Linie, nur im Design „Zeitlinie“ sichtbar (sonst per CSS ausgeblendet). Die Zahl steht immer auch als Text daneben. */
+export function Zeitlinie({ anteil, art = 'zeit' }: { anteil: number; art?: string }) {
+  return <span className="zeitlinie" data-art={art} style={{ '--anteil': Math.min(1, Math.max(0.02, anteil)) } as CSSProperties} aria-hidden />;
 }
 
 export function Leer({ children }: { children: ReactNode }) {

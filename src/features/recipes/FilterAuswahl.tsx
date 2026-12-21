@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Blatt } from '../../components/Blatt';
 import { Chip, Knopf } from '../../components/ui';
 import { FILTER_GRUPPEN, filterUmschalten, SORTIERUNGEN, type Sortierung } from '../../domain/rezeptfilter';
 
@@ -42,27 +42,8 @@ export function FilterAuswahl({
   onAendern: (neu: string[]) => void;
   onZu: () => void;
 }) {
-  useEffect(() => {
-    const taste = (e: KeyboardEvent) => e.key === 'Escape' && onZu();
-    window.addEventListener('keydown', taste);
-    return () => window.removeEventListener('keydown', taste);
-  }, [onZu]);
-
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40" onClick={onZu}>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label="Rezepte sortieren und filtern"
-        className="flex max-h-[85%] w-full max-w-lg flex-col rounded-t-2xl bg-flaeche shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between px-4 pt-4">
-          <h2 className="text-lg font-semibold">Sortieren & filtern</h2>
-          <button type="button" onClick={onZu} className="h-10 w-10 text-stone-500" aria-label="Schließen">
-            ✕
-          </button>
-        </div>
+    <Blatt titel="Sortieren & filtern" label="Rezepte sortieren und filtern" onZu={onZu}>
         <div className="space-y-4 overflow-y-auto px-4 py-2">
           <div role="group" aria-label="Sortieren">
             <p className="mb-2 text-sm font-medium text-stone-600">Sortieren</p>
@@ -100,7 +81,6 @@ export function FilterAuswahl({
             {treffer === 0 ? 'Keine Treffer' : `${treffer} Rezept${treffer === 1 ? '' : 'e'} anzeigen`}
           </Knopf>
         </div>
-      </div>
-    </div>
+    </Blatt>
   );
 }

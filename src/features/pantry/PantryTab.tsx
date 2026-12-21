@@ -7,20 +7,20 @@ import { CodeScanner } from '../../components/CodeScanner';
 import { EinkaufScannen } from './EinkaufScannen';
 import { TeilenDialog } from '../../components/TeilenDialog';
 import { ZutatSuche } from '../../components/ZutatSuche';
-import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer, StufenBadge } from '../../components/ui';
+import { Abschnitt, Chip, Karte, Knopf, Kopf, Leer } from '../../components/ui';
 import { KATEGORIEN, zutatById, zutatName } from '../../data';
-import { aufEinkaufsliste, db, einkaufAbschliessen, setzeEinkaufMenge, setzeMenge, zumVorrat } from '../../db/dexie';
-import { frischeText } from '../../domain/frische';
-import { FRISCHE_FARBE } from '../../components/texte';
+import { aufEinkaufsliste, db, einkaufAbschliessen, setzeEinkaufMenge, zumVorrat } from '../../db/dexie';
 import { nachGaengen } from '../../domain/gaenge';
 import { BaldWeg } from './BaldWeg';
+import { MengenRegler } from './MengenRegler';
 import { Tiefkuehler } from './Tiefkuehler';
-import { einheitFuer, mengeText, schrittG } from '../../domain/mengen';
+import { NeuGekauft, VorratZeile } from './VorratZeile';
 import { haeufigGekauft } from '../../domain/learning';
 import { erkenneCode } from '../../domain/produkt';
 import type { TeilArt } from '../../domain/teilen';
 import { einkaufstipps, gleicheAb, GRUNDVORRAT_IMMER, passtZumProfil } from '../../domain/pantry';
-import { zutatStufe } from '../../domain/rating';
+
+const KEINE = new Set<string>();
 
 async function inVorrat(id: string) {
   await zumVorrat([id]);
@@ -156,66 +156,12 @@ function TeilenKnopf({ art, ids }: { art: TeilArt; ids: string[] }) {
   );
 }
 
-/** − Menge + ; Tippen auf die Zahl erlaubt eine genaue Eingabe. Ohne Menge: „Menge?“. */
-export function MengenRegler({
-  id,
-  mengeG,
-  setzen = setzeMenge,
-  frage = 'Wie viel',
-}: {
-  id: string;
-  mengeG: number | undefined;
-  setzen?: (id: string, g: number | undefined) => Promise<void>;
-  frage?: string;
-}) {
-  const schritt = schrittG(id);
-  const e = einheitFuer(id);
-  const einheit = e.art === 'stk' ? 'Stück' : e.art === 'ml' ? 'ml' : 'g';
-
-  function eingeben() {
-    const vorher = mengeG === undefined ? '' : String(e.art === 'stk' ? Math.round((mengeG / e.g) * 2) / 2 : Math.round(mengeG));
-    const antwort = window.prompt(`${frage} ${zutatName(id)}? (in ${einheit}, leer = unbekannt)`, vorher);
-    if (antwort === null) return;
-    const zahl = Number(antwort.replace(',', '.'));
-    if (!antwort.trim()) void setzen(id, undefined);
-    else if (zahl > 0) void setzen(id, e.art === 'stk' ? zahl * e.g : zahl);
-  }
-
-  if (mengeG === undefined)
-    return (
-      <button type="button" onClick={eingeben} className="min-h-10 rounded-lg px-2 text-xs text-stone-500 ring-1 ring-stone-300">
-        Menge?
-      </button>
-    );
-  return (
-    <span className="inline-flex items-center gap-0.5">
-      <button
-        type="button"
-        onClick={() => void setzen(id, mengeG - schritt > 0 ? mengeG - schritt : undefined)}
-        className="h-10 w-9 rounded-lg text-lg text-teal-700"
-        aria-label={`${zutatName(id)} weniger`}
-      >
-        −
-      </button>
-      <button type="button" onClick={eingeben} className="min-h-10 min-w-16 rounded-lg px-1 text-center font-medium tabular-nums">
-        {mengeText(id, mengeG)}
-      </button>
-      <button
-        type="button"
-        onClick={() => void setzen(id, mengeG + schritt)}
-        className="h-10 w-9 rounded-lg text-lg text-teal-700"
-        aria-label={`${zutatName(id)} mehr`}
-      >
-        +
-      </button>
-    </span>
-  );
-}
-
 function Vorrat() {
   const daten = useNutzerdaten();
   const [einkaufScannen, setEinkaufScannen] = useState<false | { bon?: File; pruefen?: boolean }>(false);
   const angefangen = useEinkaufEntwurf().length;
+  /** Schon vorhandene Zutat noch einmal gewählt: als neue Packung dazulegen. */
+  const [neu, setNeu] = useState<string>();
   const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
   const grund = [...GRUNDVORRAT_IMMER, ...daten.profil.grundvorrat];
 
@@ -235,9 +181,10 @@ function Vorrat() {
         <ZutatSuche
           platzhalter="Was hast du zu Hause? Zutat hinzufügen …"
           ausnahmen={daten.ausnahmen}
-          ausblenden={daten.vorrat}
-          onWahl={(z) => inVorrat(z.id)}
+          ausblenden={KEINE}
+          onWahl={(z) => (daten.vorrat.has(z.id) ? setNeu(z.id) : inVorrat(z.id))}
         />
+        {neu && <NeuGekauft id={neu} onZu={() => setNeu(undefined)} />}
         <div className="mt-3 rounded-xl border border-stone-200 bg-flaeche p-3">
           <p className="text-sm font-medium">Eingekauft?</p>
           <p className="mb-2 text-xs text-stone-500">
@@ -283,34 +230,16 @@ function Vorrat() {
           <Leer>Noch nichts eingetragen.</Leer>
         ) : (
           <div className="space-y-3">
+            <p className="nur-zeitlinie text-xs text-stone-500">Linie = so lange hält es noch, ganze Breite ab 2 Wochen</p>
             {KATEGORIEN.map((k) => {
               const ids = [...daten.vorrat].filter((id) => zutatById.get(id)?.kategorie === k);
               if (ids.length === 0) return null;
               return (
                 <div key={k}>
                   <p className="mb-1 text-xs font-medium text-stone-500">{k}</p>
-                  <ul className="divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
+                  <ul className="vorrat-liste divide-y divide-stone-100 rounded-xl border border-stone-200 bg-flaeche">
                     {ids.map((id) => (
-                      <li key={id} className="flex min-h-12 items-center gap-2 py-1 pl-3 pr-1 text-sm">
-                        <div className="min-w-0 flex-1">
-                          <a href={href('check', 'zutat', id)} className="flex items-center gap-1.5">
-                            <span className="truncate">{zutatName(id)}</span>
-                            <StufenBadge stufe={zutatStufe(zutatById.get(id)!, daten.ausnahmen)} klein />
-                          </a>
-                          <span className="flex flex-wrap gap-x-2 text-xs">
-                            {daten.frischeVon.get(id) && (
-                              <span className={FRISCHE_FARBE[daten.frischeVon.get(id)!.stufe]}>{frischeText(daten.frischeVon.get(id)!)}</span>
-                            )}
-                            <a href={href('aufbrauchen', id)} className="text-teal-700">
-                              Rezepte damit
-                            </a>
-                          </span>
-                        </div>
-                        <MengenRegler id={id} mengeG={daten.vorratMengen.get(id)} />
-                        <button type="button" onClick={() => db.vorrat.delete(id)} className="min-h-10 px-2 text-stone-400" aria-label={`${zutatName(id)} entfernen`}>
-                          ✕
-                        </button>
-                      </li>
+                      <VorratZeile key={id} id={id} />
                     ))}
                   </ul>
                 </div>
@@ -350,7 +279,7 @@ function Einkauf() {
 
   async function abschliessen() {
     const n = await einkaufAbschliessen();
-    setMeldung(`${n} Zutat${n === 1 ? '' : 'en'} in den Vorrat übernommen.`);
+    setMeldung(`${n} Zutat${n === 1 ? '' : 'en'} in den Vorrat übernommen. Steht ein Datum auf der Packung, tippe im Vorrat auf die Haltbarkeit.`);
   }
 
 

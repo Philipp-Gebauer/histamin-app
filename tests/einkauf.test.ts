@@ -7,16 +7,14 @@ describe('einkaufAufteilen', () => {
   it('übernimmt Erkanntes und behält unbekannte Barcodes', () => {
     const unbekannt = p({ code: '1', status: 'unbekannt', an: false });
     const r = einkaufAufteilen([unbekannt, p({ code: '2', zutatId: 'reis', mengeG: 500 }), p({ code: '3', zutatId: 'reis', mengeG: 250 })]);
-    expect(r.ids).toEqual(['reis']);
-    expect(r.mengen.reis).toBe(750);
+    expect(r.packungen).toEqual([{ zutatId: 'reis', mengeG: 500 }, { zutatId: 'reis', mengeG: 250 }]);
     expect(r.rest).toEqual([unbekannt]);
   });
   it('lässt Abgewähltes und Bon-Zeilen ohne Zutat weg', () => {
-    expect(einkaufAufteilen([p({ zutatId: 'reis', an: false }), p({ produkt: 'Bon: Shampoo', an: false })])).toEqual({ ids: [], mengen: {}, rest: [] });
+    expect(einkaufAufteilen([p({ zutatId: 'reis', an: false }), p({ produkt: 'Bon: Shampoo', an: false })])).toEqual({ packungen: [], rest: [] });
   });
-  it('macht die Summe unbekannt, sobald eine Menge fehlt', () => {
-    for (const m of [[500, undefined, 200], [undefined, 500]])
-      expect(einkaufAufteilen(m.map((mengeG) => p({ zutatId: 'reis', mengeG }))).mengen.reis).toBeUndefined();
+  it('gibt das Datum von der Packung weiter', () => {
+    expect(einkaufAufteilen([p({ zutatId: 'ei', mengeG: 600, haltbarBis: 9 })]).packungen).toEqual([{ zutatId: 'ei', mengeG: 600, haltbarBis: 9 }]);
   });
 });
 

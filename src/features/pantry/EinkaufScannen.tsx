@@ -3,11 +3,13 @@ import { aktualisierePosten, barcodeAufnehmen, nochmalNachschlagen, setzePosten,
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { CodeScanner } from '../../components/CodeScanner';
+import { PackungDialog } from '../../components/PackungDialog';
+import { tagMonat } from '../../components/texte';
 import { ZutatSuche } from '../../components/ZutatSuche';
 import { Abschnitt, Knopf, Leer } from '../../components/ui';
 import { zutatenSuche, zutatName } from '../../data';
-import { zumVorrat } from '../../db/dexie';
-import { einheitFuer, mengeText } from '../../domain/mengen';
+import { packungenHinzufuegen } from '../../db/dexie';
+import { mengeText } from '../../domain/mengen';
 import { bonZeilen } from '../../domain/bon';
 import { einkaufAufteilen, offenePosten, type Posten } from '../../domain/einkauf';
 import { erkenneCode } from '../../domain/produkt';
@@ -33,6 +35,7 @@ export function EinkaufScannen({
   const [scannen, setScannen] = useState(!bonDatei && !nurPruefen);
   const [speichert, setSpeichert] = useState(false);
   const [aendern, setAendern] = useState<string>();
+  const [packung, setPackung] = useState<Posten>();
   const [bonStatus, setBonStatus] = useState('');
 
   /** Kassenbon: Texterkennung läuft auf dem Handy (tesseract.js), das Foto verlässt das Gerät nicht. */
@@ -72,21 +75,12 @@ export function EinkaufScannen({
     if (!barcodeAufnehmen(c.code)) zeigeMeldung('Noch eins vom selben Produkt');
   }
 
-  function mengeEingeben(p: Posten) {
-    if (!p.zutatId) return;
-    const e = einheitFuer(p.zutatId);
-    const einheit = e.art === 'stk' ? 'Stück' : e.art === 'ml' ? 'ml' : 'g';
-    const antwort = window.prompt(`Menge ${zutatName(p.zutatId)} (in ${einheit}, leer = unbekannt)`);
-    if (antwort === null) return;
-    const zahl = Number(antwort.replace(',', '.'));
-    aktualisierePosten(p.schluessel, { anzahl: 1, mengeG: zahl > 0 ? (e.art === 'stk' ? zahl * e.g : zahl) : undefined });
-  }
-
   async function uebernehmen() {
-    const { ids, mengen, rest } = einkaufAufteilen(posten);
+    const { packungen, rest } = einkaufAufteilen(posten);
+    const anzahlZutaten = new Set(packungen.map((p) => p.zutatId)).size;
     setSpeichert(true);
     try {
-      await zumVorrat(ids, mengen);
+      await packungenHinzufuegen(packungen);
     } catch {
       window.alert('Das Speichern hat nicht geklappt. Dein Einkauf ist noch da: Schließe die App ganz, öffne sie neu und versuche es im Reiter Vorrat noch einmal.');
       return;
@@ -94,7 +88,7 @@ export function EinkaufScannen({
       setSpeichert(false);
     }
     setzePosten(() => rest);
-    zeigeMeldung(`${ids.length} Zutat${ids.length === 1 ? '' : 'en'} in den Vorrat übernommen`);
+    zeigeMeldung(`${anzahlZutaten} Zutat${anzahlZutaten === 1 ? '' : 'en'} in den Vorrat übernommen`);
     if (rest.length === 0) onFertig();
   }
 
@@ -128,9 +122,18 @@ export function EinkaufScannen({
           onSchliessen={() => setScannen(false)}
         />
       )}
+      {packung?.zutatId && (
+        <PackungDialog
+          zutatId={packung.zutatId}
+          titel={zutatName(packung.zutatId)}
+          start={packung}
+          onSpeichern={(neu) => aktualisierePosten(packung.schluessel, { anzahl: 1, ...neu })}
+          onZu={() => setPackung(undefined)}
+        />
+      )}
       <Abschnitt titel="Einkauf prüfen">
         <p className="mb-2 text-sm text-stone-600">
-          Haken = kommt in den Vorrat. Tippe auf eine Zutat, um sie zu ändern, oder auf die Menge, um sie anzupassen.
+          Haken = kommt in den Vorrat. Tippe auf eine Zutat, um sie zu ändern, oder auf die Menge, um Menge und Haltbarkeit einzutragen.
         </p>
         {offen > 0 && (
           <div className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900" role="status">
@@ -177,8 +180,9 @@ export function EinkaufScannen({
                     </span>
                   </div>
                   {p.zutatId && (
-                    <button type="button" onClick={() => mengeEingeben(p)} className="min-h-10 rounded-lg px-2 text-xs ring-1 ring-stone-300">
+                    <button type="button" onClick={() => setPackung(p)} className="min-h-10 rounded-lg px-2 text-xs ring-1 ring-stone-300">
                       {p.mengeG !== undefined ? mengeText(p.zutatId, p.mengeG) : 'Menge?'}
+                      <span className="block text-stone-500">{p.haltbarBis ? `bis ${tagMonat(p.haltbarBis)}` : 'Datum?'}</span>
                     </button>
                   )}
                 </div>

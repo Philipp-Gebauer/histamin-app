@@ -30,3 +30,10 @@ export const FRISCHE_FARBE: Record<'ok' | 'bald' | 'heute' | 'abgelaufen', strin
   heute: 'text-red-700 font-medium',
   abgelaufen: 'text-red-700 font-medium',
 };
+
+/** „24.12.“, bei mehr als einem halben Jahr Abstand mit Jahr */
+export function tagMonat(ms: number): string {
+  const d = new Date(ms);
+  const weitWeg = Math.abs(ms - Date.now()) > 180 * 86400000;
+  return `${d.getDate()}.${d.getMonth() + 1}.${weitWeg ? d.getFullYear() : ''}`;
+}

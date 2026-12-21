@@ -3,9 +3,11 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { NINA_REZEPTE, REZEPTE, gerichtById, zutatById } from '../data';
 import {
   db,
+  packungenVon,
   STANDARD_PROFIL,
   verbindungSichern,
   type EinkaufEintrag,
+  type GekochtEintrag,
   type Profil,
   type Rest,
   type Rezeptwunsch,
@@ -13,6 +15,8 @@ import {
   type VorratEintrag,
 } from '../db/dexie';
 import { frische, haltbarkeitTage, RESTE_TAGE, type Frische } from '../domain/frische';
+import { gesamtMenge, packungSchluessel, type Packung } from '../domain/packungen';
+import { kochverlauf, type Kochverlauf } from '../domain/vielfalt';
 import type { PlanEintrag } from '../domain/wochenplan';
 import { gruppiereNachZiel, persoenlicheBewertung, type KaufEintrag } from '../domain/learning';
 import type { PrivatesRezept } from '../domain/rezeptpaket';
@@ -37,10 +41,17 @@ interface Rohdaten {
   plan: PlanEintrag[];
   /** Aus privaten Rezeptdateien, sichtbar im Nina-Modus. */
   privateRezepte: PrivatesRezept[];
+  gekocht: GekochtEintrag[];
 }
 
 /** Eintrag für „Bald weg“: eine Zutat im Vorrat oder gekochte Reste. */
-export type BaldWeg = { frische: Frische } & ({ art: 'zutat'; zutatId: string } | { art: 'rest'; rest: Rest });
+export type BaldWeg = { frische: Frische } & (
+  /** weitere = Packungen derselben Zutat, die noch frisch sind */
+  | { art: 'zutat'; zutatId: string; packung: PackungMitFrische; weitere: number }
+  | { art: 'rest'; rest: Rest }
+);
+
+export type PackungMitFrische = Packung & { schluessel: string; frische: Frische };
 
 export interface Nutzerdaten extends Rohdaten {
   /** Der Speicher ist trotz mehrerer Versuche nicht erreichbar. */
@@ -53,8 +64,10 @@ export interface Nutzerdaten extends Rohdaten {
   feedbackNachZiel: Map<string, Feedback[]>;
   persoenlich: Map<string, number>;
   zutatenVon: (f: Feedback) => string[];
-  /** Frische je Vorratszutat. */
-  frischeVon: Map<string, Frische>;
+  /** Packungen je Vorratszutat, was zuerst abläuft zuerst. */
+  packungen: Map<string, PackungMitFrische[]>;
+  /** Wie oft und wann zuletzt je Rezept gekocht wurde. */
+  verlauf: Map<string, Kochverlauf>;
   /** Alles, was bald verbraucht werden sollte (Stufe bald/heute/abgelaufen), dringendstes zuerst. */
   baldWeg: BaldWeg[];
 }
@@ -76,10 +89,11 @@ const LEER: Rohdaten = {
   tiefkuehl: [],
   plan: [],
   privateRezepte: [],
+  gekocht: [],
 };
 
 async function ladeAlles(): Promise<Rohdaten> {
-  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche, reste, tiefkuehl, plan, privateRezepte] =
+  const [profil, vorrat, favoriten, ausnahmen, feedback, einkauf, kaufHistorie, eigeneRezepte, wuensche, reste, tiefkuehl, plan, privateRezepte, gekocht] =
     await Promise.all([
       db.profil.get('ich'),
       db.vorrat.toArray(),
@@ -94,12 +108,18 @@ async function ladeAlles(): Promise<Rohdaten> {
       db.tiefkuehl.orderBy('eingefrorenAm').toArray(),
       db.plan.orderBy('datum').toArray(),
       db.privateRezepte.toArray(),
+      db.gekocht.toArray(),
     ]);
   return {
     geladen: true,
     profil: { ...STANDARD_PROFIL, ...profil },
     vorrat: new Set(vorrat.map((v) => v.zutatId)),
-    vorratMengen: new Map(vorrat.flatMap((v) => (v.mengeG !== undefined ? [[v.zutatId, v.mengeG] as const] : []))),
+    vorratMengen: new Map(
+      vorrat.flatMap((v) => {
+        const g = gesamtMenge(packungenVon(v));
+        return g !== undefined ? [[v.zutatId, g] as const] : [];
+      }),
+    ),
     favoriten: new Set(favoriten.map((f) => f.rezeptId)),
     ausnahmen: Object.fromEntries(ausnahmen.map((a) => [a.zutatId, a.ausnahme])),
     feedback,
@@ -112,6 +132,7 @@ async function ladeAlles(): Promise<Rohdaten> {
     tiefkuehl,
     plan,
     privateRezepte,
+    gekocht,
   };
 }
 
@@ -175,11 +196,31 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
       f.ziel === 'rezept'
         ? (rezeptById.get(f.zielId)?.zutaten.filter((z) => !z.optional).map((z) => z.id) ?? [])
         : (gerichtById.get(f.zielId)?.zutaten ?? []);
-    const frischeVon = new Map(
-      roh.vorratListe.map((v) => [v.zutatId, frische(v.hinzugefuegtAm, haltbarkeitTage(zutatById.get(v.zutatId)), v.haltbarBis)]),
+    const packungen = new Map(
+      roh.vorratListe.map((v) => [
+        v.zutatId,
+        packungenVon(v).map((p) => ({
+          ...p,
+          schluessel: packungSchluessel(p),
+          frische: frische(p.hinzugefuegtAm, haltbarkeitTage(zutatById.get(v.zutatId)), p.haltbarBis),
+        })),
+      ]),
     );
+    const verlauf = kochverlauf([
+      ...roh.gekocht,
+      ...roh.feedback.flatMap((f) => (f.ziel === 'rezept' ? [{ rezeptId: f.zielId, am: f.datum }] : [])),
+      ...roh.plan.flatMap((p) => (p.gekocht ? [{ rezeptId: p.rezeptId, am: new Date(`${p.datum}T12:00`).getTime() }] : [])),
+    ]);
     const baldWeg: BaldWeg[] = [
-      ...[...frischeVon].map(([zutatId, f]) => ({ art: 'zutat' as const, zutatId, frische: f })),
+      ...[...packungen].flatMap(([zutatId, l]) =>
+        l.map((packung) => ({
+          art: 'zutat' as const,
+          zutatId,
+          packung,
+          frische: packung.frische,
+          weitere: l.filter((p) => p.frische.stufe === 'ok').length,
+        })),
+      ),
       ...roh.reste.map((rest) => ({ art: 'rest' as const, rest, frische: frische(rest.erstelltAm, RESTE_TAGE) })),
     ]
       .filter((b) => b.frische.stufe !== 'ok')
@@ -187,7 +228,8 @@ export function NutzerdatenProvider({ children }: { children: ReactNode }) {
     return {
       ...roh,
       speicherFehler,
-      frischeVon,
+      packungen,
+      verlauf,
       baldWeg,
       alleRezepte,
       rezeptById,

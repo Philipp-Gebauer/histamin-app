@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mengeText, nachVerbrauch, schrittG, verbrauchFuer } from '../src/domain/mengen';
+import { mengeText, schrittG, verbrauchFuer } from '../src/domain/mengen';
 import type { Rezept } from '../src/domain/types';
 
 describe('Mengen im Vorrat', () => {
@@ -38,13 +38,5 @@ describe('Mengen im Vorrat', () => {
       { id: 'ei', g: 120 },
       { id: 'reis', g: 150 },
     ]);
-  });
-
-  it('zieht ab und entfernt Aufgebrauchtes', () => {
-    expect(nachVerbrauch(600, 120, false)).toBe(480);
-    expect(nachVerbrauch(100, 120, false)).toBeUndefined();
-    expect(nachVerbrauch(600, 120, true)).toBeUndefined();
-    expect(nachVerbrauch(undefined, 120, false)).toBe('unveraendert');
-    expect(nachVerbrauch(undefined, 120, true)).toBeUndefined();
   });
 });

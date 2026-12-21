@@ -1,9 +1,16 @@
 /**
- * Design („klassisch“ / „frisch“) und Hell/Dunkel. Die Wahl steht im Profil (Dexie) und zusätzlich
+ * Design („klassisch“ / „frisch“ / „zeitlinie“) und Hell/Dunkel. Die Wahl steht im Profil (Dexie) und zusätzlich
  * in localStorage, damit index.html sie schon vor dem ersten Zeichnen setzen kann (kein weißes Aufblitzen).
  */
-export type Design = 'klassisch' | 'frisch';
+export type Design = 'klassisch' | 'frisch' | 'zeitlinie';
 export type Farbschema = 'system' | 'hell' | 'dunkel';
+
+/** Farbe der Statusleiste: hell, dunkel. */
+const LEISTE: Record<Design, [string, string]> = {
+  klassisch: ['#0f766e', '#141312'],
+  frisch: ['#0f6b62', '#101614'],
+  zeitlinie: ['#d9e9c4', '#17143a'],
+};
 
 const SCHLUESSEL = 'histamin-darstellung';
 const systemDunkel = window.matchMedia('(prefers-color-scheme: dark)');
@@ -14,7 +21,7 @@ function anwenden() {
   const html = document.documentElement;
   html.dataset.design = aktuell.design;
   html.dataset.dunkel = String(dunkel);
-  const farbe = dunkel ? (aktuell.design === 'frisch' ? '#101614' : '#141312') : aktuell.design === 'frisch' ? '#0f6b62' : '#0f766e';
+  const farbe = LEISTE[aktuell.design][dunkel ? 1 : 0];
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', farbe);
 }
 

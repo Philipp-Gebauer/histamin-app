@@ -110,10 +110,12 @@ Stufen von Rezepten und Gerichten werden NIE gespeichert, immer berechnet.
 2. Rezepte mit Stufe ≥ 2 oder persönlichem 'vertrage ich nicht' fallen raus;
    bei FODMAP an auch rote Ampel.
 3. Abdeckung = Anteil vorhandener Pflichtzutaten (optionale zählen nicht).
-4. 'Jetzt kochbar' = 100 % Abdeckung; Sortierung: Favorit, persönliche Bewertung, Zeit, verbrauchter Vorrat.
+4. 'Jetzt kochbar' = 100 % Abdeckung; Sortierung „Empfohlen“ (`src/domain/vielfalt.ts`): gut Bewertetes, Favoriten und selten Gekochtes oben,
+   gerade Gekochtes macht 21 Tage Pause, unter drei Sternen oder schlecht vertragen ans Ende; dazu tägliche Mischung.
 5. 'Fast kochbar' = genau 1–2 fehlende Zutaten, fehlende werden genannt.
 6. Einkaufstipp: pro fehlender Zutat zählen, wie viele Rezepte sie freischaltet.
 7. Ersatz über `ersatzgruppe`: Rezept zählt als kochbar mit Hinweis.
+8. Jede Packung einer Zutat hat ihr eigenes Datum (`src/domain/packungen.ts`); verbraucht wird zuerst, was am ehesten abläuft.
 
 Alles läuft im Browser, kein Server.
 
