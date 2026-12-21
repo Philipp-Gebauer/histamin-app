@@ -1,18 +1,15 @@
 import { zutatName } from '../../data';
-import { setzeMenge } from '../../db/dexie';
 import { einheitFuer, mengeText, schrittG } from '../../domain/mengen';
 
 /** − Menge + ; Tippen auf die Zahl erlaubt eine genaue Eingabe. Ohne Menge: „Menge?“. */
 export function MengenRegler({
   id,
   mengeG,
-  setzen = setzeMenge,
-  frage = 'Wie viel',
+  setzen,
 }: {
   id: string;
   mengeG: number | undefined;
-  setzen?: (id: string, g: number | undefined) => Promise<void>;
-  frage?: string;
+  setzen: (id: string, g: number | undefined) => Promise<void>;
 }) {
   const schritt = schrittG(id);
   const e = einheitFuer(id);
@@ -20,7 +17,7 @@ export function MengenRegler({
 
   function eingeben() {
     const vorher = mengeG === undefined ? '' : String(e.art === 'stk' ? Math.round((mengeG / e.g) * 2) / 2 : Math.round(mengeG));
-    const antwort = window.prompt(`${frage} ${zutatName(id)}? (in ${einheit}, leer = unbekannt)`, vorher);
+    const antwort = window.prompt(`Wie viel ${zutatName(id)}? (in ${einheit}, leer = unbekannt)`, vorher);
     if (antwort === null) return;
     const zahl = Number(antwort.replace(',', '.'));
     if (!antwort.trim()) void setzen(id, undefined);

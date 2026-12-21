@@ -119,15 +119,16 @@ export function Anleitung() {
         <p>Der Reiter Vorrat hat vier Bereiche: <b>Bald weg · Vorrat · Tiefkühler · Einkauf</b>.</p>
         <ul className="list-disc space-y-1 pl-5">
           <li>
-            <b>Vorrat:</b> Zutaten über die Suche hinzufügen. Mit <b>− / +</b> die Menge zählen (z. B. „10 Stk.“ Eier), auf
-            die Zahl tippen für eine genaue Eingabe. Unter jeder Zutat steht, wie lange sie noch hält. Antippen ändert Menge
-            und Datum.
+            <b>Vorrat:</b> Zutaten über die Suche hinzufügen. Unter jeder Zutat steht, wie lange sie noch hält.
           </li>
           <li>
-            <b>Nachgekauft, obwohl noch etwas da ist?</b> Tippe bei der Zutat auf „+ Neu gekauft“ und gib Menge und Datum ein. So
-            behalten z. B. 5 alte Eier (bis 24.12.) und 10 neue (bis 7.1.) ihr eigenes Datum. Beim Kochen und mit „−“ zählt die App
-            zuerst von den älteren ab. Über Einkaufsliste und Scannen passiert das von selbst; das Datum trägst du beim Prüfen des
-            Einkaufs über die Menge oder später im Vorrat ein.
+            <b>+</b> heißt immer „neu gekauft“: Menge und Datum eingeben, die neue Packung kommt dazu. So behalten z. B. 5 alte
+            Eier (bis 24.12.) und 10 neue (bis 7.1.) ihr eigenes Datum. <b>−</b> heißt „verbraucht“ und zählt wie das Kochen
+            zuerst von der älteren Packung ab. <b>Vertippt?</b> Zahl oder Datum antippen und korrigieren.
+          </li>
+          <li>
+            Einkaufsliste und Scannen legen automatisch neue Packungen an. Das Datum trägst du beim Prüfen des Einkaufs über die
+            Menge oder später im Vorrat ein.
           </li>
           <li>
             <b>Bald weg:</b> was heute oder bald verbraucht werden sollte, auch gekochte Reste. Von dort: Rezepte damit,

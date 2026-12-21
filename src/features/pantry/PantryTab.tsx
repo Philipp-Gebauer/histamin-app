@@ -336,7 +336,7 @@ function Einkauf() {
                             {z?.kategorie.match(/Fleisch|Fisch/) && <span className="block text-xs text-sky-700">frisch kaufen</span>}
                           </span>
                         </label>
-                        <MengenRegler id={e.zutatId} mengeG={e.mengeG} setzen={setzeEinkaufMenge} frage="Wie viel" />
+                        <MengenRegler id={e.zutatId} mengeG={e.mengeG} setzen={setzeEinkaufMenge} />
                         <button type="button" onClick={() => db.einkauf.delete(e.zutatId)} className="min-h-10 px-2 text-stone-400" aria-label="Entfernen">
                           ✕
                         </button>
