@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { aktualisierePosten, barcodeAufnehmen, nochmalNachschlagen, setzePosten, useEinkaufEntwurf } from '../../app/einkaufEntwurf';
 import { zeigeMeldung } from '../../app/meldung';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { CodeScanner } from '../../components/CodeScanner';
@@ -8,27 +9,29 @@ import { zutatenSuche, zutatName } from '../../data';
 import { zumVorrat } from '../../db/dexie';
 import { einheitFuer, mengeText } from '../../domain/mengen';
 import { bonZeilen } from '../../domain/bon';
-import { erkenneCode, offAuswerten, offUrl } from '../../domain/produkt';
+import { einkaufAufteilen, offenePosten, type Posten } from '../../domain/einkauf';
+import { erkenneCode } from '../../domain/produkt';
 import { erkenneZutat } from '../../domain/search';
-
-interface Posten {
-  schluessel: string;
-  code?: string;
-  status: 'laden' | 'ok' | 'unbekannt' | 'offline';
-  produkt?: string;
-  zutatId?: string;
-  mengeG?: number;
-  an: boolean;
-}
 
 /**
  * Einkauf scannen: Barcodes nacheinander scannen, jedes Produkt wird einer Zutat zugeordnet.
  * Erst nach dem Bestätigen landet etwas im Vorrat – jede Zeile lässt sich abwählen oder ändern.
+ * Bis dahin bleibt der Einkauf gespeichert, auch bei Reiterwechsel oder Neustart.
  */
-export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; bonDatei?: File }) {
+export function EinkaufScannen({
+  onFertig,
+  bonDatei,
+  nurPruefen = false,
+}: {
+  onFertig: () => void;
+  bonDatei?: File;
+  /** Angefangenen Einkauf öffnen, ohne gleich die Kamera zu starten. */
+  nurPruefen?: boolean;
+}) {
   const { ausnahmen } = useNutzerdaten();
-  const [posten, setPosten] = useState<Posten[]>([]);
-  const [scannen, setScannen] = useState(!bonDatei);
+  const posten = useEinkaufEntwurf();
+  const [scannen, setScannen] = useState(!bonDatei && !nurPruefen);
+  const [speichert, setSpeichert] = useState(false);
   const [aendern, setAendern] = useState<string>();
   const [bonStatus, setBonStatus] = useState('');
 
@@ -51,7 +54,7 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
         const zutat = erkenneZutat(zutatenSuche, zeile);
         return { schluessel: `bon-${Date.now()}-${i}`, status: 'ok', produkt: `Bon: ${zeile}`, zutatId: zutat?.id, an: !!zutat };
       });
-      setPosten((alt) => [...neu, ...alt]);
+      setzePosten((alt) => [...neu, ...alt]);
       const erkannt = neu.filter((p) => p.zutatId).length;
       setBonStatus(
         zeilen.length === 0
@@ -63,41 +66,10 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
     }
   }
 
-  const aktualisiere = (schluessel: string, teil: Partial<Posten>) =>
-    setPosten((alt) => alt.map((p) => (p.schluessel === schluessel ? { ...p, ...teil } : p)));
-
-  async function nachschlagen(schluessel: string, code: string) {
-    if (!navigator.onLine) return aktualisiere(schluessel, { status: 'offline' });
-    try {
-      const antwort = await fetch(offUrl(code));
-      const info = offAuswerten(antwort.ok ? await antwort.json() : undefined);
-      if (!info) return aktualisiere(schluessel, { status: 'unbekannt' });
-      const zutat = (info.gattung && erkenneZutat(zutatenSuche, info.gattung)) || erkenneZutat(zutatenSuche, info.name);
-      aktualisiere(schluessel, {
-        status: 'ok',
-        produkt: [info.name, info.marke].filter(Boolean).join(' · '),
-        zutatId: zutat?.id,
-        mengeG: info.mengeG,
-        an: !!zutat,
-      });
-    } catch {
-      aktualisiere(schluessel, { status: 'offline' });
-    }
-  }
-
   function gescannt(text: string) {
     const c = erkenneCode(text);
     if (c.art !== 'barcode') return;
-    const doppelt = posten.find((p) => p.code === c.code);
-    if (doppelt) {
-      // Zweites Exemplar: Menge verdoppeln
-      aktualisiere(doppelt.schluessel, { mengeG: doppelt.mengeG !== undefined ? doppelt.mengeG * 2 : undefined });
-      zeigeMeldung('Noch eins vom selben Produkt');
-      return;
-    }
-    const schluessel = `${c.code}-${Date.now()}`;
-    setPosten((alt) => [{ schluessel, code: c.code, status: 'laden', an: false }, ...alt]);
-    void nachschlagen(schluessel, c.code);
+    if (!barcodeAufnehmen(c.code)) zeigeMeldung('Noch eins vom selben Produkt');
   }
 
   function mengeEingeben(p: Posten) {
@@ -107,20 +79,28 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
     const antwort = window.prompt(`Menge ${zutatName(p.zutatId)} (in ${einheit}, leer = unbekannt)`);
     if (antwort === null) return;
     const zahl = Number(antwort.replace(',', '.'));
-    aktualisiere(p.schluessel, { mengeG: zahl > 0 ? (e.art === 'stk' ? zahl * e.g : zahl) : undefined });
+    aktualisierePosten(p.schluessel, { anzahl: 1, mengeG: zahl > 0 ? (e.art === 'stk' ? zahl * e.g : zahl) : undefined });
   }
 
   async function uebernehmen() {
-    const gewaehlt = posten.filter((p) => p.an && p.zutatId);
-    const mengen: Record<string, number | undefined> = {};
-    for (const p of gewaehlt) {
-      const id = p.zutatId!;
-      // Bekannte Mengen addieren; ist eine unbekannt, bleibt die Summe unbekannt
-      mengen[id] = id in mengen && mengen[id] === undefined ? undefined : p.mengeG === undefined ? undefined : (mengen[id] ?? 0) + p.mengeG;
+    const { ids, mengen, rest } = einkaufAufteilen(posten);
+    setSpeichert(true);
+    try {
+      await zumVorrat(ids, mengen);
+    } catch {
+      window.alert('Das Speichern hat nicht geklappt. Dein Einkauf ist noch da: Schließe die App ganz, öffne sie neu und versuche es im Reiter Vorrat noch einmal.');
+      return;
+    } finally {
+      setSpeichert(false);
     }
-    const ids = Object.keys(mengen);
-    await zumVorrat(ids, mengen);
+    setzePosten(() => rest);
     zeigeMeldung(`${ids.length} Zutat${ids.length === 1 ? '' : 'en'} in den Vorrat übernommen`);
+    if (rest.length === 0) onFertig();
+  }
+
+  function verwerfen() {
+    if (posten.length > 0 && !window.confirm(`${posten.length === 1 ? 'Diesen Eintrag' : `Diese ${posten.length} Einträge`} verwerfen? Sie kommen nicht in den Vorrat.`)) return;
+    setzePosten(() => []);
     onFertig();
   }
 
@@ -135,6 +115,8 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
   }, []);
 
   const anzahl = posten.filter((p) => p.an && p.zutatId).length;
+  const offen = offenePosten(posten).filter((p) => p.status !== 'laden').length;
+  const offline = posten.some((p) => p.code && p.status === 'offline' && !p.zutatId);
 
   return (
     <>
@@ -150,6 +132,21 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
         <p className="mb-2 text-sm text-stone-600">
           Haken = kommt in den Vorrat. Tippe auf eine Zutat, um sie zu ändern, oder auf die Menge, um sie anzupassen.
         </p>
+        {offen > 0 && (
+          <div className="mb-2 rounded-lg bg-amber-50 p-2 text-sm text-amber-900" role="status">
+            <p>
+              <b>
+                {offen} Produkt{offen === 1 ? '' : 'e'} ohne Zutat.
+              </b>{' '}
+              Tippe auf „Zutat wählen“. Den Rest kannst du schon übernehmen, diese bleiben hier stehen.
+            </p>
+            {offline && (
+              <Knopf art="leise" onClick={nochmalNachschlagen}>
+                Nochmal im Internet suchen
+              </Knopf>
+            )}
+          </div>
+        )}
         {posten.length === 0 ? (
           <Leer>Noch nichts gescannt.</Leer>
         ) : (
@@ -161,7 +158,7 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
                     type="checkbox"
                     checked={p.an}
                     disabled={!p.zutatId}
-                    onChange={() => aktualisiere(p.schluessel, { an: !p.an })}
+                    onChange={() => aktualisierePosten(p.schluessel, { an: !p.an })}
                     className="h-5 w-5 accent-teal-700"
                     aria-label="In den Vorrat übernehmen"
                   />
@@ -175,7 +172,7 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
                         (p.status === 'unbekannt'
                           ? `Barcode ${p.code} nicht bei Open Food Facts`
                           : p.status === 'offline'
-                            ? 'Ohne Internet nicht nachschlagbar'
+                            ? 'Gerade nicht nachschlagbar (Internet?)'
                             : p.code ?? 'ohne Barcode')}
                     </span>
                   </div>
@@ -192,7 +189,7 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
                       ausnahmen={ausnahmen}
                       ausblenden={new Set()}
                       onWahl={(z) => {
-                        aktualisiere(p.schluessel, { zutatId: z.id, an: true });
+                        aktualisierePosten(p.schluessel, { zutatId: z.id, an: true });
                         setAendern(undefined);
                       }}
                     />
@@ -218,19 +215,20 @@ export function EinkaufScannen({ onFertig, bonDatei }: { onFertig: () => void; b
             ausnahmen={ausnahmen}
             ausblenden={new Set()}
             onWahl={(z) =>
-              setPosten((alt) => [{ schluessel: `${z.id}-${Date.now()}`, status: 'ok', zutatId: z.id, an: true }, ...alt])
+              setzePosten((alt) => [{ schluessel: `${z.id}-${Date.now()}`, status: 'ok', zutatId: z.id, an: true }, ...alt])
             }
           />
         </div>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Knopf disabled={anzahl === 0} onClick={uebernehmen}>
+        {/* Bleibt beim Scrollen sichtbar: bei langen Einkäufen lag der Knopf sonst weit unter dem Bildschirmrand */}
+        <div className="sticky bottom-0 z-10 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-t border-stone-200 bg-flaeche px-4 py-3">
+          <Knopf disabled={anzahl === 0 || speichert} onClick={uebernehmen}>
             {anzahl} in den Vorrat übernehmen
           </Knopf>
           <Knopf art="sekundaer" onClick={() => setScannen(true)}>
             Weiter scannen
           </Knopf>
-          <Knopf art="leise" onClick={onFertig}>
-            Abbrechen
+          <Knopf art="leise" onClick={verwerfen}>
+            {posten.length > 0 ? 'Verwerfen' : 'Abbrechen'}
           </Knopf>
         </div>
       </Abschnitt>

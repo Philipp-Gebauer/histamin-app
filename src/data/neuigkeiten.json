@@ -1,5 +1,13 @@
 [
   {
+    "nr": 3,
+    "datum": "2026-12-21",
+    "punkte": [
+      "Fehler behoben: Ein gescannter Einkauf geht nicht mehr verloren, auch wenn du den Reiter wechselst oder die App schließt",
+      "Nicht erkannte Produkte bleiben stehen, bis du ihnen eine Zutat gibst"
+    ]
+  },
+  {
     "nr": 2,
     "datum": "2026-12-21",
     "punkte": [

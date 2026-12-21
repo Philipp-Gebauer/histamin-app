@@ -122,7 +122,9 @@ export function Anleitung() {
           </li>
           <li>
             <b>Eingekauft?</b> Barcodes nacheinander scannen oder den <b>Kassenbon fotografieren</b> (die Texterkennung
-            läuft auf dem Handy, beim ersten Mal wird sie geladen). Danach die Liste prüfen und übernehmen.
+            läuft auf dem Handy, beim ersten Mal wird sie geladen). Danach die Liste prüfen und
+            übernehmen. Bis dahin bleibt sie gespeichert, auch wenn du die App schließt. Nicht erkannte Produkte bleiben
+            stehen, bis du „Zutat wählen“ antippst.
           </li>
           <li>
             <b>Einkaufsliste:</b> nach Supermarkt-Gängen sortiert, mit Mengen (− / +). Zeile antippen zum Abhaken, danach

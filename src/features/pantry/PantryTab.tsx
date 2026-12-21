@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { zeigeMeldung } from '../../app/meldung';
+import { useEinkaufEntwurf } from '../../app/einkaufEntwurf';
 import { useNutzerdaten } from '../../app/nutzerdaten';
 import { href, navigiere } from '../../app/router';
 import { CodeScanner } from '../../components/CodeScanner';
@@ -213,14 +214,23 @@ export function MengenRegler({
 
 function Vorrat() {
   const daten = useNutzerdaten();
-  const [einkaufScannen, setEinkaufScannen] = useState<false | { bon?: File }>(false);
+  const [einkaufScannen, setEinkaufScannen] = useState<false | { bon?: File; pruefen?: boolean }>(false);
+  const angefangen = useEinkaufEntwurf().length;
   const vorschlaege = haeufigGekauft(daten.kaufHistorie, daten.vorrat);
   const grund = [...GRUNDVORRAT_IMMER, ...daten.profil.grundvorrat];
 
-  if (einkaufScannen) return <EinkaufScannen bonDatei={einkaufScannen.bon} onFertig={() => setEinkaufScannen(false)} />;
+  if (einkaufScannen) return <EinkaufScannen bonDatei={einkaufScannen.bon} nurPruefen={einkaufScannen.pruefen} onFertig={() => setEinkaufScannen(false)} />;
 
   return (
     <>
+      {angefangen > 0 && (
+        <div className="mb-3 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+          <p className="mb-2">
+            <b>Angefangener Einkauf:</b> {angefangen} {angefangen === 1 ? 'Eintrag ist' : 'Einträge sind'} noch nicht im Vorrat.
+          </p>
+          <Knopf onClick={() => setEinkaufScannen({ pruefen: true })}>Prüfen und übernehmen</Knopf>
+        </div>
+      )}
       <Abschnitt>
         <ZutatSuche
           platzhalter="Was hast du zu Hause? Zutat hinzufügen …"
