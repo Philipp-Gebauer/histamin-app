@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NutzerdatenProvider, useNutzerdaten } from './app/nutzerdaten';
-import { setzeDarstellung } from './app/darstellung';
+import { setzeDarstellung, setzeReiter } from './app/darstellung';
 import { useMeldung } from './app/meldung';
 import { DIESER_STAND, merkeStand, zuletztGesehen } from './app/neuigkeiten';
 import { navigiere, useRoute } from './app/router';
@@ -224,6 +224,8 @@ function Rahmen() {
   useEffect(() => {
     if (daten.geladen) setzeDarstellung(design, farbschema);
   }, [daten.geladen, design, farbschema]);
+  const reiter = reiterFuer(route);
+  useLayoutEffect(() => setzeReiter(reiter), [reiter]);
   const offen = daten.einkauf.filter((e) => !e.erledigt).length;
   const main = useRef<HTMLElement>(null);
   const [neuesZu, setNeuesZu] = useState(false);
@@ -255,7 +257,7 @@ function Rahmen() {
           {meldung}
         </p>
       )}
-      <BottomNav aktiv={reiterFuer(route)} einkaufOffen={offen} baldWeg={daten.baldWeg.filter((b) => b.frische.tage <= 1).length} />
+      <BottomNav aktiv={reiter} einkaufOffen={offen} baldWeg={daten.baldWeg.filter((b) => b.frische.tage <= 1).length} />
       {daten.geladen && !daten.profil.hinweisGelesen && <Hinweis />}
       {daten.geladen && daten.profil.hinweisGelesen && (neuesZu ? <FrischeHinweis /> : <NeuInDieserVersion onZu={schliesseNeues} />)}
     </div>

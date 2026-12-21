@@ -20,7 +20,7 @@ export interface Profil {
   /** Hinweis „ersetzt keine ärztliche Beratung“ bestätigt. */
   hinweisGelesen?: boolean;
   /** Aussehen der App. */
-  design?: 'klassisch' | 'frisch' | 'zeitlinie';
+  design?: 'klassisch' | 'frisch' | 'zeitlinie' | 'fruit';
   farbschema?: 'system' | 'hell' | 'dunkel';
 }
 

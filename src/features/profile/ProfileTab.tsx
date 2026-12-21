@@ -329,6 +329,7 @@ function Darstellung() {
     { wert: 'klassisch', text: 'Klassisch' },
     { wert: 'frisch', text: 'Frisch & ruhig' },
     { wert: 'zeitlinie', text: 'Zeitlinie (Test)' },
+    { wert: 'fruit', text: 'Fruit' },
   ] as const;
   const schemata = [
     { wert: 'system', text: 'Wie das Handy' },
@@ -354,6 +355,11 @@ function Darstellung() {
         ))}
       </div>
       <p className="mt-2 text-xs text-stone-500">„Wie das Handy“ wechselt automatisch mit der Einstellung des Handys.</p>
+      {design === 'fruit' && (
+        <p className="mt-1 text-xs text-stone-500">
+          Jeder Reiter ist eine gut verträgliche Frucht: Wassermelone, Apfel, Heidelbeere, Aprikose und Honigmelone.
+        </p>
+      )}
       {design === 'zeitlinie' && (
         <p className="mt-1 text-xs text-stone-500">
           Farben aus der Küche: Kohlrabi als Grund, Heidelbeere für Schrift und Knöpfe. Am Ende jeder Linie sitzt eine Frucht.

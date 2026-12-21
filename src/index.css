@@ -263,7 +263,7 @@ body {
 }
 
 /* Die Frucht am Ende der Linie, mit Blatt (ein bloßer Punkt sähe aus wie ein Schieberegler) */
-:root[data-design='zeitlinie'] .zeitlinie::after {
+:root:is([data-design='zeitlinie'], [data-design='fruit']) .zeitlinie::after {
   position: absolute;
   bottom: -5px;
   left: calc((100% - 1rem) * var(--anteil));
@@ -276,7 +276,7 @@ body {
   pointer-events: none;
 }
 
-:root[data-design='zeitlinie'] .zeitlinie {
+:root:is([data-design='zeitlinie'], [data-design='fruit']) .zeitlinie {
   margin-top: 1rem;
 }
 /* Rezepte als offene Zeilen: Stufe als rundes Feld links, die Linie trennt die Einträge */
@@ -343,7 +343,7 @@ body {
   font-size: 1rem;
   font-weight: 600;
 }
-:root[data-design='zeitlinie'] .vorrat-zeile .zeitlinie {
+:root:is([data-design='zeitlinie'], [data-design='fruit']) .vorrat-zeile .zeitlinie {
   margin-block: 0.625rem 0.625rem;
 }
 :root[data-design='zeitlinie'] .chip {
@@ -380,4 +380,271 @@ body {
 :root[data-design='zeitlinie'] .nav a > span.absolute {
   right: 0.125rem;
   top: -0.125rem;
+}
+
+/* ---------- Design „Fruit“ (data-design="fruit") ----------
+   Jeder Reiter ist eine Frucht der Stufe 0: Wassermelone, Apfel, Heidelbeere, Aprikose, Honigmelone (bewusst keine Erdbeeren,
+   Zitrusfrüchte, Kiwi oder Ananas). Der Kopf ist ein Anschnitt: Fruchtfleisch, Kerne, heller Rand, Schale.
+   Der Reiter steht als data-reiter auf <html> (src/app/darstellung.ts). */
+:root[data-design='fruit'] {
+  --obst-rezepte: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 11a14 14 0 0 0 28 0Z' fill='%232f9a55'/%3E%3Cpath d='M4.500 11a11.500 11.500 0 0 0 23 0Z' fill='%23fff3ea'/%3E%3Cpath d='M6.300 11a9.700 9.700 0 0 0 19.400 0Z' fill='%23ff5d74'/%3E%3Cg fill='%234a1526'%3E%3Cellipse cx='11.500' cy='13.800' rx='.9' ry='1.400'/%3E%3Cellipse cx='16' cy='16.500' rx='.9' ry='1.400'/%3E%3Cellipse cx='20.500' cy='13.800' rx='.9' ry='1.400'/%3E%3C/g%3E%3C/svg%3E");
+  --obst-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 9V5' stroke='%236b4a2a' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16.500 6.500C17 2.500 20.500 1 25 2c-.5 4-4 6-8.500 4.500Z' fill='%235fa83f'/%3E%3Cpath d='M16 10c-3-2.500-11-2-11 7.500C5 25 10 30 13 30c1.300 0 2-.7 3-.7s1.700.7 3 .7c3 0 8-5 8-12.500C27 8 19 7.500 16 10Z' fill='%238fc831'/%3E%3Cellipse cx='10.300' cy='15.500' rx='1.600' ry='2.800' fill='%23fff' opacity='.6' transform='rotate(22 10.300 15.500)'/%3E%3C/svg%3E");
+  --obst-vorrat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M21 7c1-4 4.500-5.500 9-4.500-.5 4.500-4 6.500-9 4.500Z' fill='%235fa83f'/%3E%3Ccircle cx='15.500' cy='18' r='12' fill='%235a66dc'/%3E%3Cpath d='m15.500 9.500 1.700 2.800 3.200-.6-.9 3.100 2.500 2-3.100 1-.3 3.200-2.900-1.500-2.900 1.500-.3-3.200-3.100-1 2.500-2-.9-3.100 3.200.6Z' fill='%23363e9e'/%3E%3Cellipse cx='8.300' cy='20' rx='1.400' ry='2.600' fill='%23fff' opacity='.45'/%3E%3C/svg%3E");
+  --obst-profil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 9V5' stroke='%236b4a2a' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M16.500 6.500C17 2.500 20.500 1 25 2c-.5 4-4 6-8.500 4.500Z' fill='%235fa83f'/%3E%3Ccircle cx='16' cy='19' r='11' fill='%23ff9d42'/%3E%3Cpath d='M16 8.500c-3.500 6-3.500 14 .5 21' fill='none' stroke='%23d96a16' stroke-width='1.800' stroke-linecap='round'/%3E%3Cpath d='M27 19a11 11 0 0 1-9 10.800C24 26 25.500 19 22 9.800A11 11 0 0 1 27 19Z' fill='%23ff7657' opacity='.55'/%3E%3C/svg%3E");
+  --obst-wissen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%237fae3c'/%3E%3Ccircle cx='16' cy='16' r='12.2' fill='%23eef3b4'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23ffd23f'/%3E%3Cellipse cx='16' cy='16' rx='5.5' ry='6.5' fill='%23f0a92e'/%3E%3Cg fill='%23fff6cf'%3E%3Cellipse cx='14' cy='13' rx='1' ry='1.8' transform='rotate(25 14 13)'/%3E%3Cellipse cx='18' cy='13' rx='1' ry='1.8' transform='rotate(-25 18 13)'/%3E%3Cellipse cx='16' cy='16.5' rx='1' ry='1.8'/%3E%3Cellipse cx='13.500' cy='18.500' rx='1' ry='1.8' transform='rotate(-25 13.5 18.5)'/%3E%3Cellipse cx='18.500' cy='18.500' rx='1' ry='1.8' transform='rotate(25 18.5 18.5)'/%3E%3C/g%3E%3C/svg%3E");
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
+  --schrift-gross: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', system-ui, sans-serif;
+  --kopf-text: #2b1833;
+}
+:root[data-design='fruit']:not([data-dunkel='true']) {
+  --color-stone-100: #f6eff5;
+  --color-stone-200: #eae0ea;
+  --color-stone-300: #cfc2d3;
+  --color-stone-400: #8a7693;
+  --color-stone-500: #6a5573;
+  --color-stone-600: #594362;
+  --color-stone-700: #483151;
+  --color-stone-800: #3a2443;
+  --color-stone-900: #2b1833;
+}
+:root[data-design='fruit'][data-dunkel='true'] {
+  --color-flaeche: #2b2033;
+  --color-stone-50: #1b1321;
+  --color-stone-100: #372a40;
+  --color-stone-200: #43354d;
+  --color-stone-300: #5e4e69;
+  --kopf-text: #ffffff;
+}
+:root[data-design='fruit'][data-reiter='rezepte'] {
+  --fleisch: #ff7a8c;
+  --schale: #2f9a55;
+  --kerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26'%3E%3Cellipse cx='16' cy='11.7' rx='2' ry='3.600' fill='%234a1526' transform='rotate(19 16 11.7)'/%3E%3Cellipse cx='42' cy='9.4' rx='2' ry='3.600' fill='%234a1526' transform='rotate(14 42 9.4)'/%3E%3Cellipse cx='68' cy='17.9' rx='2' ry='3.600' fill='%234a1526' transform='rotate(10 68 17.9)'/%3E%3Cellipse cx='94' cy='13.5' rx='2' ry='3.600' fill='%234a1526' transform='rotate(5 94 13.5)'/%3E%3Cellipse cx='120' cy='20.0' rx='2' ry='3.600' fill='%234a1526' transform='rotate(-0 120 20.0)'/%3E%3Cellipse cx='146' cy='13.5' rx='2' ry='3.600' fill='%234a1526' transform='rotate(-5 146 13.5)'/%3E%3Cellipse cx='172' cy='17.9' rx='2' ry='3.600' fill='%234a1526' transform='rotate(-10 172 17.9)'/%3E%3Cellipse cx='198' cy='9.4' rx='2' ry='3.600' fill='%234a1526' transform='rotate(-14 198 9.4)'/%3E%3Cellipse cx='224' cy='11.7' rx='2' ry='3.600' fill='%234a1526' transform='rotate(-19 224 11.7)'/%3E%3C/svg%3E");
+  --color-teal-700: #1d7a46;
+  --color-teal-800: #14613a;
+  --color-teal-900: #14613a;
+  --zeit: #2f9a55;
+}
+:root[data-design='fruit'][data-reiter='rezepte']:not([data-dunkel='true']) {
+  --color-stone-50: #fff3f2;
+  --color-teal-50: #ddf2e2;
+}
+:root[data-design='fruit'][data-reiter='rezepte'][data-dunkel='true'] {
+  --fleisch: #9c2741;
+  --schale: #2a7d47;
+  --zeit: #8fe0ae;
+  --akzent-hell: #8fe0ae;
+  --color-teal-900: #8fe0ae;
+  --color-teal-50: #372a40;
+}
+:root[data-design='fruit'][data-reiter='check'] {
+  --fleisch: #bfe35a;
+  --schale: #6da522;
+  --kerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26'%3E%3Cellipse cx='16' cy='11.7' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(19 16 11.7)'/%3E%3Cellipse cx='42' cy='9.4' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(14 42 9.4)'/%3E%3Cellipse cx='68' cy='17.9' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(10 68 17.9)'/%3E%3Cellipse cx='94' cy='13.5' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(5 94 13.5)'/%3E%3Cellipse cx='120' cy='20.0' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(-0 120 20.0)'/%3E%3Cellipse cx='146' cy='13.5' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(-5 146 13.5)'/%3E%3Cellipse cx='172' cy='17.9' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(-10 172 17.9)'/%3E%3Cellipse cx='198' cy='9.4' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(-14 198 9.4)'/%3E%3Cellipse cx='224' cy='11.7' rx='2' ry='3.600' fill='%236b4a16' transform='rotate(-19 224 11.7)'/%3E%3C/svg%3E");
+  --color-teal-700: #3d7a1c;
+  --color-teal-800: #2f6114;
+  --color-teal-900: #2f6114;
+  --zeit: #6da522;
+}
+:root[data-design='fruit'][data-reiter='check']:not([data-dunkel='true']) {
+  --color-stone-50: #f7fbea;
+  --color-teal-50: #e4f3c4;
+}
+:root[data-design='fruit'][data-reiter='check'][data-dunkel='true'] {
+  --fleisch: #4b6b16;
+  --schale: #7fae3c;
+  --zeit: #bfe37a;
+  --akzent-hell: #bfe37a;
+  --color-teal-900: #bfe37a;
+  --color-teal-50: #372a40;
+}
+:root[data-design='fruit'][data-reiter='vorrat'] {
+  --fleisch: #9aa6ff;
+  --schale: #454fc0;
+  --kerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26'%3E%3Cellipse cx='16' cy='11.7' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(19 16 11.7)'/%3E%3Cellipse cx='42' cy='9.4' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(14 42 9.4)'/%3E%3Cellipse cx='68' cy='17.9' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(10 68 17.9)'/%3E%3Cellipse cx='94' cy='13.5' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(5 94 13.5)'/%3E%3Cellipse cx='120' cy='20.0' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(-0 120 20.0)'/%3E%3Cellipse cx='146' cy='13.5' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(-5 146 13.5)'/%3E%3Cellipse cx='172' cy='17.9' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(-10 172 17.9)'/%3E%3Cellipse cx='198' cy='9.4' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(-14 198 9.4)'/%3E%3Cellipse cx='224' cy='11.7' rx='2' ry='3.600' fill='%23454fc0' transform='rotate(-19 224 11.7)'/%3E%3C/svg%3E");
+  --color-teal-700: #3f48b5;
+  --color-teal-800: #323a96;
+  --color-teal-900: #323a96;
+  --zeit: #454fc0;
+}
+:root[data-design='fruit'][data-reiter='vorrat']:not([data-dunkel='true']) {
+  --color-stone-50: #f2f4ff;
+  --color-teal-50: #e0e4ff;
+}
+:root[data-design='fruit'][data-reiter='vorrat'][data-dunkel='true'] {
+  --fleisch: #39419a;
+  --schale: #7a86f0;
+  --zeit: #b9c1ff;
+  --akzent-hell: #b9c1ff;
+  --color-teal-900: #b9c1ff;
+  --color-teal-50: #372a40;
+}
+:root[data-design='fruit'][data-reiter='profil'] {
+  --fleisch: #ffab5c;
+  --schale: #e2701c;
+  --kerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26'%3E%3Cellipse cx='16' cy='11.7' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(19 16 11.7)'/%3E%3Cellipse cx='42' cy='9.4' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(14 42 9.4)'/%3E%3Cellipse cx='68' cy='17.9' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(10 68 17.9)'/%3E%3Cellipse cx='94' cy='13.5' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(5 94 13.5)'/%3E%3Cellipse cx='120' cy='20.0' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(-0 120 20.0)'/%3E%3Cellipse cx='146' cy='13.5' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(-5 146 13.5)'/%3E%3Cellipse cx='172' cy='17.9' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(-10 172 17.9)'/%3E%3Cellipse cx='198' cy='9.4' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(-14 198 9.4)'/%3E%3Cellipse cx='224' cy='11.7' rx='2' ry='3.600' fill='%23c65a10' transform='rotate(-19 224 11.7)'/%3E%3C/svg%3E");
+  --color-teal-700: #b0480a;
+  --color-teal-800: #8f3a08;
+  --color-teal-900: #8f3a08;
+  --zeit: #e2701c;
+}
+:root[data-design='fruit'][data-reiter='profil']:not([data-dunkel='true']) {
+  --color-stone-50: #fff6ec;
+  --color-teal-50: #ffe6cc;
+}
+:root[data-design='fruit'][data-reiter='profil'][data-dunkel='true'] {
+  --fleisch: #93450f;
+  --schale: #e08237;
+  --zeit: #ffbf8a;
+  --akzent-hell: #ffbf8a;
+  --color-teal-900: #ffbf8a;
+  --color-teal-50: #372a40;
+}
+:root[data-design='fruit'][data-reiter='wissen'] {
+  --fleisch: #ffdc58;
+  --schale: #7fae3c;
+  --kerne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 26'%3E%3Cellipse cx='16' cy='11.7' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(19 16 11.7)'/%3E%3Cellipse cx='42' cy='9.4' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(14 42 9.4)'/%3E%3Cellipse cx='68' cy='17.9' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(10 68 17.9)'/%3E%3Cellipse cx='94' cy='13.5' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(5 94 13.5)'/%3E%3Cellipse cx='120' cy='20.0' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(-0 120 20.0)'/%3E%3Cellipse cx='146' cy='13.5' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(-5 146 13.5)'/%3E%3Cellipse cx='172' cy='17.9' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(-10 172 17.9)'/%3E%3Cellipse cx='198' cy='9.4' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(-14 198 9.4)'/%3E%3Cellipse cx='224' cy='11.7' rx='2' ry='3.600' fill='%23fffbe0' transform='rotate(-19 224 11.7)'/%3E%3C/svg%3E");
+  --color-teal-700: #5b6f00;
+  --color-teal-800: #4a5a00;
+  --color-teal-900: #4a5a00;
+  --zeit: #7fae3c;
+}
+:root[data-design='fruit'][data-reiter='wissen']:not([data-dunkel='true']) {
+  --color-stone-50: #fffbe8;
+  --color-teal-50: #f3f3c0;
+}
+:root[data-design='fruit'][data-reiter='wissen'][data-dunkel='true'] {
+  --fleisch: #7a5f06;
+  --schale: #8fb544;
+  --zeit: #e6dc7a;
+  --akzent-hell: #e6dc7a;
+  --color-teal-900: #e6dc7a;
+  --color-teal-50: #372a40;
+}
+:root[data-design='fruit'][data-dunkel='true'] :is(.text-teal-700, .text-teal-800) {
+  color: var(--akzent-hell);
+}
+
+/* Kopf als Anschnitt der Frucht */
+:root[data-design='fruit'] .kopf {
+  margin-bottom: 0.875rem;
+  border-bottom: 3px solid rgb(255 255 255 / 0.85);
+  border-radius: 0 0 50% 50% / 0 0 1.25rem 1.25rem;
+  padding: 0.75rem 1rem 1.875rem;
+  background: var(--fleisch);
+  box-shadow: 0 6px 0 var(--schale);
+  backdrop-filter: none;
+}
+:root[data-design='fruit'][data-dunkel='true'] .kopf {
+  border-bottom-color: rgb(255 255 255 / 0.35);
+}
+:root[data-design='fruit'] .kopf::before {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 240px;
+  height: 26px;
+  background: var(--kerne) center / contain no-repeat;
+  transform: translateX(-50%);
+  content: '';
+  pointer-events: none;
+}
+:root[data-design='fruit'] .kopf h1 {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-family: var(--schrift-gross);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:root[data-design='fruit'][data-reiter] .kopf :is(h1, .text-teal-700, .text-teal-800) {
+  color: var(--kopf-text);
+}
+:root[data-design='fruit'] .abschnitt-titel {
+  font-family: var(--schrift-gross);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-stone-900);
+}
+
+:root[data-design='fruit'] :is(.karte, .vorrat-liste) {
+  border-color: transparent;
+  box-shadow: 0 2px 10px rgb(43 24 51 / 0.07);
+}
+:root[data-design='fruit'] .zeile-titel {
+  font-family: var(--schrift-gross);
+  font-weight: 650;
+}
+:root[data-design='fruit'] .chip {
+  min-height: 36px;
+  padding-inline: 14px;
+}
+:root[data-design='fruit'] .chip:not(.bg-teal-700) {
+  --tw-ring-color: transparent;
+  background: var(--color-teal-50);
+}
+:root[data-design='fruit'][data-dunkel='true'] .chip:not(.bg-teal-700) {
+  background: var(--color-stone-100);
+}
+
+/* Kochzeit: Am Ende der Linie liegt eine Melonenscheibe statt der Beere */
+:root[data-design='fruit'] .zeitlinie {
+  height: 6px;
+}
+:root[data-design='fruit'] .zeitlinie[data-art='zeit']::after {
+  bottom: -5px;
+  left: calc((100% - 1.5rem) * var(--anteil));
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--obst-rezepte) center / contain no-repeat;
+  transform: rotate(-14deg);
+}
+
+/* Leiste unten: gezeichnete Früchte, der aktive Reiter in seiner Fruchtfarbe */
+:root[data-design='fruit'] .nav {
+  border-top: 0;
+  box-shadow: 0 -2px 12px rgb(43 24 51 / 0.08);
+}
+:root[data-design='fruit'] .nav a {
+  margin: 0.25rem 0.125rem;
+  border-radius: 1rem;
+  padding-block: 0.3rem;
+  font-weight: 600;
+  color: var(--color-stone-500);
+}
+:root[data-design='fruit'] .nav a[aria-current] {
+  background: var(--fleisch);
+  color: var(--kopf-text);
+}
+:root[data-design='fruit'] .nav-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: 0;
+  background: center / contain no-repeat;
+}
+:root[data-design='fruit'] .nav a:nth-child(1) .nav-icon {
+  background-image: var(--obst-rezepte);
+}
+:root[data-design='fruit'] .nav a:nth-child(2) .nav-icon {
+  background-image: var(--obst-check);
+}
+:root[data-design='fruit'] .nav a:nth-child(3) .nav-icon {
+  background-image: var(--obst-vorrat);
+}
+:root[data-design='fruit'] .nav a:nth-child(4) .nav-icon {
+  background-image: var(--obst-profil);
+}
+:root[data-design='fruit'] .nav a:nth-child(5) .nav-icon {
+  background-image: var(--obst-wissen);
+}
+/* Favoritenstern auf farbigem Grund: voll = Favorit, blass = keiner */
+:root[data-design='fruit'] .kopf :is(.text-amber-500, .text-stone-300) {
+  color: var(--kopf-text);
+}
+:root[data-design='fruit'] .kopf .text-stone-300 {
+  opacity: 0.3;
 }
