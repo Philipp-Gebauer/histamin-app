@@ -170,6 +170,12 @@ export function Anleitung() {
             stehen, bis du „Zutat wählen“ antippst.
           </li>
           <li>
+            <b>Vorräte mit KI-Foto eintragen:</b> Unter „KI-Liste einfügen“ den Auftrag kopieren und mit Fotos deiner
+            Vorräte an eine KI-App schicken (z. B. Claude oder ChatGPT). Deren Antwort einfügen, prüfen, übernehmen. Mengen
+            und lesbare Haltbarkeitsdaten kommen mit. Was du schon im Vorrat hast, ist abgewählt, damit nichts doppelt
+            zählt. Die Fotos gehen an den Anbieter der KI-App.
+          </li>
+          <li>
             <b>Einkaufsliste:</b> nach Supermarkt-Gängen sortiert, mit Mengen (− / +). Zeile antippen zum Abhaken, danach
             „Eingekauft: … in den Vorrat übernehmen“ – die Mengen kommen mit.
           </li>

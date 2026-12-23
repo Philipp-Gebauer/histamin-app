@@ -30,7 +30,7 @@ export function EinkaufScannen({
   /** Angefangenen Einkauf öffnen, ohne gleich die Kamera zu starten. */
   nurPruefen?: boolean;
 }) {
-  const { ausnahmen } = useNutzerdaten();
+  const { ausnahmen, vorrat } = useNutzerdaten();
   const posten = useEinkaufEntwurf();
   const [scannen, setScannen] = useState(!bonDatei && !nurPruefen);
   const [speichert, setSpeichert] = useState(false);
@@ -178,6 +178,9 @@ export function EinkaufScannen({
                             ? 'Gerade nicht nachschlagbar (Internet?)'
                             : p.code ?? 'ohne Barcode')}
                     </span>
+                    {p.ki && p.zutatId && vorrat.has(p.zutatId) && (
+                      <span className="block text-xs text-amber-900">Schon im Vorrat. Mit Haken kommt es zusätzlich dazu.</span>
+                    )}
                   </div>
                   {p.zutatId && (
                     <button type="button" onClick={() => setPackung(p)} className="min-h-10 rounded-lg px-2 text-xs ring-1 ring-stone-300">

@@ -12,6 +12,7 @@ import { KATEGORIEN, zutatById, zutatName } from '../../data';
 import { aufEinkaufsliste, db, einkaufAbschliessen, setzeEinkaufMenge, zumVorrat } from '../../db/dexie';
 import { nachGaengen } from '../../domain/gaenge';
 import { BaldWeg } from './BaldWeg';
+import { KiListe } from './KiListe';
 import { MengenRegler } from './MengenRegler';
 import { Tiefkuehler } from './Tiefkuehler';
 import { NeuGekauft, VorratZeile } from './VorratZeile';
@@ -207,6 +208,7 @@ function Vorrat() {
             </label>
           </div>
         </div>
+        <KiListe onPruefen={() => setEinkaufScannen({ pruefen: true })} />
         <ListeUebernehmen />
         {vorschlaege.length > 0 && (
           <div className="mt-3">

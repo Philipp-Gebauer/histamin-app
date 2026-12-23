@@ -2,6 +2,8 @@
 export interface Posten {
   schluessel: string;
   code?: string;
+  /** aus einer eingefügten KI-Liste (kiliste.ts) */
+  ki?: boolean;
   /** offline = gerade nicht nachschlagbar (kein Internet, Zeitüberschreitung, Störung) */
   status: 'laden' | 'ok' | 'unbekannt' | 'offline';
   produkt?: string;
@@ -34,9 +36,9 @@ export function nochEins(p: Posten): Posten {
   return { ...p, anzahl: alt + 1, mengeG: p.mengeG === undefined ? undefined : (p.mengeG / alt) * (alt + 1) };
 }
 
-/** Gescannte Produkte, denen noch eine Zutat fehlt. Bon-Zeilen zählen nicht: das sind oft keine Lebensmittel. */
+/** Gescannte Produkte und Zeilen einer KI-Liste, denen noch eine Zutat fehlt. Bon-Zeilen zählen nicht: das sind oft keine Lebensmittel. */
 export function offenePosten(posten: Posten[]): Posten[] {
-  return posten.filter((p) => p.code && !p.zutatId);
+  return posten.filter((p) => (p.code || p.ki) && !p.zutatId);
 }
 
 /** Was in den Vorrat kommt (je Produkt eine Packung) und was als offen übrig bleibt. */
